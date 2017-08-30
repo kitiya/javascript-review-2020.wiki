@@ -6,8 +6,9 @@ JavaScript can "display" data in different ways:
 * Writing into the browser console, using **console.log()**.
 
 ## JavaScript Values
-* The JavaScript syntax defines two types of values: Fixed values and variable values.
-* Fixed values are called **literals**. Variable values are called **variables**.
+The JavaScript syntax defines two types of values: Fixed values and variable values.
+
+Fixed values are called **literals**. Variable values are called **variables**.
 
 ## JavaScript Variables
 JavaScript uses the **var** keyword to declare variables.
@@ -19,14 +20,11 @@ For example, the **var** keyword tells the browser to create variables:
 ## JavaScript Identifiers
 Identifiers are names.
 
-* In JavaScript, identifiers are used to name variables (and keywords, and functions, and labels).
+In JavaScript, identifiers are used to name variables (and keywords, and functions, and labels).
 
-* The rules for legal names are much the same in most programming languages.
-
+The rules for legal names are much the same in most programming languages.
 * In JavaScript, the first character must be a letter, or an underscore (_), or a dollar sign ($).
-
 * Subsequent characters may be letters, digits, underscores, or dollar signs.
-
 * Numbers are not allowed as the first character.
 This way JavaScript can easily distinguish identifiers from numbers.
 
