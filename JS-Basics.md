@@ -36,8 +36,8 @@ JavaScript uses the **Unicode character set**.
 
 Unicode covers (almost) all the characters, punctuations, and symbols in the world.
 
-
-
+## JavaScript Operators
+[JavaScript Assignment Operators](https://www.w3schools.com/js/js_assignment.asp)
 
 
 
