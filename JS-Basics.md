@@ -32,6 +32,7 @@ To declare a constant (unchanging) variable, one can use const instead of let:
 
 ### Uppercase constants
 Capital-named constants are only used as aliases for “hard-coded” values.
+> const COLOR_RED = "#F00";
 `const COLOR_RED = "#F00";`
 
 Being a “constant” just means that the value never changes. But there are constants that are known prior to execution (like a hexadecimal value for red), and there are those that are calculated in run-time, during the execution, but do not change after the assignment.
