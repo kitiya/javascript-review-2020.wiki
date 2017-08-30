@@ -18,7 +18,7 @@ Three ways of variable declaration:
 1. const
 1. var
 
-### The differences between "let" and "var" [Ref](https://javascript.info/var)
+### The differences between "let" and "var" [More Details](https://javascript.info/var)
 * Variables have no block scope, they are visible minimum at the function level.
 * Variable declarations are processed at function start.
 
