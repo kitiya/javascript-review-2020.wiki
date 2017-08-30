@@ -1,4 +1,4 @@
-## # JavaScript Output
+## JavaScript Output
 JavaScript can "display" data in different ways:
 * Writing into an HTML element, using **innerHTML**.
 * Writing into the HTML output using **document.write()**.
