@@ -18,7 +18,11 @@ Three ways of variable declaration:
 1. const
 1. var
 
-### "var" has no block scope
+### The differences between "let" and "var" [Ref](https://javascript.info/var)
+* Variables have no block scope, they are visible minimum at the function level.
+* Variable declarations are processed at function start.
+
+These differences are actually a bad thing most of time. First, we can’t create block-local variables. And hoisting just creates more space for errors. So, for new scripts var is used exceptionally rarely.
 
 **var** variables are either function-wide or global, they are visible through blocks.
 
