@@ -12,3 +12,31 @@ JavaScript can "display" data in different ways:
 ## JavaScript Variables
 JavaScript uses the **var** keyword to declare variables.
 
+## JavaScript Keywords
+JavaScript **keywords** are used to identify actions to be performed.
+For example, the **var** keyword tells the browser to create variables:
+
+## JavaScript Identifiers
+Identifiers are names.
+
+* In JavaScript, identifiers are used to name variables (and keywords, and functions, and labels).
+
+* The rules for legal names are much the same in most programming languages.
+
+* In JavaScript, the first character must be a letter, or an underscore (_), or a dollar sign ($).
+
+* Subsequent characters may be letters, digits, underscores, or dollar signs.
+
+* Numbers are not allowed as the first character.
+This way JavaScript can easily distinguish identifiers from numbers.
+
+
+
+
+
+
+
+
+
+
+
