@@ -10,16 +10,16 @@ The JavaScript syntax defines two types of values: Fixed values and variable val
 
 Fixed values are called **literals**. Variable values are called **variables**.
 
-## JavaScript Variables
+## Variables
 JavaScript uses the **var** keyword to declare variables.
 
-## JavaScript Keywords
+## Keywords
 JavaScript **keywords** are used to identify actions to be performed.
 For example, the **var** keyword tells the browser to create variables:
 
 [JavaScript Reserved Words](https://www.w3schools.com/js/js_reserved.asp)
 
-## JavaScript Identifiers
+## Identifiers
 Identifiers are names.
 
 In JavaScript, identifiers are used to name variables (and keywords, and functions, and labels).
@@ -33,15 +33,15 @@ This way JavaScript can easily distinguish identifiers from numbers.
 
 ## JavaScript is Case Sensitive
 
-## JavaScript Character Set
+## Character Set
 JavaScript uses the **Unicode character set**.
 
 Unicode covers (almost) all the characters, punctuations, and symbols in the world.
 
-## JavaScript Operators
+## Operators
 [JavaScript Assignment Operators](https://www.w3schools.com/js/js_assignment.asp)
 
-
+## Data Types
 
 
 
