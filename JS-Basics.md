@@ -13,10 +13,14 @@ Fixed values are called **literals**. Variable values are called **variables**.
 ## Variables
 Modern JavaScript uses the **let** keyword to declare variables.
 
-three ways of variable declaration:
+Three ways of variable declaration:
 1. let
 1. const
 1. var
+
+### "var" has no block scope
+
+**var** variables are either function-wide or global, they are visible through blocks.
 
 ## Keywords
 JavaScript **keywords** are used to identify actions to be performed.
