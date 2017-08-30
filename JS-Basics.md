@@ -17,6 +17,8 @@ JavaScript uses the **var** keyword to declare variables.
 JavaScript **keywords** are used to identify actions to be performed.
 For example, the **var** keyword tells the browser to create variables:
 
+[JavaScript Reserved Words](https://www.w3schools.com/js/js_reserved.asp)
+
 ## JavaScript Identifiers
 Identifiers are names.
 
