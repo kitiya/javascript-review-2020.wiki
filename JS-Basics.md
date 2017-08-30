@@ -14,7 +14,7 @@ Fixed values are called **literals**. Variable values are called **variables**.
 Modern JavaScript uses the **let** keyword to declare variables.
 
 Three ways of variable declaration:
-1. let
+1. [let](https://javascript.info/variables)
 1. const
 1. var
 
