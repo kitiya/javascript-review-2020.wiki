@@ -37,6 +37,8 @@ Capital-named constants are only used as aliases for “hard-coded” values.
 
 Being a “constant” just means that the value never changes. But there are constants that are known prior to execution (like a hexadecimal value for red), and there are those that are calculated in run-time, during the execution, but do not change after the assignment.
 
+`const pageLoadTime = /* time taken by a webpage to load */;`
+
 ### The differences between "let" and "var"
 * Variables have no block scope, they are visible minimum at the function level.
 * Variable declarations are processed at function start.
