@@ -11,7 +11,12 @@ The JavaScript syntax defines two types of values: Fixed values and variable val
 Fixed values are called **literals**. Variable values are called **variables**.
 
 ## Variables
-JavaScript uses the **var** keyword to declare variables.
+Modern JavaScript uses the **let** keyword to declare variables.
+
+three ways of variable declaration:
+1. let
+1. const
+1. var
 
 ## Keywords
 JavaScript **keywords** are used to identify actions to be performed.
