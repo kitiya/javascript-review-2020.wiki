@@ -8,3 +8,7 @@ JavaScript can "display" data in different ways:
 ## JavaScript Values
 * The JavaScript syntax defines two types of values: Fixed values and variable values.
 * Fixed values are called **literals**. Variable values are called **variables**.
+
+## JavaScript Variables
+JavaScript uses the **var** keyword to declare variables.
+
