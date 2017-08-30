@@ -15,10 +15,27 @@ Modern JavaScript uses the **let** keyword to declare variables.
 
 Three ways of variable declaration:
 1. [let](https://javascript.info/variables)
-1. const
-1. var
+1. [const](https://javascript.info/variables#constants)
+1. [var](https://javascript.info/var)
 
-### The differences between "let" and "[var](https://javascript.info/var)"
+### Variable naming
+There are two limitations for a variable name in JavaScript:
+* The name must contain only letters, digits, symbols $ and _.
+* The first character must not be a digit.
+
+camelCase is commonly used. 
+
+Non-english letters are allowed, but not recommended
+
+### Constants
+To declare a constant (unchanging) variable, one can use const instead of let:
+
+### Uppercase constants
+Capital-named constants are only used as aliases for “hard-coded” values.
+
+Being a “constant” just means that the value never changes. But there are constants that are known prior to execution (like a hexadecimal value for red), and there are those that are calculated in run-time, during the execution, but do not change after the assignment.
+
+### The differences between "let" and "var"
 * Variables have no block scope, they are visible minimum at the function level.
 * Variable declarations are processed at function start.
 
