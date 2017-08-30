@@ -32,7 +32,7 @@ This way JavaScript can easily distinguish identifiers from numbers.
 ## JavaScript is Case Sensitive
 
 ## JavaScript Character Set
-JavaScript uses the ## Unicode character set.
+JavaScript uses the **Unicode character set**.
 
 Unicode covers (almost) all the characters, punctuations, and symbols in the world.
 
