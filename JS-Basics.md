@@ -11,11 +11,11 @@ The JavaScript syntax defines two types of values: Fixed values and variable val
 Fixed values are called **literals**. Variable values are called **variables**.
 
 ## Variables
-We can declare variables to store data. That can be done using var or let or const.
+We can declare variables to store data. That can be done using `var `or `let `or `const`.
 
-1. [let](https://javascript.info/variables) – is a modern variable declaration. The code must be in strict mode to use let in Chrome (V8).
-1. [var](https://javascript.info/var) – is an old-school variable declaration. Normally we don’t use it at all, but we’ll cover subtle differences from let in the chapter The old "var", just in case you need them.
-1. [const](https://javascript.info/variables#constants) – is like let, but the value of the variable can’t be changed.
+1. [let](https://javascript.info/variables) – is a modern variable declaration. The code must be in strict mode to use `let `in Chrome (V8).
+1. [var](https://javascript.info/var) – is an old-school variable declaration. Normally we don’t use it at all, but we’ll cover subtle differences from `let `in the chapter The old "`var`", just in case you need them.
+1. [const](https://javascript.info/variables#constants) – is like `let`, but the value of the variable can’t be changed.
 
 ### Variable naming
 There are two limitations for a variable name in JavaScript:
