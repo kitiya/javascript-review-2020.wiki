@@ -1,3 +1,4 @@
+# Fundamental
 ## The “script” tag
 * We can use a `<script>` tag to add JavaScript code to the page.
 * The `type` and `language` attributes are not required.
