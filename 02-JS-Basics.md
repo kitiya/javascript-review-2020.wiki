@@ -12,6 +12,10 @@ After this, other pages that want the same script will take it from the cache in
 
 That saves traffic and makes pages faster.
 
+## Code structure
+### Statements
+Statements are syntax constructs and commands that perform actions.
+
 ## JavaScript Output
 JavaScript can "display" data in different ways:
 * Writing into an HTML element, using **innerHTML**.
