@@ -18,6 +18,7 @@ Different engines have different “codenames”, for example:
 * The `type` and `language` attributes are not required.
 * A script in an external file can be inserted with `<script src="path/to/script.js"></script>`.
 
+### External scripts
 As a rule, only the simplest scripts are put into HTML. More complex ones reside in separate files.
 
 The benefit of a separate file is that the browser will download it and then store in its cache.
