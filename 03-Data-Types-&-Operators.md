@@ -1,9 +1,9 @@
-## Variables
+# Variables
 
-## Data Types
+# Data Types
 
-## Type Conversions
+# Type Conversions
 
-## Operator
+# Operator
 
-## Comparisons
+# Comparisons
