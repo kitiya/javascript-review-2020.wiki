@@ -51,9 +51,9 @@ There are two limitations for a variable name in JavaScript:
 * The name must contain only letters, digits, symbols $ and _.
 * The first character must not be a digit.
 
-**camelCase **is commonly used. 
+**camelCase** is commonly used. 
 
-**Case matters** - Variables named apple and AppLE – are two different variables.
+**Case matters**: Variables named `apple` and `AppLE` – are two different variables.
 
 **Non-english letters** are allowed, but not recommended
 
@@ -61,7 +61,7 @@ There are two limitations for a variable name in JavaScript:
 There is a list of reserved words, which cannot be used as variable names, because they are used by the language itself.
 
 JavaScript **keywords** are used to identify actions to be performed.
-For example, the **var** keyword tells the browser to create variables:
+For example, the `var` keyword tells the browser to create variables:
 
 [JavaScript Reserved Words](https://www.w3schools.com/js/js_reserved.asp)
 
