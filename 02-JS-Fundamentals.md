@@ -215,7 +215,7 @@ Most of these rules are easy to understand and memorize. The notable exceptions 
 * `"0"` and space-only strings like `" "` are true as a boolean.
 * Addition `+`, If one of the added values is a string, then another one is also converted to a string.
 
-### [Exercises on type conversions](https://javascript.info/type-conversions#tasks)
+### [Tasks - TYPE CONVERSIONS](https://javascript.info/type-conversions#tasks)
 
 # OPERATOR
 ## Terms: “unary”, “binary”, “operand”
@@ -388,7 +388,7 @@ Sometimes people use it in more complex constructs to put several actions in one
 
 [Comma examples](https://javascript.info/operators#comma)
 
-## [OPERATORS Exercises](https://javascript.info/operators#tasks)
+## [Tasks - OPERATORS](https://javascript.info/operators#tasks)
 
 # COMPARISONS
 Many comparison operators we know from maths:
@@ -492,7 +492,7 @@ Treat any comparison with `undefined`/`null` except the strict equality `===` wi
 
 Don’t use comparisons `>= > < <=` with a variable which may be `null`/`undefined`, unless you are really sure what you’re doing. If a variable can have such values, then check for them separately.
 
-
+## [Tasks - COMPARISONS](https://javascript.info/comparison#tasks)
 
 
 
