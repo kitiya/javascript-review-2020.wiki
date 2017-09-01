@@ -1,4 +1,3 @@
-# Fundamentals
 ## The “script” tag
 * We can use a `<script>` tag to add JavaScript code to the page.
 * The `type` and `language` attributes are not required.
@@ -17,6 +16,14 @@ That saves traffic and makes pages faster.
 ### Statements
 Statements are syntax constructs and commands that perform actions.
 
+## use strict
+For a long time JavaScript was evolving without compatibility issues. New features were added to the language, but the old functionality did not change.
+
+That had the benefit of never breaking existing code. But the downside was that any mistake or an imperfect decision made by JavaScript creators got stuck in the language forever.
+
+It had been so until 2009 when ECMAScript 5 (ES5) appeared. It added new features to the language and modified some of the existing ones. To keep the old code working, most modifications are off by default. One needs to enable them explicitly with a special directive "`use strict`".
+
+==========================================================================
 ## JavaScript Output
 JavaScript can "display" data in different ways:
 * Writing into an HTML element, using **innerHTML**.
