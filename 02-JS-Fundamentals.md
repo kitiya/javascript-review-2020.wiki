@@ -164,6 +164,56 @@ The last three lines may need additional explanations:
 1. The result of `typeof alert` is `"function"`, because `alert` is a function of the language.There’s no special “function” type in the language. Functions belong to the object type. But `typeof` treats them differently. Formally, it’s incorrect, but very convenient in practice.
 
 # TYPE CONVERSIONS
+Most of the time, operators and functions automatically convert a value to the right type. That’s called “type coercion”.
+
+For example, alert automatically converts any value to a string to show it. Mathematical operations convert values to numbers.
+
+There are three most widely used type conversions: to string, to number and to boolean.
+
+## [ToString](https://javascript.info/type-conversions#tostring)
+Occurs when we output something, can be performed with String(value). The conversion to string is usually obvious for primitive values.
+
+## ToNumber
+Occurs in math operations, can be performed with Number(value).
+
+Explicit conversion is usually required when we read a value from a string-based source like a text form, but we expect a number to be entered.
+
+If the string is not a valid number, the result of such conversion is NaN, for instance:
+    
+    let age = Number("an arbitrary string instead of a number");
+    alert(age); // NaN, conversion failed
+
+### [Numeric conversion rules](https://javascript.info/type-conversions#tonumber)
+* `undefined`  => `NaN`
+* `null` => `0`
+* `true` and `false` => `1` and `0`
+* `string` => Whitespaces from the start and the end are removed. Then, if the remaining string is empty, the result is `0`. Otherwise, the number is “read” from the string. An error gives `NaN`.
+
+### Addition ‘+’ concatenates strings
+Almost all mathematical operations convert values to numbers. With a notable exception of the addition +. If one of the added values is a string, then another one is also converted to a string. Then it concatenates (joins) them:
+
+    alert( 1 + '2' ); // '12' (string to the right)
+    alert( '1' + 2 ); // '12' (string to the left)
+
+## [ToBoolean](https://javascript.info/type-conversions#toboolean)
+Occurs in logical operations, or can be performed with Boolean(value).
+
+### The Boolean conversion rule:
+* Values that are intuitively “empty”, like `0`, an empty string (`""`), `null`, `undefined` and `NaN` become `false`.
+* Other values become `true`.
+
+### Please note: the string with zero "0" is true
+Some languages (namely PHP) treat "0" as false. But in JavaScript a non-empty string is always true.
+
+    alert( Boolean("0") ); // true
+    alert( Boolean(" ") ); // spaces, also true (any non-empty string is true)
+
+### Notable exceptions
+Most of these rules are easy to understand and memorize. The notable exceptions where people usually make mistakes are:
+
+* `undefined` is `NaN` as a number, not 0.
+* `"0"` and space-only strings like `" "` are true as a boolean.
+* Addition `+`, If one of the added values is a string, then another one is also converted to a string.
 
 # OPERATOR
 
