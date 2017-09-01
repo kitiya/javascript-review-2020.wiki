@@ -80,6 +80,8 @@ Doing maths is safe in JavaScript. We can do anything: divide by zero, treat non
 
 The script will never stop with a fatal error (“die”). At worst we’ll get NaN as the result.
 
+[More details about Numbers](https://javascript.info/number)
+
 ## A string
 A string in JavaScript must be quoted.
 
@@ -93,6 +95,39 @@ Double and single quotes are “simple” quotes. There’s no difference betwee
 Backticks are “extended functionality” quotes. They allow us to embed variables and expressions into a string by wrapping them in `${…}`, for example:
 
 ``alert( `the result is ${1 + 2}` ); // the result is 3``
+
+### There is no character type.
+In some languages, there is a special “character” type for a single character. For example, in the C language and in Java it is `char`.
+
+In JavaScript, there is no such type. There’s only one type: `string`. A string may consist of only one character or many of them.
+
+[More details about Strings](https://javascript.info/string)
+
+## A boolean (logical type)
+The boolean type has only two values: `true` and `false`.
+
+## The “null” value
+In JavaScript null is not a “reference to a non-existing object” or a “null pointer” like in some other languages.
+
+It’s just a special value which has the sense of “nothing”, “empty” or “value unknown”.
+
+`let age = null;`
+
+## The “undefined” value
+The special value undefined stands apart. It makes a type of its own, just like null.
+
+The meaning of undefined is “value is not assigned”.
+
+    let x;
+    alert(x); // shows "undefined"
+
+Technically, it is possible to assign any variable to undefined:
+
+    let x = 123;
+    x = undefined;
+    alert(x); // "undefined"
+
+But it’s not recommended to do that. Normally, we use null to write an “empty” or an “unknown” value into the variable, and undefined is only used for checks, to see if the variable is assigned or similar.
 
 # TYPE CONVERSIONS
 
