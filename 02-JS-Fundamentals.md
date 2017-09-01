@@ -215,7 +215,7 @@ Most of these rules are easy to understand and memorize. The notable exceptions 
 * `"0"` and space-only strings like `" "` are true as a boolean.
 * Addition `+`, If one of the added values is a string, then another one is also converted to a string.
 
-### [Tasks - TYPE CONVERSIONS](https://javascript.info/type-conversions#tasks)
+## [Tasks - Type Conversions](https://javascript.info/type-conversions#tasks)
 
 # OPERATOR
 ## Terms: “unary”, “binary”, “operand”
@@ -388,7 +388,7 @@ Sometimes people use it in more complex constructs to put several actions in one
 
 [Comma examples](https://javascript.info/operators#comma)
 
-## [Tasks - OPERATORS](https://javascript.info/operators#tasks)
+## [Tasks - Operators](https://javascript.info/operators#tasks)
 
 # COMPARISONS
 Many comparison operators we know from maths:
@@ -492,13 +492,24 @@ Treat any comparison with `undefined`/`null` except the strict equality `===` wi
 
 Don’t use comparisons `>= > < <=` with a variable which may be `null`/`undefined`, unless you are really sure what you’re doing. If a variable can have such values, then check for them separately.
 
-## [Tasks - COMPARISONS](https://javascript.info/comparison#tasks)
+## [Tasks - Comparisons](https://javascript.info/comparison#tasks)
 
+# INTERACTION: alert, prompt, confirm
+There are 3 browser-specific functions to interact with the visitor:
 
+### alert
+shows a message.
 
+    alert("Hello");
 
+### prompt
+shows a message asking the user to input text. It returns the text or, if CANCEL or Esc is clicked, all browsers return `null`.
 
+    let age = prompt('How old are you?', 20);
+    alert(`You are ${age} years old!`); // You are 20 years old!
 
+### confirm
+shows a message and waits for the user to press “OK” or “CANCEL”. It returns `true` for OK and `false` for CANCEL/Esc.
 
-
-
+    let isBoss = confirm("Are you the boss?");
+    alert( isBoss ); // true if OK is pressed
