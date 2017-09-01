@@ -27,6 +27,19 @@ It had been so until 2009 when ECMAScript 5 (ES5) appeared. It added new feature
 Please make sure that `"use strict"` is on the top of the script, otherwise the strict mode may not be enabled.
 
 Only comments may appear above `"use strict"`.
+
+### Always “use strict”
+
+The differences of "use strict" versus the “default” mode are still to be covered.
+
+At this point in time it’s enough to know about it in general:
+
+1. The "use strict" directive switches the engine to the “modern” mode, changing the behavior of some built-in features. We’ll see the details as we study.
+1. The strict mode is enabled by "use strict" at the top. Also there are several language features like “classes” and “modules” that enable strict mode automatically.
+1. The strict mode is supported by all modern browsers.
+1. It’s always recommended to start scripts with "use strict". 
+
+
 ***
 
 ## JavaScript Output
