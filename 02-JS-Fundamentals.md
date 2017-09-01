@@ -1,4 +1,4 @@
-## Variables
+# Variables
 We can declare variables to store data. That can be done using `var `or `let `or `const`.
 
 1. [let](https://javascript.info/variables) – is a modern variable declaration. The code must be in strict mode to use `let `in Chrome (V8).
