@@ -466,12 +466,12 @@ These values are different, because each of them belong to a separate type of it
 
     alert( null === undefined ); // false
 
-### For a non-strict check ==
+### For a non-strict check `==`
 There’s a special rule. These two are a “sweet couple”: they equal each other (in the sense of ==), but not any other value.
 
     alert( null == undefined ); // true
 
-### For maths and other comparisons < > <= >=
+### For maths and other comparisons `< > <= >=`
 Values null/undefined are converted to a number: null becomes 0, while undefined becomes NaN.
 
 ### [Strange result: null vs 0](https://javascript.info/comparison#strange-result-null-vs-0)
@@ -482,6 +482,7 @@ Values null/undefined are converted to a number: null becomes 0, while undefined
 
 ### [An incomparable undefined](https://javascript.info/comparison#an-incomparable-undefined)
 The value undefined shouldn’t participate in comparisons at all:
+
     alert( undefined > 0 ); // false (1)
     alert( undefined < 0 ); // false (2)
     alert( undefined == 0 ); // false (3)
