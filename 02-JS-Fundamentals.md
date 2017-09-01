@@ -353,14 +353,7 @@ Though technically allowable, such notation usually makes the code less readable
 ## Bitwise operators
 Bitwise operators treat arguments as 32-bit integer numbers and work on the level of their binary representation.
 
-The list of operators:
-* AND ( & )
-* OR ( | )
-* XOR ( ^ )
-* NOT ( ~ )
-* LEFT SHIFT ( << )
-* RIGHT SHIFT ( >> )
-* ZERO-FILL RIGHT SHIFT ( >>> )
+[The list of bitwise operators](https://javascript.info/operators#bitwise-operators)
 
 ## Modify-in-place
 
