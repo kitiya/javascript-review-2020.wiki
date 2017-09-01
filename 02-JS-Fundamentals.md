@@ -1,11 +1,11 @@
-# Variables
+# VARIABLES
 We can declare variables to store data. That can be done using `var `or `let `or `const`.
 
 1. [let](https://javascript.info/variables) – is a modern variable declaration. The code must be in strict mode to use `let `in Chrome (V8).
 1. [var](https://javascript.info/var) – is an old-school variable declaration. Normally we don’t use it at all, but we’ll cover subtle differences from `let `in the chapter The old "`var`", just in case you need them.
 1. [const](https://javascript.info/variables#constants) – is like `let`, but the value of the variable can’t be changed.
 
-### Variable naming
+## Variable naming
 There are two limitations for a variable name in JavaScript:
 * The name must contain only letters, digits, symbols $ and _.
 * The first character must not be a digit.
@@ -28,10 +28,10 @@ For example, the `var` keyword tells the browser to create variables:
 ### An assignment without use strict
 Normally, we need to define a variable before using it. But in the old times, it was technically possible to create a variable by a mere assignment of the value, without `let`. This still works now if we don’t put `use strict`. The behavior is kept for compatibility with old scripts.
 
-### let
+## let
 Modern JavaScript uses the **let** keyword to declare variables.
 
-### Constants
+## Constants
 To declare a constant (unchanging) variable, one can use const instead of let:
 
 ### Uppercase constants
@@ -43,33 +43,60 @@ Being a “constant” just means that the value never changes. But there are co
 
 `const pageLoadTime = /* time taken by a webpage to load */;`
 
+## Var
+**var** variables are either function-wide or global, they are visible through blocks.
+
 ### The differences between "let" and "var"
 * Variables have no block scope, they are visible minimum at the function level.
 * Variable declarations are processed at function start.
 
 These differences are actually a bad thing most of time. First, we can’t create block-local variables. And hoisting just creates more space for errors. So, for new scripts var is used exceptionally rarely.
 
-**var** variables are either function-wide or global, they are visible through blocks.
+# DATA TYPES
+A variable in JavaScript can contain any data, "**dynamically typed**" . A variable can at one moment be a string and later receive a numeric value:
 
-## JavaScript Values
-The JavaScript syntax defines two types of values: Fixed values and variable values.
+There are seven basic data types in JavaScript. 
+1. `number` for numbers of any kind: integer or floating-point.
+1. `string` for strings. A string may have one or more characters, there’s no separate single-character type.
+1. `boolean` for `true`/`false`.
+1. `null` for unknown values – a standalone type that has a single value null.
+1. `undefined` for unassigned values – a standalone type that has a single value undefined.
+1. `object` for more complex data structures.
+1. `symbol` for unique identifiers.
 
-Fixed values are called **literals**. Variable values are called **variables**.
+The `typeof` operator allows us to see which type is stored in the variable.
 
+* Two forms: `typeof x` or `typeof(x)`.
+* Returns a string with the name of the type, like `"string"`.
+* For `null` returns `"object"` – that’s an error in the language, it’s not an object in fact.
 
-## Character Set
-JavaScript uses the **Unicode character set**.
+## A number
+The number type serves both for integer and floating point numbers.
 
-Unicode covers (almost) all the characters, punctuations, and symbols in the world.
+Besides regular numbers, there are so-called “special numeric values” which also belong to the "number" type: `Infinity`, -`Infinity` and `NaN`.
 
-## Operators
-[JavaScript Assignment Operators](https://www.w3schools.com/js/js_assignment.asp)
+### Mathematical operations are safe
+Doing maths is safe in JavaScript. We can do anything: divide by zero, treat non-numeric strings as numbers, etc.
 
-***
+The script will never stop with a fatal error (“die”). At worst we’ll get NaN as the result.
 
-## JavaScript Output
-JavaScript can "display" data in different ways:
-* Writing into an HTML element, using **innerHTML**.
-* Writing into the HTML output using **document.write()**.
-* Writing into an alert box, using **window.alert()**.
-* Writing into the browser console, using **console.log()**.
+## A string
+A string in JavaScript must be quoted.
+
+In JavaScript, there are 3 types of quotes.
+1. Double quotes: `"Hello"`.
+1. Single quotes: `'Hello'`.
+1. Backticks: `` `Hello` ``.
+
+Double and single quotes are “simple” quotes. There’s no difference between them in JavaScript.
+
+Backticks are “extended functionality” quotes. They allow us to embed variables and expressions into a string by wrapping them in `${…}`, for example:
+
+``alert( `the result is ${1 + 2}` ); // the result is 3``
+
+# TYPE CONVERSIONS
+
+# OPERATOR
+
+# COMPARISONS
+
