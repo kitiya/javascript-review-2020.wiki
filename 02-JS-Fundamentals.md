@@ -373,17 +373,21 @@ Such operators have the same precedence as a normal assignment, so they run afte
     n *= 3 + 5; // n = 16
 
 ## Comma Operator
-The comma operator allows us to evaluate several expressions, dividing them with a comma ','. Each of them is evaluated, but the result of only the last one is returned.
+The comma operator allows us to evaluate several expressions, dividing them with a comma `','`. Each of them is evaluated, but the result of only the last one is returned.
 
     let a = (1+2, 3+4); // a = 7
 
-Comma operator has very low precedence, lower than =, so parentheses are important in the example above.
+Comma operator has very low precedence, lower than `=`, so parentheses are important in the example above.
+
+Sometimes people use it in more complex constructs to put several actions in one line.
+
+    // three operations in one line
+    for (a = 1, b = 3, c = a * b; a < 10; a++) {
+      ...
+    }
 
 [Comma examples](https://javascript.info/operators#comma)
 
 ## [OPERATORS Exercises](https://javascript.info/operators#tasks)
-
-
-
 
 # COMPARISONS
