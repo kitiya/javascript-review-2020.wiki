@@ -1,4 +1,4 @@
-## Introduction
+# INTRODUCTION
 * JavaScript was initially created as a browser-only language, but now it is used in many other environments as well.
 * At this moment, JavaScript has a unique position as the most widely-adopted browser language with full integration with HTML/CSS.
 * There are many languages that get “transpiled” to JavaScript and provide certain features. It is recommended to take a look at them, at least briefly, after mastering JavaScript.
@@ -13,12 +13,12 @@ Different engines have different “codenames”, for example:
 * **Gecko** – in Firefox.
 * …There are other codenames like “**Trident**”, “**Chakra**” for different versions of IE, “**ChakraCore**” for Microsoft Edge, “**Nitro**” and “**SquirrelFish**” for Safari etc.
 
-## The “script” tag
+# THE “SCRIPT” TAG
 * We can use a `<script>` tag to add JavaScript code to the page.
 * The `type` and `language` attributes are not required.
 * A script in an external file can be inserted with `<script src="path/to/script.js"></script>`.
 
-### External scripts
+## External scripts
 As a rule, only the simplest scripts are put into HTML. More complex ones reside in separate files.
 
 The benefit of a separate file is that the browser will download it and then store in its cache.
@@ -27,8 +27,8 @@ After this, other pages that want the same script will take it from the cache in
 
 That saves traffic and makes pages faster.
 
-## Code structure
-### Statements
+# CODE STRUCTURE
+## Statements
 Statements are syntax constructs and commands that perform actions.
 
 ## use strict
