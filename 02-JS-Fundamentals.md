@@ -391,3 +391,113 @@ Sometimes people use it in more complex constructs to put several actions in one
 ## [OPERATORS Exercises](https://javascript.info/operators#tasks)
 
 # COMPARISONS
+Many comparison operators we know from maths:
+* Greater/less than: `a > b`, `a < b`.
+* Greater/less than or equals: `a >= b`, `a <= b`.
+* Equality check is written as `a == b`
+* Not equals `a != b`.
+
+## Summary
+* Comparison operators return a logical value (`true` or `false`).
+* Strings are compared letter-by-letter in the “dictionary” order.
+* When values of different types are compared, they get converted to numbers (with the exclusion of a strict equality check).
+* Values null and undefined equal == each other and do not equal any other value.
+* Be careful when using comparisons like > or < with variables that can occasionally be null/undefined. Making a separate check for null/undefined is a good idea.
+
+## String comparison
+To see which string is greater than the other, the so-called “dictionary” or “lexicographical” order is used.
+    
+    alert( 'Z' > 'A' ); // true
+    alert( 'Glow' > 'Glee' ); // true
+    alert( 'Bee' > 'Be' ); // true
+
+### Not a real dictionary, but Unicode order
+The comparison algorithm given above is roughly equivalent to the one used in book dictionaries or phone books. But it’s not exactly the same.
+
+For instance, case matters. A capital letter `"A"` is not equal to the lowercase `"a"`. Which one is greater? Actually, the lowercase `"a"` is. Why? Because the lowercase character has a greater index in the internal encoding table (Unicode).
+
+## Comparison of different types
+When compared values belong to different types, they are _converted to numbers_.
+
+    alert( '2' > 1 ); // true, string '2' becomes a number 2
+    alert( '01' == 1 ); // true, string '01' becomes a number 1
+
+For boolean values, `true` becomes `1` and `false` becomes `0`, that’s why:
+
+    alert( true == 1 ); // true
+    alert( false == 0 ); // true
+
+### A funny consequence
+It is possible that at the same time:
+* Two values are equal.
+* One of them is true as a boolean and the other one is false as a boolean.
+
+For example:
+
+    let a = 0;
+    alert( Boolean(a) ); // false
+
+    let b = "0";
+    alert( Boolean(b) ); // true
+
+    alert(a == b); // true!
+
+From JavaScript’s standpoint that’s quite normal. An equality check converts using the numeric conversion (hence "0" becomes 0), while Boolean conversion uses another set of rules.
+
+## Strict equality
+A regular equality check `"=="` has a problem. It cannot differ `0` from `false`:
+
+    alert( 0 == false ); // true
+    alert( '' == false ); // true
+
+### A strict equality operator `===` checks the equality without type conversion.
+
+    alert( 0 === false ); // false, because the types are different
+
+There also exists a “strict non-equality” operator !==, as an analogy for !=.
+
+## Comparison with null and undefined
+Let’s see more edge cases.
+
+There’s a non-intuitive behavior when null or undefined are compared with other values.
+
+### For a strict equality check `===`
+These values are different, because each of them belong to a separate type of it’s own.
+
+    alert( null === undefined ); // false
+
+### For a non-strict check ==
+There’s a special rule. These two are a “sweet couple”: they equal each other (in the sense of ==), but not any other value.
+
+    alert( null == undefined ); // true
+
+### For maths and other comparisons < > <= >=
+Values null/undefined are converted to a number: null becomes 0, while undefined becomes NaN.
+
+### [Strange result: null vs 0](https://javascript.info/comparison#strange-result-null-vs-0)
+
+    alert( null > 0 );  // (1) false
+    alert( null == 0 ); // (2) false
+    alert( null >= 0 ); // (3) true
+
+### [An incomparable undefined](https://javascript.info/comparison#an-incomparable-undefined)
+The value undefined shouldn’t participate in comparisons at all:
+    alert( undefined > 0 ); // false (1)
+    alert( undefined < 0 ); // false (2)
+    alert( undefined == 0 ); // false (3)
+
+### Evade problems
+Treat any comparison with `undefined`/`null` except the strict equality `===` with exceptional care.
+
+Don’t use comparisons `>= > < <=` with a variable which may be `null`/`undefined`, unless you are really sure what you’re doing. If a variable can have such values, then check for them separately.
+
+
+
+
+
+
+
+
+
+
+
