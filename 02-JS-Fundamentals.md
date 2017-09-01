@@ -285,14 +285,112 @@ Chained assignments evaluate from right to left. First the rightmost expression 
     let a = 1;
     let b = 2;
 
-    let c = 3 - (a = b + 1);
-
-    alert( a ); // 3
-    alert( c ); // 0
+    let c = 3 - (a = b + 1);  // a = 3, c = 0
 
 In the example above, the result of `(a = b + 1)` is the value which is assigned to a (that is `3`). It is then used to subtract from `3`.
 
 Funny code, isn’t it? We should understand how it works, because sometimes we can see it in 3rd-party libraries, but shouldn’t write anything like that ourselves. Such tricks definitely don’t make the code clearer and readable.
 
-# COMPARISONS
+## Remainder %
+The result of a % b is the remainder of the integer division of a by b.
 
+    alert( 5 % 2 ); // 1 is a remainder of 5 divided by 2
+    alert( 8 % 3 ); // 2 is a remainder of 8 divided by 3
+    alert( 6 % 3 ); // 0 is a remainder of 6 divided by 3
+
+## Exponentiation **
+The exponentiation operator ** is a recent addition to the language.
+
+    alert( 2 ** 4 ); // 16 (2 * 2 * 2 * 2)
+
+The operator works for non-integer numbers of a and b as well, for instance:
+
+    alert( 4 ** (1/2) ); // 2 (power of 1/2 is the same as a square root, that's maths)
+    alert( 8 ** (1/3) ); // 2 (power of 1/3 is the same as a cubic root)
+
+## Increment/decrement
+Increasing or decreasing a number by one is among the most common numerical operations.
+
+Increment/decrement can be applied only to a variable. An attempt to use it on a value like 5++ will give an error.
+
+### Prefix Form vs Postfix Form
+Operators ++ and -- can be placed both after and before the variable.
+
+* **Postfix form**: when the operator goes after the variable. `counter++`.
+* **Prefix form**: when the operator stands before the variable. `++counter`.
+
+Is there any difference? Yes, but we can only see it if we use the returned value of `++`/`--`.
+
+Let’s clarify. As we know, all operators return a value. Increment/decrement is not an exception here. The prefix form returns the new value, while the postfix form returns the old value (prior to increment/decrement).
+
+To summarize:
+
+If the result of increment/decrement is not used, then there is no difference in which form to use:
+
+    let counter = 0;
+    counter++;
+    ++counter;
+    alert( counter ); // 2, the lines above did the same
+
+If we’d like to increase the value and use the result of the operator right now, then we need the prefix form:
+
+    let counter = 0;
+    alert( ++counter ); // 1
+
+If we’d like to increment, but use the previous value, then we need the postfix form:
+
+    let counter = 0;
+    alert( counter++ ); // 0
+
+### Increment/decrement among other operators
+Operators ++/-- can be used inside an expression as well. Their precedence is higher than most other arithmetical operations.
+
+    let counter = 1;
+    alert( 2 * ++counter ); // 4
+
+Though technically allowable, such notation usually makes the code less readable. One line does multiple things – not good.
+
+## Bitwise operators
+Bitwise operators treat arguments as 32-bit integer numbers and work on the level of their binary representation.
+
+The list of operators:
+* AND ( & )
+* OR ( | )
+* XOR ( ^ )
+* NOT ( ~ )
+* LEFT SHIFT ( << )
+* RIGHT SHIFT ( >> )
+* ZERO-FILL RIGHT SHIFT ( >>> )
+
+## Modify-in-place
+
+We often need to apply an operator to a variable and store the new result in it.
+
+    let n = 2;
+    n += 5; // now n=7 (same as n = n + 5)
+    n *= 2; // now n=14 (same as n = n * 2)
+
+    alert( n ); // 14
+
+Short “modify-and-assign” operators exist for all arithmetical and bitwise operators:  `*=`, `/=`, `+=`, `-=` etc.
+
+Such operators have the same precedence as a normal assignment, so they run after most other calculations:
+
+    let n = 2;
+    n *= 3 + 5; // n = 16
+
+## Comma Operator
+The comma operator allows us to evaluate several expressions, dividing them with a comma ','. Each of them is evaluated, but the result of only the last one is returned.
+
+    let a = (1+2, 3+4); // a = 7
+
+Comma operator has very low precedence, lower than =, so parentheses are important in the example above.
+
+[Comma examples](https://javascript.info/operators#comma)
+
+## [OPERATORS Exercises](https://javascript.info/operators#tasks)
+
+
+
+
+# COMPARISONS
