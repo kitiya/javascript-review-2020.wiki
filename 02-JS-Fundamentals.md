@@ -218,6 +218,81 @@ Most of these rules are easy to understand and memorize. The notable exceptions 
 ### [Exercises on type conversions](https://javascript.info/type-conversions#tasks)
 
 # OPERATOR
+## Terms: “unary”, “binary”, “operand”
+* **An operand** – is what operators are applied to. For instance in multiplication 5 * 2 there are two operands: the left operand is 5, and the right operand is 2. Sometimes people say “arguments” instead of “operands”.
+* **An operator** is unary if it has a single operand. For example, the unary negation "-" reverses the sign of the number.
+* **An operator** is binary if it has two operands. The same minus exists in the binary form as well.
+
+## Strings concatenation, binary +
+Usually the plus operator '+' sums numbers.
+
+But if the binary + is applied to strings, it merges (concatenates) them:
+
+Note that if any of operands is a string, then the other one is converted to a string too.
+
+    alert( '1' + 2 ); // "12"
+    alert( 2 + '1' ); // "21"
+
+    alert( 1 + 2 + '4' ); // "34"
+
+See, it doesn’t matter whether the first operand is a string or the second one. The rule is simple: if either operand is a string, then convert the other one into a string as well.
+
+String concatenation and conversion is a special feature of the binary plus "+". Other arithmetic operators work only with numbers. They always convert their operands to numbers.
+
+## Numeric conversion, unary +
+The plus + exist in two forms. The binary form that we used above and the unary form.
+
+The unary plus or, in other words, the plus operator + applied to a single value, doesn’t do anything with numbers, but if the operand is not a number, then it is converted into it.
+
+    // Converts non-numbers
+    alert( +true ); // 1
+    alert( +"" );   // 0
+
+It actually does the same as Number(...), but shorter.
+
+[See example about apples + oranges](https://javascript.info/operators#numeric-conversion-unary)
+
+## Operators precedence
+There are many operators in JavaScript. Every operator has a corresponding precedence number. The one with the bigger number executes first. If the precedence is the same, the execution order is from left to right.
+
+[The precedence table](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Operator_Precedence)
+
+| Precedence | Name | Sign |
+| --- | --- | --- |
+| ... | ... | ... |
+| 16 | unary plus | + |
+| 16 | unary negation | - |
+| 14 | multiplication | * |
+| 14 | division | / |
+| 13 | addition | + |
+| 13 | subtraction | - |
+| ... | ... | ... |
+| 3 | assignment | = |
+
+Note that unary operators are higher than corresponding binary ones
+
+## Assignment
+Let’s note that an assignment = is also an operator. It is listed in the precedence table with the very low priority of 3.
+
+### It is possible to chain assignments:
+
+    let a, b, c;
+    a = b = c = 2 + 2; // a = 4, b = 4, c = 4
+
+Chained assignments evaluate from right to left. First the rightmost expression `2+2` is evaluated then assigned to the variables on the left: `c`, `b` and `a`. At the end, all variables share a single value.
+
+### The assignment operator "=" returns a value
+    let a = 1;
+    let b = 2;
+
+    let c = 3 - (a = b + 1);
+
+    alert( a ); // 3
+    alert( c ); // 0
+
+In the example above, the result of `(a = b + 1)` is the value which is assigned to a (that is `3`). It is then used to subtract from `3`.
+
+Funny code, isn’t it? We should understand how it works, because sometimes we can see it in 3rd-party libraries, but shouldn’t write anything like that ourselves. Such tricks definitely don’t make the code clearer and readable.
 
 # COMPARISONS
 
