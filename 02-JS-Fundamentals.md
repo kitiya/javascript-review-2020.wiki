@@ -525,6 +525,18 @@ Let’s recall the conversion rules from the chapter Type Conversions:
 * A number `0`, an empty string `""`, `null`, `undefined` and `NaN` become `false`. Because of that they are called “falsy” values.
 * Other values become `true`, so they are called “truthy”.
 
+## Several conditions: “else if”
+
+    let year = prompt('In which year was ECMAScript-2015 specification published?', '');
+
+    if (year < 2017) {
+      alert( 'Too early...' );
+    } else if (year > 2017) {
+      alert( 'Too late' );
+    } else {
+      alert( 'Exactly!' );
+    }
+
 ## Ternary operator ‘?’
 The operator is represented by a question mark `"?"`. The formal term “ternary” means that the operator has three operands. It is actually the one and only operator in JavaScript which has that many.
 
@@ -554,4 +566,130 @@ We don’t assign a result to a variable here. The idea is to execute different 
 
 It is not recommended to use the question mark operator in this way.
 
-## [Task - IfElse](https://javascript.info/ifelse#tasks)
+## [Tasks - IfElse](https://javascript.info/ifelse#tasks)
+
+# LOGICAL OPERATORS
+There are three logical operators in JavaScript: || (OR), && (AND), ! (NOT).
+
+Although they are called “logical”, they can be applied to values of any type, not only boolean. The result can also be of any type.
+
+## || (OR)
+
+    result = a || b;
+
+If an operand is not boolean, then it’s converted to boolean for the evaluation.
+
+    alert( 1 || 0 );   // true
+
+### OR seeks the first truthy value
+Given multiple OR’ed values:
+
+    result = value1 || value2 || value3;
+
+The OR `"||"` operator does the following:
+* Evaluate operands from left to right.
+* For each operand, convert it to boolean. If the result is `true`, then stop and return the original value of that operand.
+* If all other operands have been assessed (i.e. all were `falsy`), return the last operand.
+
+A value is returned in its original form, without the conversion.
+
+In other words, a chain of OR `"||"` returns the first truthy value or the last one if no such value is found.
+
+For instance:
+
+    alert( 1 || 0 ); // 1 (1 is truthy)
+    alert( true || 'no matter what' ); // (true is truthy)
+
+    alert( null || 1 ); // 1 (1 is the first truthy value)
+    alert( null || 0 || 1 ); // 1 (the first truthy value)
+    alert( undefined || null || 0 ); // 0 (all falsy, returns the last value)
+
+[That leads to some interesting usages compared to a “pure, classical, boolean-only OR”.](https://javascript.info/logical-operators#or-seeks-the-first-truthy-value)
+1. **Getting the first truthy value from the list of variables or expressions. 
+1. **Short-circuit evaluation.**
+
+## && (AND)
+Just as for OR, any value is allowed as an operand of AND:
+
+    let hour = 12;
+    let minute = 30;
+
+    if (hour == 12 && minute == 30) {
+      alert( 'Time is 12:30' );
+    }
+
+### AND seeks the first falsy value
+Given multiple AND’ed values:
+
+    result = value1 && value2 && value3;
+
+The AND "&&" operator does the following:
+* Evaluate operands from left to right.
+* For each operand, convert it to a boolean. If the result is false, stop and return the original value of that operand.
+* If all other operands have been assessed (i.e. all were truthy), return the last operand.
+
+In other words, AND returns the first falsy value or the last value if none were found.
+
+The rules above are similar to OR. The difference is that AND returns the first falsy value while OR returns the first truthy one.
+
+Examples:
+
+    // if the first operand is truthy,
+    // AND returns the second operand:
+    alert( 1 && 0 ); // 0
+    alert( 1 && 5 ); // 5
+
+    // if the first operand is falsy,
+    // AND returns it. The second operand is ignored
+    alert( null && 5 ); // null
+    alert( 0 && "no matter what" ); // 0
+
+    // We can also pass several values in a row. See how the first falsy one is returned:
+    alert( 1 && 2 && null && 3 ); // null
+
+    // When all values are truthy, the last value is returned:
+    alert( 1 && 2 && 3 ); // 3, the last one
+
+### AND `&&` executes before OR `||`
+The precedence of the AND && operator is higher than OR ||, so it executes before OR.
+
+    // In the code below 1 && 0 is calculated first:
+    alert( 5 || 1 && 0 ); // 5
+
+Just like OR, the AND `&&` operator can sometimes replace if.
+
+For instance:
+
+    let x = 1;
+    (x > 0) && alert( 'Greater than zero!' );
+
+The action in the right part of && would execute only if the evaluation reaches it. That is: only if (x > 0) is true.
+
+## ! (NOT)
+The operator accepts a single argument and does the following:
+1. Converts the operand to boolean type: true/false.
+1. Returns an inverse value.
+
+For instance:
+
+    alert( !true ); // false
+    alert( !0 ); // true
+
+A double NOT !! is sometimes used for converting a value to boolean type:
+
+    alert( !!"non-empty string" ); // true
+    alert( !!null ); // false
+
+There’s a little more verbose way to do the same thing – a built-in Boolean function:
+
+    alert( Boolean("non-empty string") ); // true
+    alert( Boolean(null) ); // false
+
+## [Tasks - Logical Operators](https://javascript.info/logical-operators#tasks)
+
+
+
+
+
+
+
