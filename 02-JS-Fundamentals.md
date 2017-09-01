@@ -39,21 +39,6 @@ At this point in time it’s enough to know about it in general:
 1. The strict mode is supported by all modern browsers.
 1. It’s always recommended to start scripts with "use strict". 
 
-
-***
-
-## JavaScript Output
-JavaScript can "display" data in different ways:
-* Writing into an HTML element, using **innerHTML**.
-* Writing into the HTML output using **document.write()**.
-* Writing into an alert box, using **window.alert()**.
-* Writing into the browser console, using **console.log()**.
-
-## JavaScript Values
-The JavaScript syntax defines two types of values: Fixed values and variable values.
-
-Fixed values are called **literals**. Variable values are called **variables**.
-
 ## Variables
 We can declare variables to store data. That can be done using `var `or `let `or `const`.
 
@@ -66,9 +51,22 @@ There are two limitations for a variable name in JavaScript:
 * The name must contain only letters, digits, symbols $ and _.
 * The first character must not be a digit.
 
-camelCase is commonly used. 
+**camelCase **is commonly used. 
 
-Non-english letters are allowed, but not recommended
+**Case matters** - Variables named apple and AppLE – are two different variables.
+
+**Non-english letters** are allowed, but not recommended
+
+### Reserved names
+There is a list of reserved words, which cannot be used as variable names, because they are used by the language itself.
+
+JavaScript **keywords** are used to identify actions to be performed.
+For example, the **var** keyword tells the browser to create variables:
+
+[JavaScript Reserved Words](https://www.w3schools.com/js/js_reserved.asp)
+
+### An assignment without use strict
+Normally, we need to define a variable before using it. But in the old times, it was technically possible to create a variable by a mere assignment of the value, without `let`. This still works now if we don’t put `use strict`. The behavior is kept for compatibility with old scripts.
 
 ### let
 Modern JavaScript uses the **let** keyword to declare variables.
@@ -93,11 +91,22 @@ These differences are actually a bad thing most of time. First, we can’t creat
 
 **var** variables are either function-wide or global, they are visible through blocks.
 
-## Keywords
-JavaScript **keywords** are used to identify actions to be performed.
-For example, the **var** keyword tells the browser to create variables:
 
-[JavaScript Reserved Words](https://www.w3schools.com/js/js_reserved.asp)
+***
+
+## JavaScript Output
+JavaScript can "display" data in different ways:
+* Writing into an HTML element, using **innerHTML**.
+* Writing into the HTML output using **document.write()**.
+* Writing into an alert box, using **window.alert()**.
+* Writing into the browser console, using **console.log()**.
+
+## JavaScript Values
+The JavaScript syntax defines two types of values: Fixed values and variable values.
+
+Fixed values are called **literals**. Variable values are called **variables**.
+
+
 
 ## Identifiers
 Identifiers are names.
