@@ -513,3 +513,45 @@ shows a message and waits for the user to press “OK” or “CANCEL”. It ret
 
     let isBoss = confirm("Are you the boss?");
     alert( isBoss ); // true if OK is pressed
+
+# CONDITIONAL OPERATORS: IF, '?'
+## The “if” statement
+The “if” statement gets a condition, evaluates it and, if the result is `true`, executes the code.
+
+## Boolean conversion
+The if (…) statement evaluates the expression in parentheses and converts it to the boolean type.
+
+Let’s recall the conversion rules from the chapter Type Conversions:
+* A number `0`, an empty string `""`, `null`, `undefined` and `NaN` become `false`. Because of that they are called “falsy” values.
+* Other values become `true`, so they are called “truthy”.
+
+## Ternary operator ‘?’
+The operator is represented by a question mark `"?"`. The formal term “ternary” means that the operator has three operands. It is actually the one and only operator in JavaScript which has that many.
+
+    let result = condition ? value1 : value2
+
+The condition is evaluated, if it’s truthy then value1 is returned, otherwise – value2.
+
+    let accessAllowed = (age > 18) ? true : false;
+
+Note: In the example above it’s possible to evade the question mark operator, because the comparison by itself returns true/false:
+ 
+    // the same
+    let accessAllowed = age > 18;
+
+### Multiple ‘?’
+A sequence of question mark "?" operators allows returning a value that depends on more than one condition.
+
+### Non-traditional use of ‘?’
+
+Sometimes the question mark '?' is used as a replacement for if:
+
+    let company = prompt('Which company created JavaScript?', '');
+
+    (company == 'Netscape') ? alert('Right!') : alert('Wrong.');
+
+We don’t assign a result to a variable here. The idea is to execute different code depending on the condition.
+
+It is not recommended to use the question mark operator in this way.
+
+## [Task - IfElse](https://javascript.info/ifelse#tasks)
