@@ -70,7 +70,7 @@ The `typeof` operator allows us to see which type is stored in the variable.
 * Returns a string with the name of the type, like `"string"`.
 * For `null` returns `"object"` – that’s an error in the language, it’s not an object in fact.
 
-## A number
+## 1. A number
 The number type serves both for integer and floating point numbers.
 
 Besides regular numbers, there are so-called “special numeric values” which also belong to the "number" type: `Infinity`, -`Infinity` and `NaN`.
@@ -82,7 +82,7 @@ The script will never stop with a fatal error (“die”). At worst we’ll get 
 
 [More details about Numbers](https://javascript.info/number)
 
-## A string
+## 2. A string
 A string in JavaScript must be quoted.
 
 In JavaScript, there are 3 types of quotes.
@@ -103,17 +103,17 @@ In JavaScript, there is no such type. There’s only one type: `string`. A strin
 
 [More details about Strings](https://javascript.info/string)
 
-## A boolean (logical type)
+## 3. A boolean (logical type)
 The boolean type has only two values: `true` and `false`.
 
-## The “null” value
+## 4. The “null” value
 In JavaScript null is not a “reference to a non-existing object” or a “null pointer” like in some other languages.
 
 It’s just a special value which has the sense of “nothing”, “empty” or “value unknown”.
 
     let age = null;
 
-## The “undefined” value
+## 5. The “undefined” value
 The special value undefined stands apart. It makes a type of its own, just like null.
 
 The meaning of undefined is “value is not assigned”.
@@ -129,12 +129,12 @@ Technically, it is possible to assign any variable to undefined:
 
 But it’s not recommended to do that. Normally, we use null to write an “empty” or an “unknown” value into the variable, and undefined is only used for checks, to see if the variable is assigned or similar.
 
-## Objects
+## 6. Objects
 The `object` type is special.
 
 All other types are called “primitive”, because their values can contain only a single thing (be it a string or a number or whatever). In contrast, objects are used to store collections of data and more complex entities.
 
-## Symbols
+## 7. Symbols
 The `symbol` type is used to create unique identifiers for objects. We have to mention it here for completeness, but it’s better to study them after objects.
 
 ## The typeof operator
