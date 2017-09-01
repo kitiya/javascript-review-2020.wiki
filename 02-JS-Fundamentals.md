@@ -37,11 +37,11 @@ To declare a constant (unchanging) variable, one can use const instead of let:
 ### Uppercase constants
 Capital-named constants are only used as aliases for “hard-coded” values.
 
-`const COLOR_RED = "#F00";`
+    const COLOR_RED = "#F00";
 
 Being a “constant” just means that the value never changes. But there are constants that are known prior to execution (like a hexadecimal value for red), and there are those that are calculated in run-time, during the execution, but do not change after the assignment.
 
-`const pageLoadTime = /* time taken by a webpage to load */;`
+    const pageLoadTime = /* time taken by a webpage to load */;
 
 ## Var
 **var** variables are either function-wide or global, they are visible through blocks.
@@ -94,7 +94,7 @@ Double and single quotes are “simple” quotes. There’s no difference betwee
 
 Backticks are “extended functionality” quotes. They allow us to embed variables and expressions into a string by wrapping them in `${…}`, for example:
 
-``alert( `the result is ${1 + 2}` ); // the result is 3``
+    alert( `the result is ${1 + 2}` ); // the result is 3
 
 ### There is no character type.
 In some languages, there is a special “character” type for a single character. For example, in the C language and in Java it is `char`.
@@ -111,7 +111,7 @@ In JavaScript null is not a “reference to a non-existing object” or a “nul
 
 It’s just a special value which has the sense of “nothing”, “empty” or “value unknown”.
 
-`let age = null;`
+    let age = null;
 
 ## The “undefined” value
 The special value undefined stands apart. It makes a type of its own, just like null.
@@ -128,6 +128,40 @@ Technically, it is possible to assign any variable to undefined:
     alert(x); // "undefined"
 
 But it’s not recommended to do that. Normally, we use null to write an “empty” or an “unknown” value into the variable, and undefined is only used for checks, to see if the variable is assigned or similar.
+
+## Objects
+The `object` type is special.
+
+All other types are called “primitive”, because their values can contain only a single thing (be it a string or a number or whatever). In contrast, objects are used to store collections of data and more complex entities.
+
+## Symbols
+The `symbol` type is used to create unique identifiers for objects. We have to mention it here for completeness, but it’s better to study them after objects.
+
+## The typeof operator
+The typeof operator returns the type of the argument. It’s useful when we want to process values of different types differently, or just want to make a quick check.
+
+It supports two forms of syntax:
+1. As an operator: `typeof x`.
+1. Function style: `typeof(x)`.
+
+In other words, it works both with the brackets or without them. The result is the same.
+
+The call to `typeof x` returns a string with the type name:
+
+    typeof undefined      // "undefined"
+    typeof 0              // "number"
+    typeof true           // "boolean"
+    typeof "foo"          // "string"
+    typeof Symbol("id")   // "symbol"
+    typeof Math           // "object"  (1)
+    typeof null           // "object"  (2)
+    typeof alert          // "function"  (3)
+
+The last three lines may need additional explanations:
+
+1. `Math` is a built-in object that provides mathematical operations.
+1. The result of `typeof null` is `"object"`. That’s wrong. It is an officially recognized error in typeof, kept for compatibility. Of course, `null` is not an object. It is a special value with a separate type of its own. So, again, that’s an error in the language.
+1. The result of `typeof alert` is `"function"`, because `alert` is a function of the language.There’s no special “function” type in the language. Functions belong to the object type. But `typeof` treats them differently. Formally, it’s incorrect, but very convenient in practice.
 
 # TYPE CONVERSIONS
 
