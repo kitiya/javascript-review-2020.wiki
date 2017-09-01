@@ -215,6 +215,8 @@ Most of these rules are easy to understand and memorize. The notable exceptions 
 * `"0"` and space-only strings like `" "` are true as a boolean.
 * Addition `+`, If one of the added values is a string, then another one is also converted to a string.
 
+### [Exercises on type conversions](https://javascript.info/type-conversions#tasks)
+
 # OPERATOR
 
 # COMPARISONS
