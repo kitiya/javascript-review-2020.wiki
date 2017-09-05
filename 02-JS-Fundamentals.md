@@ -8,7 +8,7 @@ Contents
 1. [Conditional Operators: if](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#conditional-operators-if-)
 1. [Logical Operators](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#logical-operators)
 1. [Loops: while and for](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#loops-while-and-for)
-1. [The "switch" Statement]
+1. [The "switch" Statement](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#the-switch-statement)
 1. [Functions]
 1. [Function Expressions and Arrows]
 1. [Javascript Specials]
