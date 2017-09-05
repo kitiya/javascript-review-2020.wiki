@@ -9,7 +9,7 @@ Contents
 1. [Logical Operators](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#logical-operators)
 1. [Loops: while and for](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#loops-while-and-for)
 1. [The "switch" Statement](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#the-switch-statement)
-1. [Functions]
+1. [Functions](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#functions)
 1. [Function Expressions and Arrows]
 1. [Javascript Specials]
 
@@ -998,9 +998,9 @@ Let’s emphasize that the equality check is always strict. The values must be o
 
 A function declaration looks like this:
 
-function name(parameters, delimited, by, comma) {
-  /* code */
-}
+    function name(parameters, delimited, by, comma) {
+      /* code */
+    }
 
 * Values passed to a function as parameters are copied to its local variables.
 * A function may access outer variables. But it works only from inside out. The code outside of the function doesn’t see its local variables.
@@ -1032,70 +1032,70 @@ The `function` keyword goes first, then goes the _name of the function_, then a 
 
 A variable declared inside a function is only visible inside that function.
 
-function showMessage() {
-  let message = "Hello, I'm JavaScript!"; // local variable
+    function showMessage() {
+      let message = "Hello, I'm JavaScript!"; // local variable
 
-  alert( message );
-}
+      alert( message );
+    }
 
-showMessage(); // Hello, I'm JavaScript!
+    showMessage(); // Hello, I'm JavaScript!
 
-alert( message ); // <-- Error! The variable is local to the function
+    alert( message ); // <-- Error! The variable is local to the function
 
 ## Outer variables
 
 A function can access an outer variable as well, for example:
 
-let userName = 'John';
+    let userName = 'John';
 
-function showMessage() {
-  let message = 'Hello, ' + userName;
-  alert(message);
-}
+    function showMessage() {
+      let message = 'Hello, ' + userName;
+      alert(message);
+    }
 
-showMessage(); // Hello, John
+    showMessage(); // Hello, John
 
 The function has full access to the outer variable. It can modify it as well.
 
-let userName = 'John';
+    let userName = 'John';
 
-function showMessage() {
-  userName = "Bob"; // (1) changed the outer variable
+    function showMessage() {
+      userName = "Bob"; // (1) changed the outer variable
 
-  let message = 'Hello, ' + userName;
-  alert(message);
-}
+      let message = 'Hello, ' + userName;
+      alert(message);
+    }
 
-alert( userName ); // John before the function call
+    alert( userName ); // John before the function call
 
-showMessage();
+    showMessage();
 
-alert( userName ); // Bob, the value was modified by the function
+    alert( userName ); // Bob, the value was modified by the function
 
 The outer variable is only used if there’s no local one. So an occasional modification may happen if we forget let.
 
 If a same-named variable is declared inside the function then it shadows the outer one. For instance, in the code below the function uses the local userName. The outer one is ignored:
 
-let userName = 'John';
+    let userName = 'John';
 
-function showMessage() {
-  let userName = "Bob"; // declare a local variable
+    function showMessage() {
+      let userName = "Bob"; // declare a local variable
 
-  let message = 'Hello, ' + userName; // Bob
-  alert(message);
-}
+      let message = 'Hello, ' + userName; // Bob
+      alert(message);
+    }
 
-// the function will create and use it's own userName
-showMessage();
+    // the function will create and use it's own userName
+    showMessage();
 
-alert( userName ); // John, unchanged, the function did not access the outer variable
+    alert( userName ); // John, unchanged, the function did not access the outer variable
 
 ### Global variables
 Variables declared outside of any function, such as the outer userName in the code above, are called global.
 
 Global variables are visible from any function (unless shadowed by locals).
 
-Usually, a function declares all variables specific to its task, and global variables only store project-level data, so important that it really must be seen from anywhere. Modern code has few or no globals. Most variables reside in their functions.
+Usually, a function declares all variables specific to its task, and global variables only store project-level data, so important that it really must be seen from anywhere. **Modern code has few or no globals. Most variables reside in their functions.**
 
 ## Parameters
 
@@ -1103,30 +1103,30 @@ We can pass arbitrary data to functions using parameters (also called function a
 
 In the example below, the function has two parameters: from and text.
 
-function showMessage(from, text) { // arguments: from, text
-  alert(from + ': ' + text);
-}
+    function showMessage(from, text) { // arguments: from, text
+      alert(from + ': ' + text);
+    }
 
-showMessage('Ann', 'Hello!'); // Ann: Hello! (*)
-showMessage('Ann', "What's up?"); // Ann: What's up? (**)
+    showMessage('Ann', 'Hello!'); // Ann: Hello! (*)
+    showMessage('Ann', "What's up?"); // Ann: What's up? (**)
 
 When the function is called in lines (*) and (**), the given values are copied to local variables from and text. Then the function uses them.
 
 Here’s one more example: we have a variable from and pass it to the function. Please note: the function changes from, but the change is not seen outside, because a function always gets a copy of the value:
 
-function showMessage(from, text) {
+    function showMessage(from, text) {
 
-  from = '*' + from + '*'; // make "from" look nicer
+      from = '*' + from + '*'; // make "from" look nicer
 
-  alert( from + ': ' + text );
-}
+      alert( from + ': ' + text );
+    }
 
-let from = "Ann";
+    let from = "Ann";
 
-showMessage(from, "Hello"); // *Ann*: Hello
+    showMessage(from, "Hello"); // *Ann*: Hello
 
-// the value of "from" is the same, the function modified a local copy
-alert( from ); // Ann
+    // the value of "from" is the same, the function modified a local copy
+    alert( from ); // Ann
 
 ## Default values
 
@@ -1138,18 +1138,18 @@ That’s not an error. Such a call would output "Ann: undefined". There’s no t
 
 If we want to use a “default” text in this case, then we can specify it after =:
 
-function showMessage(from, text = "no text given") {
-  alert( from + ": " + text );
-}
+    function showMessage(from, text = "no text given") {
+      alert( from + ": " + text );
+    }
 
-showMessage("Ann"); // Ann: no text given
+    showMessage("Ann"); // Ann: no text given
 
 Here "no text given" is a string, but it can be a more complex expression, which is only evaluated and assigned if the parameter is missing. So, this is also possible:
 
-function showMessage(from, text = anotherFunction()) {
-  // anotherFunction() only executed if no text given
-  // its result becomes the value of text
-}
+    function showMessage(from, text = anotherFunction()) {
+      // anotherFunction() only executed if no text given
+      // its result becomes the value of text
+    }
 
 ## Returning a value
 A function can return a value back into the calling code as the result.
@@ -1158,32 +1158,32 @@ The directive return can be in any place of the function.
 
 There may be many occurrences of return in a single function. For instance:
 
-function checkAge(age) {
-  if (age > 18) {
-    return true;
-  } else {
-    return confirm('Got a permission from the parents?');
-  }
-}
+    function checkAge(age) {
+      if (age > 18) {
+        return true;
+      } else {
+        return confirm('Got a permission from the parents?');
+      }
+    }
 
-let age = prompt('How old are you?', 18);
+    let age = prompt('How old are you?', 18);
 
-if ( checkAge(age) ) {
-  alert( 'Access granted' );
-} else {
-  alert( 'Access denied' );
-}
+    if ( checkAge(age) ) {
+      alert( 'Access granted' );
+    } else {
+      alert( 'Access denied' );
+    }
 
 It is possible to use return without a value. That causes the function to exit immediately.
 
-function showMovie(age) {
-  if ( !checkAge(age) ) {
-    return;
-  }
+    function showMovie(age) {
+      if ( !checkAge(age) ) {
+        return;
+      }
 
-  alert( "Showing you the movie" ); // (*)
-  // ...
-}
+      alert( "Showing you the movie" ); // (*)
+      // ...
+    }
 
 In the code above, if checkAge(age) returns false, then showMovie won’t proceed to the alert.
 
