@@ -993,6 +993,476 @@ Let’s emphasize that the equality check is always strict. The values must be o
 * For `2` the second `alert` runs.
 * But for `3`, the result of the `prompt` is a string `"3"`, which is not strictly equal `===` to the number `3`. So we’ve got a dead code in `case 3`! The `default` variant will execute.
 
+# Functions
+## Summary
+
+A function declaration looks like this:
+
+function name(parameters, delimited, by, comma) {
+  /* code */
+}
+
+* Values passed to a function as parameters are copied to its local variables.
+* A function may access outer variables. But it works only from inside out. The code outside of the function doesn’t see its local variables.
+* A function can return a value. If it doesn’t then its result is undefined.
+
+To make the code clean and easy to understand, it’s recommended to use mainly local variables and parameters in the function, not outer variables.
+
+It is always easier to understand a function which gets parameters, works with them and returns a result than a function which gets no parameters, but modifies outer variables as a side-effect.
+
+Function naming:
+
+* A name should clearly describe what the function does. When we see a function call in the code, a good name instantly gives us an understanding what it does and returns.
+* A function is an action, so function names are usually verbal.
+* There exist many well-known function prefixes like create…, show…, get…, check… and so on. Use them to hint what a function does.
+
+Functions are the main building blocks of scripts. Now we’ve covered the basics, so we actually can start creating and using them. But that’s only the beginning of the path. We are going to return to them many times, going more deeply into their advanced features.
+
+## Function Declaration
+The `function` keyword goes first, then goes the _name of the function_, then a list of _parameters_ in the brackets (empty in the example above) and finally the code of the function, also named “_the function body_”.
+
+    function showMessage() {
+      alert( 'Hello everyone!' );
+    }
+
+    showMessage();
+    showMessage();
+
+## Local variables
+
+A variable declared inside a function is only visible inside that function.
+
+function showMessage() {
+  let message = "Hello, I'm JavaScript!"; // local variable
+
+  alert( message );
+}
+
+showMessage(); // Hello, I'm JavaScript!
+
+alert( message ); // <-- Error! The variable is local to the function
+
+## Outer variables
+
+A function can access an outer variable as well, for example:
+
+let userName = 'John';
+
+function showMessage() {
+  let message = 'Hello, ' + userName;
+  alert(message);
+}
+
+showMessage(); // Hello, John
+
+The function has full access to the outer variable. It can modify it as well.
+
+let userName = 'John';
+
+function showMessage() {
+  userName = "Bob"; // (1) changed the outer variable
+
+  let message = 'Hello, ' + userName;
+  alert(message);
+}
+
+alert( userName ); // John before the function call
+
+showMessage();
+
+alert( userName ); // Bob, the value was modified by the function
+
+The outer variable is only used if there’s no local one. So an occasional modification may happen if we forget let.
+
+If a same-named variable is declared inside the function then it shadows the outer one. For instance, in the code below the function uses the local userName. The outer one is ignored:
+
+let userName = 'John';
+
+function showMessage() {
+  let userName = "Bob"; // declare a local variable
+
+  let message = 'Hello, ' + userName; // Bob
+  alert(message);
+}
+
+// the function will create and use it's own userName
+showMessage();
+
+alert( userName ); // John, unchanged, the function did not access the outer variable
+
+### Global variables
+Variables declared outside of any function, such as the outer userName in the code above, are called global.
+
+Global variables are visible from any function (unless shadowed by locals).
+
+Usually, a function declares all variables specific to its task, and global variables only store project-level data, so important that it really must be seen from anywhere. Modern code has few or no globals. Most variables reside in their functions.
+
+## Parameters
+
+We can pass arbitrary data to functions using parameters (also called function arguments) .
+
+In the example below, the function has two parameters: from and text.
+
+function showMessage(from, text) { // arguments: from, text
+  alert(from + ': ' + text);
+}
+
+showMessage('Ann', 'Hello!'); // Ann: Hello! (*)
+showMessage('Ann', "What's up?"); // Ann: What's up? (**)
+
+When the function is called in lines (*) and (**), the given values are copied to local variables from and text. Then the function uses them.
+
+Here’s one more example: we have a variable from and pass it to the function. Please note: the function changes from, but the change is not seen outside, because a function always gets a copy of the value:
+
+function showMessage(from, text) {
+
+  from = '*' + from + '*'; // make "from" look nicer
+
+  alert( from + ': ' + text );
+}
+
+let from = "Ann";
+
+showMessage(from, "Hello"); // *Ann*: Hello
+
+// the value of "from" is the same, the function modified a local copy
+alert( from ); // Ann
+
+## Default values
+
+If a parameter is not provided, then its value becomes undefined.
+
+    showMessage("Ann");
+
+That’s not an error. Such a call would output "Ann: undefined". There’s no text, so it’s assumed that text === undefined.
+
+If we want to use a “default” text in this case, then we can specify it after =:
+
+function showMessage(from, text = "no text given") {
+  alert( from + ": " + text );
+}
+
+showMessage("Ann"); // Ann: no text given
+
+Here "no text given" is a string, but it can be a more complex expression, which is only evaluated and assigned if the parameter is missing. So, this is also possible:
+
+function showMessage(from, text = anotherFunction()) {
+  // anotherFunction() only executed if no text given
+  // its result becomes the value of text
+}
+
+## Returning a value
+A function can return a value back into the calling code as the result.
+
+The directive return can be in any place of the function.
+
+There may be many occurrences of return in a single function. For instance:
+
+function checkAge(age) {
+  if (age > 18) {
+    return true;
+  } else {
+    return confirm('Got a permission from the parents?');
+  }
+}
+
+let age = prompt('How old are you?', 18);
+
+if ( checkAge(age) ) {
+  alert( 'Access granted' );
+} else {
+  alert( 'Access denied' );
+}
+
+It is possible to use return without a value. That causes the function to exit immediately.
+
+function showMovie(age) {
+  if ( !checkAge(age) ) {
+    return;
+  }
+
+  alert( "Showing you the movie" ); // (*)
+  // ...
+}
+
+In the code above, if checkAge(age) returns false, then showMovie won’t proceed to the alert.
+
+### A function with an empty return or without it returns undefined
+
+### Never add a newline between return and the value
+
+## Naming a function
+
+It is a widespread practice to start a function with a verbal prefix which vaguely describes the action.
+
+For instance, functions that start with "show" usually show something.
+
+Function starting with…
+
+* "get…" – return a value,
+* "calc…" – calculate something,
+* "create…" – create something,
+* "check…" – check something and return a boolean, etc.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
