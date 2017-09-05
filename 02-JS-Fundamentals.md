@@ -1,3 +1,18 @@
+Contents
+Variables
+Data Types
+Type Conversions
+Operators
+Comparisons
+Interaction: alert, prompt, confirm
+Conditional Operators: if
+Logical Operators
+Loops: while and for
+The "switch" Statement
+Functions
+Function Expressions and Arrows
+Javascript Specials
+
 # VARIABLES
 We can declare variables to store data. That can be done using `var `or `let `or `const`.
 
