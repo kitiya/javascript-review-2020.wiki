@@ -7,7 +7,7 @@ Contents
 1. [Interaction: alert, prompt, confirm](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#interaction-alert-prompt-confirm)
 1. [Conditional Operators: if](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#conditional-operators-if-)
 1. [Logical Operators](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#logical-operators)
-1. [Loops: while and for]
+1. [Loops: while and for](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#loops-while-and-for)
 1. [The "switch" Statement]
 1. [Functions]
 1. [Function Expressions and Arrows]
@@ -905,10 +905,93 @@ For example, it is impossible to do this:
 
 The call to a `break/continue` is only possible from inside the loop, and the label must be somewhere upwards from the directive.
 
+# The "switch" statement
+A `switch` statement can replace multiple `if` checks.
 
+It gives a more descriptive way to compare a value with multiple variants.
 
+## The syntax
 
+The `switch` has one or more `case` blocks and an optional default.
 
+    let a = 2 + 2;
+
+    switch (a) {
+      case 3:
+        alert( 'Too small' );
+        break;
+      case 4:
+        alert( 'Exactly!' );
+        break;
+      case 5:
+        alert( 'Too large' );
+        break;
+      default:
+        alert( "I don't know such values" );
+    }
+
+**If there is no `break` then the execution continues with the next `case` without any checks.**
+
+### Any expression can be a `switch/case` argument
+Both `switch` and `case` allow arbitrary expressions.
+
+    let a = "1";
+    let b = 0;
+
+    switch (+a) {
+      case b + 1:
+        alert("this runs, because +a is 1, exactly equals b+1");
+        break;
+
+      default:
+        alert("this doesn't run");
+    }
+
+### Grouping of “case”
+
+Several variants of `case` which share the same code can be grouped.
+
+    let a = 2 + 2;
+
+    switch (a) {
+      case 4:
+        alert('Right!');
+        break;
+
+      case 3:                    // (*) grouped two cases
+      case 5:
+        alert('Wrong!');
+        alert("Why don't you take a math class?");
+        break;
+
+      default:
+        alert('The result is strange. Really.');
+    }
+
+### Type matters
+Let’s emphasize that the equality check is always strict. The values must be of the same type to match.
+
+   let arg = prompt("Enter a value?")
+   switch (arg) {
+     case '0':
+     case '1':
+       alert( 'One or zero' );
+       break;
+
+     case '2':
+       alert( 'Two' );
+       break;
+
+     case 3:
+       alert( 'Never executes!' );
+       break;
+     default:
+       alert( 'An unknown value' )
+    }
+
+* For `0`, `1`, the first `alert` runs.
+* For `2` the second `alert` runs.
+* But for `3`, the result of the `prompt` is a string `"3"`, which is not strictly equal `===` to the number `3`. So we’ve got a dead code in `case 3`! The `default` variant will execute.
 
 
 
