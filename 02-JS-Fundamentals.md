@@ -702,7 +702,7 @@ There’s a little more verbose way to do the same thing – a built-in Boolean 
 
 ## [Tasks - Logical Operators](https://javascript.info/logical-operators#tasks)
 
-# Loops: while and for
+# LOOPS: WHILE AND FOR
 ## Summary
 We will cover 3 types of loops:
 
@@ -905,7 +905,7 @@ For example, it is impossible to do this:
 
 The call to a `break/continue` is only possible from inside the loop, and the label must be somewhere upwards from the directive.
 
-# The "switch" statement
+# THE "SWITCH" STATEMENT
 A `switch` statement can replace multiple `if` checks.
 
 It gives a more descriptive way to compare a value with multiple variants.
@@ -993,7 +993,7 @@ Let’s emphasize that the equality check is always strict. The values must be o
 * For `2` the second `alert` runs.
 * But for `3`, the result of the `prompt` is a string `"3"`, which is not strictly equal `===` to the number `3`. So we’ve got a dead code in `case 3`! The `default` variant will execute.
 
-# Functions
+# FUNCTIONS
 ## Summary
 
 A function declaration looks like this:
@@ -1004,7 +1004,7 @@ A function declaration looks like this:
 
 * Values passed to a function as parameters are copied to its local variables.
 * A function may access outer variables. But it works only from inside out. The code outside of the function doesn’t see its local variables.
-* A function can return a value. If it doesn’t then its result is undefined.
+* A function can return a value. If it doesn’t then its result is `undefined`.
 
 To make the code clean and easy to understand, it’s recommended to use mainly local variables and parameters in the function, not outer variables.
 
@@ -1014,9 +1014,7 @@ Function naming:
 
 * A name should clearly describe what the function does. When we see a function call in the code, a good name instantly gives us an understanding what it does and returns.
 * A function is an action, so function names are usually verbal.
-* There exist many well-known function prefixes like create…, show…, get…, check… and so on. Use them to hint what a function does.
-
-Functions are the main building blocks of scripts. Now we’ve covered the basics, so we actually can start creating and using them. But that’s only the beginning of the path. We are going to return to them many times, going more deeply into their advanced features.
+* There exist many well-known function prefixes like `create…`, `show…`, `get…`, `check…` and so on. Use them to hint what a function does.
 
 ## Function Declaration
 The `function` keyword goes first, then goes the _name of the function_, then a list of _parameters_ in the brackets (empty in the example above) and finally the code of the function, also named “_the function body_”.
@@ -1072,9 +1070,9 @@ The function has full access to the outer variable. It can modify it as well.
 
     alert( userName ); // Bob, the value was modified by the function
 
-The outer variable is only used if there’s no local one. So an occasional modification may happen if we forget let.
+The outer variable is only used if there’s no local one. So an occasional modification may happen if we forget `let`.
 
-If a same-named variable is declared inside the function then it shadows the outer one. For instance, in the code below the function uses the local userName. The outer one is ignored:
+If a same-named variable is declared inside the function then it shadows the outer one. For instance, in the code below the function uses the local `userName`. The outer one is ignored:
 
     let userName = 'John';
 
@@ -1091,7 +1089,7 @@ If a same-named variable is declared inside the function then it shadows the out
     alert( userName ); // John, unchanged, the function did not access the outer variable
 
 ### Global variables
-Variables declared outside of any function, such as the outer userName in the code above, are called global.
+Variables declared outside of any function, such as the outer `userName` in the code above, are called global.
 
 Global variables are visible from any function (unless shadowed by locals).
 
@@ -1103,16 +1101,16 @@ We can pass arbitrary data to functions using parameters (also called function a
 
 In the example below, the function has two parameters: from and text.
 
-    function showMessage(from, text) { // arguments: from, text
+    function showMessage(from, text) { // arguments: `from`, `text`
       alert(from + ': ' + text);
     }
 
     showMessage('Ann', 'Hello!'); // Ann: Hello! (*)
     showMessage('Ann', "What's up?"); // Ann: What's up? (**)
 
-When the function is called in lines (*) and (**), the given values are copied to local variables from and text. Then the function uses them.
+When the function is called in lines `(*)` and `(**)`, the given values are copied to local variables `from` and `text`. Then the function uses them.
 
-Here’s one more example: we have a variable from and pass it to the function. Please note: the function changes from, but the change is not seen outside, because a function always gets a copy of the value:
+Here’s one more example: we have a variable `from` and pass it to the function. Please note: the function changes `from`, but the change is not seen outside, because a function always gets a copy of the value:
 
     function showMessage(from, text) {
 
@@ -1130,13 +1128,15 @@ Here’s one more example: we have a variable from and pass it to the function. 
 
 ## Default values
 
-If a parameter is not provided, then its value becomes undefined.
+If a parameter is not provided, then its value becomes `undefined`.
+
+For instance, the aforementioned function `showMessage(from, text)` can be called with a single argument:
 
     showMessage("Ann");
 
-That’s not an error. Such a call would output "Ann: undefined". There’s no text, so it’s assumed that text === undefined.
+That’s not an error. Such a call would output `"Ann: undefined"`. There’s no `text`, so it’s assumed that `text === undefined`.
 
-If we want to use a “default” text in this case, then we can specify it after =:
+If we want to use a “default” `text` in this case, then we can specify it after `=`:
 
     function showMessage(from, text = "no text given") {
       alert( from + ": " + text );
@@ -1144,7 +1144,9 @@ If we want to use a “default” text in this case, then we can specify it afte
 
     showMessage("Ann"); // Ann: no text given
 
-Here "no text given" is a string, but it can be a more complex expression, which is only evaluated and assigned if the parameter is missing. So, this is also possible:
+Now if the `text` parameter is not passed, it will get the value `"no text given"`
+
+Here `"no text given"` is a string, but it can be a more complex expression, which is only evaluated and assigned if the parameter is missing. So, this is also possible:
 
     function showMessage(from, text = anotherFunction()) {
       // anotherFunction() only executed if no text given
@@ -1154,9 +1156,9 @@ Here "no text given" is a string, but it can be a more complex expression, which
 ## Returning a value
 A function can return a value back into the calling code as the result.
 
-The directive return can be in any place of the function.
+The directive `return` can be in any place of the function. When the execution reaches it, the function stops, and the value is returned to the calling code.
 
-There may be many occurrences of return in a single function. For instance:
+There may be many occurrences of `return` in a single function. For instance:
 
     function checkAge(age) {
       if (age > 18) {
@@ -1174,7 +1176,7 @@ There may be many occurrences of return in a single function. For instance:
       alert( 'Access denied' );
     }
 
-It is possible to use return without a value. That causes the function to exit immediately.
+It is possible to use `return` without a value. That causes the function to exit immediately.
 
     function showMovie(age) {
       if ( !checkAge(age) ) {
@@ -1185,11 +1187,34 @@ It is possible to use return without a value. That causes the function to exit i
       // ...
     }
 
-In the code above, if checkAge(age) returns false, then showMovie won’t proceed to the alert.
+In the code above, if `checkAge(age)` returns `false`, then `showMovie` won’t proceed to the `alert`.
 
-### A function with an empty return or without it returns undefined
+### A function with an empty `return` or without it returns `undefined`
+
+If a function does not return a value, it is the same as if it returns `undefined`:
+
+    function doNothing() { /* empty */ }
+
+    alert( doNothing() === undefined ); // true
+
+An empty `return` is also the same as `return undefined`:
+
+    function doNothing() {
+      return;
+    }
+
+    alert( doNothing() === undefined ); // true
 
 ### Never add a newline between return and the value
+For a long expression in `return`, it might be tempting to put it on a separate line, like this:
+
+    return
+     (some + long + expression + or + whatever * f(a) + f(b))
+
+That doesn’t work, because JavaScript assumes a semicolon after `return`. That’ll work the same as:
+
+    return;
+     (some + long + expression + or + whatever * f(a) + f(b))
 
 ## Naming a function
 
@@ -1204,7 +1229,7 @@ Function starting with…
 * "create…" – create something,
 * "check…" – check something and return a boolean, etc.
 
-
+Functions are the main building blocks of scripts. Now we’ve covered the basics, so we actually can start creating and using them. But that’s only the beginning of the path. We are going to return to them many times, going more deeply into their advanced features.
 
 
 
