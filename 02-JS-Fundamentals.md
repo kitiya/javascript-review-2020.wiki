@@ -702,6 +702,202 @@ There’s a little more verbose way to do the same thing – a built-in Boolean 
 
 ## [Tasks - Logical Operators](https://javascript.info/logical-operators#tasks)
 
+# Loops: while and for
+## The “while” loop
+
+The `while` loop has the following syntax:
+
+    while (condition) {
+      // code
+      // so-called "loop body"
+    }
+
+Any expression or a variable can be a loop condition, not just a comparison. They are evaluated and converted to boolean by `while`.
+
+For instance, the shorter way to write `while (i!=0)` could be `while (i)`:
+
+    let i = 3;
+    while (i) { // when i becomes 0, the condition becomes falsy, and the loop stops
+      alert( i );
+      i--;
+    }
+
+## The “do…while” loop
+
+The condition check can be moved below the loop body using the `do..while` syntax:
+
+    do {
+      // loop body
+    } while (condition);
+
+This form of syntax is rarely used except when you want the body of the loop to execute **at least once** regardless of the condition being truthy. Usually, the other form is preferred: `while(…) {…}`.
+
+## The “for” loop
+
+    for (let i = 0; i < 3; i++) { // shows 0, then 1, then 2
+      alert(i);
+    }
+
+### Inline variable declaration
+Here the “counter” variable `i` is declared right in the loop. That’s called an “inline” variable declaration. Such variables are visible only inside the loop.
+
+    for (let i = 0; i < 3; i++) {
+      alert(i); // 0, 1, 2
+    }
+    alert(i); // error, no such variable
+
+### Skipping parts
+
+Any part of `for` can be skipped.
+
+For example, we can omit `begin` if we don’t need to do anything at the loop start.
+
+    let i = 0; // we have i already declared and assigned
+
+    for (; i < 3; i++) { // no need for "begin"
+      alert( i ); // 0, 1, 2
+    }
+
+We can also remove the `step` part:
+
+    let i = 0;
+
+    for (; i < 3;) {
+      alert( i );    // got alert(0) infinite times.
+    }
+
+The loop became identical to `while (i<3)`.
+
+We can actually remove everything, thus creating an infinite loop:
+
+    for (;;) {
+      // repeats without limits
+    }
+Please note that the two `for` semicolons `;` must be present, otherwise it would be a syntax error.
+
+## Breaking the loop
+
+Normally the loop exits when the condition becomes falsy.
+
+But we can force the exit at any moment. There’s a special `break` directive for that.
+
+For example, the loop below asks the user for a series of numbers, but “breaks” when no number is entered:
+
+    let sum = 0;
+
+    while (true) {
+
+      let value = +prompt("Enter a number", '');
+
+      if (!value) break; // (*)
+
+      sum += value;
+
+    }
+    alert( 'Sum: ' + sum );
+
+The `break` directive is activated in the line `(*)` if the user enters an empty line or cancels the input. It stops the loop immediately, passing the control to the first line after the loop. Namely, `alert`.
+
+_The combination “infinite loop + `break` as needed” is great for situations when the condition must be checked not in the beginning/end of the loop, but in the middle, or even in several places of the body._
+
+## Continue to the next iteration
+
+The `continue` directive is a “lighter version” of `break`. It doesn’t stop the whole loop. Instead it stops the current iteration and forces the loop to start a new one (if the condition allows).
+
+We can use it if we’re done on the current iteration and would like to move on to the next.
+
+The loop above uses `continue` to output only odd values:
+    for (let i = 0; i < 10; i++) {
+
+        // if true, skip the remaining part of the body
+        if (i % 2 == 0) continue;
+
+        alert(i); // 1, then 3, 5, 7, 9
+    }
+
+### The directive continue helps to decrease nesting level
+
+A loop that shows odd values could look like this:
+
+    for (let i = 0; i < 10; i++) {
+
+      if (i % 2) {
+        alert( i );
+      }
+
+    }
+
+From a technical point of view it’s identical to the example above. Surely, we can just wrap the code in the `if` block instead of `continue`.
+
+But as a side-effect we got one more figure brackets nesting level. If the code inside `if` is longer than a few lines, that may decrease the overall readability.
+
+### No break/continue to the right side of ‘?’
+
+Please note that syntax constructs that are not expressions cannot be used in `'?'`. In particular, directives `break/continue` are disallowed there.
+
+For example, if we take this code:
+
+    if (i > 5) {
+      alert(i);
+    } else {
+      continue;
+    }
+…And rewrite it using a question mark:
+
+    (i > 5) ? alert(i) : continue; // continue not allowed here
+
+…Then it stops working. The code like this will give a syntax error:
+
+That’s just another reason not to use a question mark operator `'?'` instead of `if`.
+
+## Labels for break/continue
+Sometimes we need to break out from multiple nested loops at once.
+
+For example, in the code below we loop over `i` and `j` prompting for coordinates `(i, j)` from `(0,0)` to `(3,3)`:
+
+    outer: for (let i = 0; i < 3; i++) {
+
+      for (let j = 0; j < 3; j++) {
+
+        let input = prompt(`Value at coords (${i},${j})`, '');
+
+        // if an empty string or canceled, then break out of both loops
+        if (!input) break outer; // (*)
+
+        // do something with the value...
+      }
+    }
+    alert('Done!');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
