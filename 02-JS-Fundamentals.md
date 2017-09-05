@@ -1371,6 +1371,169 @@ A function can be perceived as an _action_.
 
 We can pass it between variables and run when we want.
 
+## Function Expression vs Function Declaration
+
+Let’s formulate the key differences between Function Declarations and Expressions.
+
+First, the syntax: how to see what is what in the code.
+
+* _Function Declaration_: a function, declared as a separate statement, in the main code flow.
+* _Function Expression_: a function, created inside an expression or inside another syntax construct.
+
+The more subtle difference is when a function is created by the JavaScript engine.
+
+**A Function Expression is created when the execution reaches it and is usable from then on.**
+
+Once the execution flow passes to the right side of the assignment `let sum = function…` – here we go, the function is created and can be used (assigned, called etc) from now on.
+
+Function Declarations are different.
+
+**A Function Declaration is usable in the whole script/code block.**
+
+In other words, when JavaScript _prepares_ to run the script or a code block, it first looks for Function Declarations in it and creates the functions. We can think of it as an “initialization stage”.
+
+And after all of the Function Declarations are processed, the execution goes on.
+
+As a result, a function declared as a Function Declaration can be called earlier than it is defined.
+
+    sayHi("John"); // Hello, John
+
+    function sayHi(name) {
+      alert( `Hello, ${name}` );
+    }
+
+The Function Declaration `sayHi` is created when JavaScript is preparing to start the script and is visible everywhere in it.
+
+…If it was a Function Expression, then it wouldn’t work:
+
+    sayHi("John"); // error!
+
+    let sayHi = function(name) {  // (*) no magic any more
+      alert( `Hello, ${name}` );
+    };
+
+Function Expressions are created when the execution reaches them. That would happen only in the line `(*)`. Too late.
+
+### Function Declaration in a block
+
+When a Function Declaration is made within a code block, it is visible everywhere inside that block. But not outside of it.
+
+Sometimes that’s handy to declare a local function only needed in that block alone. But that feature may also cause problems.
+
+For instance, let’s imagine that we need to declare a function `welcome()` depending on the `age` variable that we get in run time. And then we plan to use it some time later.
+
+The code below doesn’t work:
+
+    let age = prompt("What is your age?", 18);
+
+    if (age < 18) {
+
+      function welcome() {
+        alert("Hello!");
+      }
+
+    } else {
+
+      function welcome() {
+        alert("Greetings!");
+      }
+
+    }
+
+    welcome(); // Error: welcome is not defined
+
+A Function Declaration is only visible inside the code block in which it resides.
+
+We can call it from within the block, but not from outside:
+
+    let age = 16; // take 16 as an example
+
+    if (age < 18) {
+      welcome();               // \   (runs)
+                               //  |
+      function welcome() {     //  |
+        alert("Hello!");       //  |  Function Declaration is available
+      }                        //  |  everywhere in the block where it's declared
+                               //  |
+      welcome();               // /   (runs)
+
+    } else {
+                               // \
+      function welcome() {     //  |
+        alert("Greetings!");   //  |  if age=16, the the execution does not go here,
+      }                        //  |  so this "welcome" is never created
+                               // /
+    }
+
+    // Here we're out of figure brackets,
+    // so we can not see Function Declarations made inside of them.
+
+    welcome(); // Error: welcome is not defined
+
+What can we do to make `welcome` visible outside of `if`?
+
+The correct approach would be to use a Function Expression and assign `welcome` to the variable that is declared outside of `if` and has the proper visibility:
+
+    let age = prompt("What is your age?", 18);
+
+    let welcome;
+
+    if (age < 18) {
+
+      welcome = function() {
+        alert("Hello!");
+      };
+
+    } else {
+
+      welcome = function() {
+        alert("Greetings!");
+      };
+
+    }
+
+    welcome(); // ok now
+
+Or we could simplify it even further using a question mark operator `?`:
+
+    let age = prompt("What is your age?", 18);
+
+    let welcome = (age < 18) ?
+      function() { alert("Hello!"); } :
+      function() { alert("Greetings!"); };
+
+    welcome(); // ok now
+
+### What to choose: Function Declaration or Function Expression?
+
+As a rule of thumb, when we need to declare a function, the first to consider is Function Declaration syntax, the one we used before. It gives more freedom in how to organize our code, because we can call such functions before they are declared.
+
+It’s also a little bit easier to look up `function f(…) {…}` in the code than `let f = function(…) {…}`. Function Declarations are more “eye-catching”.
+
+…But if a Function Declaration does not suit us for some reason (we’ve seen an example above), then Function Expression should be used.
+
+## Arrow functions
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
