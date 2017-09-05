@@ -10,7 +10,7 @@ Contents
 1. [Loops: while and for](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#loops-while-and-for)
 1. [The "switch" Statement](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#the-switch-statement)
 1. [Functions](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#functions)
-1. [Function Expressions and Arrows]
+1. [Function Expressions and Arrows](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#function-expressions-and-arrows)
 1. [Javascript Specials]
 
 # VARIABLES
