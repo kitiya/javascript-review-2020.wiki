@@ -703,6 +703,20 @@ There’s a little more verbose way to do the same thing – a built-in Boolean 
 ## [Tasks - Logical Operators](https://javascript.info/logical-operators#tasks)
 
 # Loops: while and for
+## Summary
+We will cover 3 types of loops:
+
+* `while` – The condition is checked before each iteration.
+* `do..while` – The condition is checked after each iteration.
+* `for(;;)` – The condition is checked before each iteration, additional settings available.
+
+To make an “infinite” loop, usually the `while(true)` construct is used. Such a loop, just like any other, can be stopped with the `break` directive.
+
+If we don’t want to do anything on the current iteration and would like to forward to the next one, the `continue` directive does it.
+
+`Break/continue` support labels before the loop. A label is the only way for `break/continue` to escape the nesting and go to the outer loop.
+
+
 ## The “while” loop
 
 The `while` loop has the following syntax:
