@@ -869,15 +869,27 @@ For example, in the code below we loop over `i` and `j` prompting for coordinate
     }
     alert('Done!');
 
+In the code above break outer looks upwards for the label named outer and breaks out of that loop.
 
+So the control goes straight from `(*)` to `alert('Done!')`.
 
+We can also move the label onto a separate line:
 
+    outer:
+    for (let i = 0; i < 3; i++) { ... }
 
+The `continue` directive can also be used with a label. In this case the execution jumps to the next iteration of the labeled loop.
 
+### Labels are not a “goto”
+Labels do not allow us to jump into an arbitrary place of code.
 
+For example, it is impossible to do this:
 
+    break label;  // jumps to label? No.
 
+    label: for(...)
 
+The call to a `break/continue` is only possible from inside the loop, and the label must be somewhere upwards from the directive.
 
 
 
