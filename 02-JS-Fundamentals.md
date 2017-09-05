@@ -1234,7 +1234,23 @@ Functions are the main building blocks of scripts. Now we’ve covered the basic
 ## [Tasks - Functions](https://javascript.info/function-basics#tasks)
 
 # FUNCTION EXPRESSIONS AND ARROWS
+## Summary
+* Functions are values. They can be assigned, copied or declared in any place of the code.
+* If the function is declared as a separate statement in the main code flow, that’s called a “Function Declaration”.
+* If the function is created as a part of an expression, it’s called a “Function Expression”.
+* Function Declarations are processed before the code block is executed. They are visible everywhere in the block.
+* Function Expressions are created when the execution flow reaches them.
 
+In most cases when we need to declare a function, a Function Declaration is preferable, because it is visible prior to the declaration itself. That gives us more flexibility in code organization, and is usually more readable.
+
+So we should use a Function Expression only when a Function Declaration is not fit for the task. We’ve seen a couple of examples of that in this chapter, and will see more in the future.
+
+Arrow functions are handy for one-liners. They come in two flavors:
+
+1. Without figure brackets: `(...args) => expression` – the right side is an expression: the function evaluates it and returns the result.
+1. With figure brackets: `(...args) => { body }` – brackets allow us to write multiple statements inside the function, but we need an explicit return to return something.
+
+## Overview
 In JavaScript, a function is not a “magical language structure”, but **a special kind of value**.
 
 The syntax that we used before is called a _Function Declaration_:
@@ -1514,29 +1530,76 @@ It’s also a little bit easier to look up `function f(…) {…}` in the code t
 
 ## Arrow functions
 
+There’s one more very simple and concise syntax for creating functions. It’s called “arrow functions”, because it looks like this:
 
+    let func = (arg1, arg2, ...argN) => expression
 
+…This creates a function `func` that has arguments `arg1..argN`, evaluates the `expression` on the right side with their use and returns its result.
 
+In other words, it’s roughly the same as:
 
+    let func = function(arg1, arg2, ...argN) {
+      return expression;
+    }
 
+…But much shorter.
 
+Let’s see an example:
 
+    let sum = (a, b) => a + b;
 
+    alert( sum(1, 2) ); // 3
 
+Here the arrow function is a shorter form of:
 
+    let sum = function(a, b) {
+      return a + b;
+    };
 
+If we have only one argument, then parentheses can be omitted, making that even shorter:
 
+    // same as
+    // let double = function(n) { return n*2 }
+    let double = n => n*2;
 
+    alert( double(3) ); // 6
 
+If there are no arguments, we can insert empty parentheses:
 
+    let sayHi = () => alert("Hello!");
 
+    sayHi();
 
+Arrow functions can be used in the same way as Function Expressions.
 
+For instance, here’s the rewritten example with `welcome()`:
 
+    let age = prompt("What is your age?", 18);
 
+    let welcome = (age < 18) ?
+      () => alert('Hello') :
+      () => alert("Greetings!");
 
+    welcome(); // ok now
 
+The syntax may appear unfamiliar and not very readable at first, but that quickly changes as the eyes get used to the structure.
 
+Arrow functions are very convenient for simple one-line actions, when we’re just too lazy to write many words.
+
+### Multiline arrow functions
+
+The examples above took arguments from the left of `=>` and evaluated the right-side expression with them.
+
+Sometimes we need something a little bit more complex, like multiple expressions or statements. It is also possible, but we should enclose them in figure brackets. Then use a normal `return` within them.
+
+    let sum = (a, b) => {  // the figure bracket opens a multiline function
+      let result = a + b;
+      return result; // if we use figure brackets, use return to get results
+    };
+
+    alert( sum(1, 2) ); // 3
+
+## [Tasks: Function expression and arrows](https://javascript.info/function-expressions-arrows#tasks)
 
 
 
