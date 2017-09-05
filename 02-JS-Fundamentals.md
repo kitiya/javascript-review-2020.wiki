@@ -11,7 +11,7 @@ Contents
 1. [The "switch" Statement](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#the-switch-statement)
 1. [Functions](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#functions)
 1. [Function Expressions and Arrows](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#function-expressions-and-arrows)
-1. [Javascript Specials]
+1. [Javascript Specials](https://javascript.info/javascript-specials)
 
 # VARIABLES
 We can declare variables to store data. That can be done using `var `or `let `or `const`.
