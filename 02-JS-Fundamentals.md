@@ -1231,6 +1231,7 @@ Function starting with…
 
 Functions are the main building blocks of scripts. Now we’ve covered the basics, so we actually can start creating and using them. But that’s only the beginning of the path. We are going to return to them many times, going more deeply into their advanced features.
 
+## [Tasks - Functions](https://javascript.info/function-basics#tasks)
 
 
 
