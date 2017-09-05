@@ -1,17 +1,17 @@
 Contents
-Variables
-Data Types
-Type Conversions
-Operators
-Comparisons
-Interaction: alert, prompt, confirm
-Conditional Operators: if
-Logical Operators
-Loops: while and for
-The "switch" Statement
-Functions
-Function Expressions and Arrows
-Javascript Specials
+1. [Variables](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#variables)
+1. [Data Types](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#data-types)
+1. [Type Conversions](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#type-conversions)
+1. [Operators](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#operator)
+1. [Comparisons](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#comparisons)
+1. [Interaction: alert, prompt, confirm](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#interaction-alert-prompt-confirm)
+1. [Conditional Operators: if](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#conditional-operators-if-)
+1. [Logical Operators](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#logical-operators)
+1. [Loops: while and for]
+1. [The "switch" Statement]
+1. [Functions]
+1. [Function Expressions and Arrows]
+1. [Javascript Specials]
 
 # VARIABLES
 We can declare variables to store data. That can be done using `var `or `let `or `const`.
