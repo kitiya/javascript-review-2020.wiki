@@ -1233,269 +1233,143 @@ Functions are the main building blocks of scripts. Now we’ve covered the basic
 
 ## [Tasks - Functions](https://javascript.info/function-basics#tasks)
 
+# FUNCTION EXPRESSIONS AND ARROWS
 
+In JavaScript, a function is not a “magical language structure”, but **a special kind of value**.
 
+The syntax that we used before is called a _Function Declaration_:
 
+    function sayHi() {
+      alert( "Hello" );
+    }
 
+There is another syntax for creating a function that is called a _Function Expression_.
 
+    let sayHi = function() {
+      alert( "Hello" );
+    };
 
+Here, the function is created and assigned to the variable explicitly, like any other value. No matter how the function is defined, it’s just a value stored in the variable `sayHi`.
 
+The meaning of these code samples is the same: "create a function and put it into the variable `sayHi`".
 
+We can even print out that value using `alert`:
 
+    function sayHi() {
+      alert( "Hello" );
+    }
 
+    alert( sayHi ); // shows the function code
 
+Please note that the last line does not run the function, because there are no parentheses after `sayHi`. There are programming languages where any mention of a function name causes its execution, but JavaScript is not like that.
 
+In JavaScript, a function is a value, so we can deal with it as a value. The code above shows its string representation, which is the source code.
 
+It is a special value of course, in the sense that we can call it like `sayHi()`.
 
+But it’s still a value. So we can work with it like with other kinds of values.
 
+We can copy a function to another variable:
 
+    function sayHi() {   // (1) create
+      alert( "Hello" );
+    }
 
+    let func = sayHi;    // (2) copy
 
+    func(); // Hello     // (3) run the copy (it works)!
+    sayHi(); // Hello    //     this still works too (why wouldn't it)
 
+Here’s what happens above in detail:
 
+1. The Function Declaration `(1)` creates the function and puts it into the variable named` sayHi`.
 
+1. Line `(2)` copies it into the variable `func`.
 
+1. Please note again: there are no parentheses after `sayHi`. If there were, then `func = sayHi()` would write _the result of the call_ `sayHi()` into `func`, _not the function_ `sayHi` itself.
 
+1. Now the function can be called as both `sayHi()` and `func()`.
 
+### Why there’s a semicolon at the end?
+There might be a question, why does Function Expression have a semicolon `;` at the end, and Function Declaration does not:
 
+    function sayHi() {
+      // ...
+    }
 
+    let sayHi = function() {
+      // ...
+    };
 
+The answer is simple:
 
+* There’s no need for `;` at the end of code blocks and syntax structures that use them like `if { ... }`, `for { }`, `function f { }` etc.
+* A Function Expression is used inside the statement: `let sayHi = ...;`, as a value. It’s not a code block. The semicolon `;` is recommended at the end of statements, no matter what is the value. So the semicolon here is not related to the Function Expression itself in any way, it just terminates the statement.
 
+## Callback functions
+Let’s look at more examples of passing functions as values and using function expressions.
 
+We’ll write a function `ask(question, yes, no)` with three parameters:
 
+**`question`**
+Text of the question
 
+**`yes`**
+Function to run if the answer is “Yes”
 
+**`no`**
+Function to run if the answer is “No”
 
+The function should ask the `question` and, depending on the user’s answer, call `yes()` or `no()`: [run](https://javascript.info/function-expressions-arrows#callback-functions)
 
+    function ask(question, yes, no) {
+      if (confirm(question)) yes()
+      else no();
+    }
 
+    function showOk() {
+      alert( "You agreed." );
+    }
 
+    function showCancel() {
+      alert( "You canceled the execution." );
+    }
 
+    // usage: functions showOk, showCancel are passed as arguments to ask
+    ask("Do you agree?", showOk, showCancel);
 
+Before we explore how we can write it in a much shorter way, let’s note that in the browser (and on the server-side in some cases) such functions are quite popular.
 
+The major difference between a real-life implementation and the example above is that real-life functions use more complex ways to interact with the user than a simple `confirm`. In the browser, such a function usually draws a nice-looking question window. But that’s another story.
 
+**The arguments of `ask` are called _callback functions_ or just _callbacks_. The idea is that we pass a function and expect it to be “called back” in certain circumstances.**
 
+So, `showOk` becomes the callback for the “yes” answer, and `showCancel` for the “no” answer.
 
+We can use Function Expressions to write the same function much shorter:
 
+    function ask(question, yes, no) {
+      if (confirm(question)) yes()
+      else no();
+    }
 
+    ask(
+      "Do you agree?",
+      function() { alert("You agreed."); },
+      function() { alert("You canceled the execution."); }
+    );
 
+Here, functions are declared right inside the `ask(...)` call. They have no name, and so are called anonymous. Such functions are not accessible outside of `ask` (because they are not assigned to variables), but that’s just what we want here.
 
+Such code appears in our scripts very naturally, it’s in the spirit of JavaScript.
 
+### A function is a value representing an “action”
 
+Regular values like strings or numbers represent the _data_.
 
+A function can be perceived as an _action_.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+We can pass it between variables and run when we want.
 
 
 
