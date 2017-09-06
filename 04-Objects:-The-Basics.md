@@ -629,7 +629,7 @@ That’s a special feature of arrow functions, it’s useful when we actually do
 
 ## [Tasks](https://javascript.info/object-methods#tasks): Objects Methods
 
-# OBJECT TO PRIMITIVE CONVERSION
+# [OBJECT TO PRIMITIVE CONVERSION](https://javascript.info/object-toprimitive)
 What happens when objects are added obj1 + obj2, subtracted obj1 - obj2 or printed using alert(obj)?
 
 There are special methods in objects that do the conversion.
