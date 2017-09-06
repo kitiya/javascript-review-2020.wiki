@@ -6,8 +6,6 @@ Contents
 1. [Object to primitive conversion](https://github.com/kitiya/javascript-review/wiki/04-Objects:-The-Basics#object-to-primitive-conversion)
 1. [Constructor, operator "new"](https://github.com/kitiya/javascript-review/wiki/04-Objects:-The-Basics#constructor-operator-new)
 
-***
-
 # OBJECTS
 
 ## Summary
@@ -297,8 +295,6 @@ We also can use Object.assign to replace the loop for simple cloning:
 
 ## [Tasks](https://javascript.info/object#tasks) - Objects
 
-***
-
 # [GARBAGE COLLECTION](https://javascript.info/garbage-collection)
 
 ## Summary
@@ -310,8 +306,6 @@ The main things to know:
 * Being referenced is not the same as being reachable (from a root): a pack of interlinked objects can become unreachable as a whole.
 
 Modern engines implement advanced algorithms of garbage collection.
-
-***
 
 # SYMBOL TYPE
 
@@ -467,8 +461,6 @@ They are listed in the specification in the [Well-known symbols](https://tc39.gi
 * `Symbol.iterator`
 * `Symbol.toPrimitive`
 * …and so on.
-
-***
 
 # OBJECT METHODS, "THIS"
 
@@ -637,10 +629,6 @@ That’s a special feature of arrow functions, it’s useful when we actually do
 
 ## [Tasks](https://javascript.info/object-methods#tasks): Objects Methods
 
-***
-
 # OBJECT TO PRIMITIVE CONVERSION
-
-***
 
 # CONSTRUCTOR, OPERATOR "NEW"
