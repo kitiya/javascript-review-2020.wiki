@@ -180,7 +180,7 @@ An external script "test.js"
         }
       });
 
-# POLYFILLS
+# [POLYFILLS](https://javascript.info/polyfills)
 The JavaScript language steadily evolves. New proposals to the language appear regularly, they are analyzed and, if considered worthy, are appended to the list at [github-ecma262](https://tc39.github.io/ecma262/) and then progress to the [specification](http://www.ecma-international.org/publications/standards/Ecma-262.htm).
 
 It’s quite common for an engine to implement only the part of the standard.
