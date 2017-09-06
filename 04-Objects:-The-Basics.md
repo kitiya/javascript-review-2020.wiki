@@ -807,8 +807,4 @@ Of course, we can add to this not only properties, but methods as well.
     }
     */
 
-
-
-
-
-
+## [Tasks](https://javascript.info/constructor-new#tasks): Constructor - New
