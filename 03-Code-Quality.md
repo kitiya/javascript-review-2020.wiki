@@ -1,8 +1,8 @@
 Contents
 1. [Debugging in Chrome](https://javascript.info/debugging-chrome)
 1. [Coding style](https://javascript.info/coding-style)
-1. Comments
-1. Ninja code
+1. [Comments](https://github.com/kitiya/javascript-review/wiki/03-Code-Quality#comments)
+1. [Ninja code](https://github.com/kitiya/javascript-review/wiki/03-Code-Quality#ninja-code)
 1. [Automated testing with mocha](https://github.com/kitiya/javascript-review/wiki/03-Code-Quality/_edit#automated-testing-with-mocha)
 1. Polyfills
 
@@ -180,9 +180,19 @@ An external script "test.js"
         }
       });
 
+# POLYFILLS
+The JavaScript language steadily evolves. New proposals to the language appear regularly, they are analyzed and, if considered worthy, are appended to the list at [github-ecma262](https://tc39.github.io/ecma262/) and then progress to the [specification](http://www.ecma-international.org/publications/standards/Ecma-262.htm).
 
+It’s quite common for an engine to implement only the part of the standard.
 
+A good page to see the current state of support for language features is [ECMA Script - compatibility table](https://kangax.github.io/compat-table/es6/) (it’s big, we have a lot to study yet).
 
+Babel
+[Babel](https://babeljs.io/) is a transpiler. It rewrites modern JavaScript code into the previous standard.
 
+Actually, there are two parts in Babel:
+
+1. First, the transpiler program, which rewrites the code.
+1. Second, the polyfill.
 
 
