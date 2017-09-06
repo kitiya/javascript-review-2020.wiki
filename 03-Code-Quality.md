@@ -3,8 +3,8 @@ Contents
 1. [Coding style](https://javascript.info/coding-style)
 1. [Comments](https://github.com/kitiya/javascript-review/wiki/03-Code-Quality#comments)
 1. [Ninja code](https://github.com/kitiya/javascript-review/wiki/03-Code-Quality#ninja-code)
-1. [Automated testing with mocha](https://github.com/kitiya/javascript-review/wiki/03-Code-Quality/_edit#automated-testing-with-mocha)
-1. Polyfills
+1. [Automated testing with mocha](https://github.com/kitiya/javascript-review/wiki/03-Code-Quality/#automated-testing-with-mocha)
+1. [Polyfills](https://github.com/kitiya/javascript-review/wiki/03-Code-Quality#polyfills)
 
 # DEBUGGING IN CHROME
 [Chrome DevTools](https://developers.google.com/web/tools/chrome-devtools/)
