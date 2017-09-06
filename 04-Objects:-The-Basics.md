@@ -293,7 +293,7 @@ We also can use Object.assign to replace the loop for simple cloning:
 
     let clone = Object.assign({}, user);
 
-## [Tasks](https://javascript.info/object#tasks) - Objects
+## [Tasks](https://javascript.info/object#tasks): Objects
 
 # [GARBAGE COLLECTION](https://javascript.info/garbage-collection)
 
