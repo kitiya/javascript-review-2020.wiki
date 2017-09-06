@@ -464,6 +464,171 @@ They are listed in the specification in the [Well-known symbols](https://tc39.gi
 
 # OBJECT METHODS, "THIS"
 
+## Summary
+
+* Functions that are stored in object properties are called “methods”.
+* Methods allow objects to “act” like `object.doSomething()`.
+* Methods can reference the object as `this`.
+
+The value of `this` is defined at run-time.
+
+* When a function is declared, it may use `this`, but that `this` has no value until the function is called.
+* That function can be copied between objects.
+* When a function is called in the “method” syntax: `object.method()`, the value of `this` during the call is `object`.
+
+Please note that arrow functions are special: they have no `this`. When `this` is accessed inside an arrow function, it is taken from outside.
+
+## Method examples
+For the start, let’s teach the `user` to say hello:
+    let user = {
+      name: "John",
+      age: 30
+    };
+
+    user.sayHi = function() {
+      alert("Hello!");
+    };
+
+    user.sayHi(); // Hello!
+
+Here we’ve just used a Function Expression to create the function and assign it to the property `user.sayHi` of the object.
+
+Then we can call it. The user can now speak!
+
+**A function that is the property of an object is called its method.**
+
+we could use a pre-declared function as a method, like this:
+
+    let user = {
+      // ...
+    };
+
+    // first, declare
+    function sayHi() {
+      alert("Hello!");
+    };
+
+    // then add as a method
+    user.sayHi = sayHi;
+
+    user.sayHi(); // Hello!
+
+### Method shorthand
+
+There exists a shorter syntax for methods in an object literal:
+
+    // these objects do the same
+
+    let user = {
+      sayHi: function() {
+        alert("Hello");
+      }
+    };
+
+    // method shorthand looks better, right?
+    let user = {
+      sayHi() { // same as "sayHi: function()"
+        alert("Hello");
+      }
+    };
+
+To tell the truth, the notations are not fully identical. There are subtle differences related to object inheritance (to be covered later), but for now they do not matter. In almost all cases the shorter syntax is preferred.
+
+## “this” in methods
+It’s common that an object method needs to access the information stored in the object to do its job.
+
+For instance, the code inside user.sayHi() may need the name of the user.
+
+**To access the object, a method can use the this keyword.**
+
+The value of `this` is the object “before dot”, the one used to call the method.
+
+    let user = {
+      name: "John",
+      age: 30,
+
+      sayHi() {
+        alert(this.name);
+      }
+    };
+
+user.sayHi(); // John
+
+Technically, it’s also possible to access the object without this, by referencing it via the outer variable:
+
+    let `user` = {
+      name: "John",
+      age: 30,
+
+      sayHi() {
+        alert(`user`.name);
+      }
+    };
+
+
+…But such code is unreliable. If we decide to copy `user` to another variable, e.g. `admin = user` and overwrite `user` with something else, then it will access the wrong object.
+
+## “this” is not bound
+
+In JavaScript, `“this”` keyword behaves unlike most other programming languages. First, it can be used in any function.
+
+There’s no syntax error in the code like that:
+
+    function sayHi() {
+      alert( `this`.name );
+    }
+
+_The value of `this` is evaluated during the run-time. And it can be anything._
+
+For instance, the same function may have different “this” when called from different objects:
+
+    let user = { name: "John" };
+    let admin = { name: "Admin" };
+
+    function sayHi() {
+      alert( this.name );
+    }
+
+    // use the same functions in two objects
+    user.f = sayHi;
+    admin.f = sayHi;
+
+    // these calls have different this
+    // "this" inside the function is the object "before the dot"
+    user.f(); // John  (this == user)
+    admin.f(); // Admin  (this == admin)
+
+    admin['f'](); // Admin (dot or square brackets access the method – doesn't matter)
+
+### The consequences of unbound `this`
+If you come from another programming language, then you are probably used to the idea of a "bound this", where methods defined in an object always have `this` referencing that object.
+
+In JavaScript `this` is “free”, its value is evaluated at call-time and does not depend on where the method was declared, but rather on what’s the object “before the dot”.
+
+The concept of run-time evaluated `this` has both pluses and minuses. On the one hand, a function can be reused for different objects. On the other hand, greater flexibility opens a place for mistakes.
+
+## [Internals: Reference Type](https://javascript.info/object-methods#internals-reference-type)
+
+## Arrow functions have no “this”
+
+Arrow functions are special: they don’t have their “own” this. If we reference this from such a function, it’s taken from the outer “normal” function.
+
+For instance, here arrow() uses this from the outer user.sayHi() method:
+
+    let user = {
+      firstName: "Ilya",
+      sayHi() {
+        let arrow = () => alert(this.firstName);
+        arrow();
+      }
+    };
+
+    user.sayHi(); // Ilya
+
+That’s a special feature of arrow functions, it’s useful when we actually do not want to have a separate this, but rather to take it from the outer context.
+
+## [Tasks](https://javascript.info/object-methods#tasks): Objects Methods
+
 # OBJECT TO PRIMITIVE CONVERSION
 
 # CONSTRUCTOR, OPERATOR "NEW"
