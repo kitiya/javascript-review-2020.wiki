@@ -293,7 +293,19 @@ We also can use Object.assign to replace the loop for simple cloning:
 
     let clone = Object.assign({}, user);
 
-## Tasks - [Objects](https://javascript.info/object#tasks)
+## [Tasks](https://javascript.info/object#tasks) - Objects
+
+# [GARBAGE COLLECTION](https://javascript.info/garbage-collection)
+
+## Summary
+
+The main things to know:
+
+* Garbage collection is performed automatically. We cannot force or prevent it.
+* Objects are retained in memory while they are reachable.
+* Being referenced is not the same as being reachable (from a root): a pack of interlinked objects can become unreachable as a whole.
+
+Modern engines implement advanced algorithms of garbage collection.
 
 # SYMBOL TYPE
 
