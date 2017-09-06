@@ -1,10 +1,10 @@
 Contents
 1. [Objects](https://github.com/kitiya/javascript-review/wiki/04-Objects:-The-Basics#objects)
 1. [Garbage collection](https://github.com/kitiya/javascript-review/wiki/04-Objects:-The-Basics#garbage-collection)
-1. Symbol type
-1. Object methods, "this"
-1. Object to primitive conversion
-1. Constructor, operator "new"
+1. [Symbol type](https://github.com/kitiya/javascript-review/wiki/04-Objects:-The-Basics#symbol-type)
+1. [Object methods, "this"](https://github.com/kitiya/javascript-review/wiki/04-Objects:-The-Basics#object-methods-this)
+1. [Object to primitive conversion](https://github.com/kitiya/javascript-review/wiki/04-Objects:-The-Basics#object-to-primitive-conversion)
+1. [Constructor, operator "new"](https://github.com/kitiya/javascript-review/wiki/04-Objects:-The-Basics#constructor-operator-new)
 
 # OBJECTS
 
