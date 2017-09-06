@@ -630,5 +630,37 @@ That’s a special feature of arrow functions, it’s useful when we actually do
 ## [Tasks](https://javascript.info/object-methods#tasks): Objects Methods
 
 # OBJECT TO PRIMITIVE CONVERSION
+What happens when objects are added obj1 + obj2, subtracted obj1 - obj2 or printed using alert(obj)?
+
+There are special methods in objects that do the conversion.
+
+For objects, there’s no to-boolean conversion, because all objects are true in a boolean context. So there are only string and numeric conversions.
+
+## Summary
+
+The object-to-primitive conversion is called automatically by many built-in functions and operators that expect a primitive as a value.
+
+There are 3 types (hints) of it:
+
+* `"string"` (for `alert` and other string conversions)
+* `"number"` (for maths)
+* `"default"` (few operators)
+
+The specification describes explicitly which operator uses which hint. There are very few operators that “don’t know what to expect” and use the `"default"` hint. Usually for built-in objects `"default"` hint is handled the same way as `"number"`, so in practice the last two are often merged together.
+
+The conversion algorithm is:
+
+1. Call `obj[Symbol.toPrimitive](hint)` if the method exists,
+2. Otherwise if hint is `"string"`
+   * try `obj.toString()` and `obj.valueOf()`, whatever exists.
+3. Otherwise if hint is `"number"` or `"default"`
+   * try `obj.valueOf()` and `obj.toString()`, whatever exists.
+
+In practice, it’s often enough to implement only `obj.toString()` as a “catch-all” method for all conversions that return a “human-readable” representation of an object, for logging or debugging purposes.
+
+
+
+
+
 
 # CONSTRUCTOR, OPERATOR "NEW"
