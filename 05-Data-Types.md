@@ -9,7 +9,7 @@
 1. [Object.keys, Values, Entries](https://github.com/kitiya/javascript-review/wiki/05-Data-Types#objectkeys-values-entries)
 1. [Destructuring Assignment](https://github.com/kitiya/javascript-review/wiki/05-Data-Types#destructuring-assignment)
 1. [Date and Time](https://github.com/kitiya/javascript-review/wiki/05-Data-Types#date-and-time)
-1. [JSON Methods, toJSON](https://github.com/kitiya/javascript-review/wiki/05-Data-Types#json-methods-to-json)
+1. [JSON Methods, toJSON](https://github.com/kitiya/javascript-review/wiki/05-Data-Types#json-methods-tojson)
 
 # METHODS OF PRIMITIVES
 
