@@ -501,7 +501,7 @@ All of them can do the job. Formally, `substr` has a minor drawback: it is descr
 
 The author finds himself using `slice` almost all the time.
 
-
+## Comparing strings
 
 
 # ARRAYS
