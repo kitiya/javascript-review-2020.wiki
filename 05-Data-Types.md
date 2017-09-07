@@ -304,6 +304,7 @@ Backticks also allow to specify a “template function” before the first backt
 
 ## String length
 The `length` property has the string length:
+
    alert( `My\n`.length ); // 3
 
 ### length is a property
@@ -365,7 +366,7 @@ Or, if we want a single character lowercased:
 ## Searching for a substring
 There are multiple ways to look for a substring in a string
 
-### str.indexOf
+### 1. Using str.indexOf
 The first method is [str.indexOf(substr, pos)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/indexOf).
 
 It looks for the `substr` in `str`, starting from the given position `pos`, and returns the position where the match was found or `-1` if nothing can be found.
@@ -443,7 +444,7 @@ So, we should actualy check for `-1`, like that:
 #### [The bitwise NOT trick](https://javascript.info/string#str-indexof)
 Just remember: if `(~str.indexOf(...))` reads as “if found”.
 
-### includes, startsWith, endsWith
+## 2. Using includes, startsWith, endsWith
 The more modern method str.includes(substr, pos) returns true/false depending on whether str has substr as its part.
 
     alert( "Midget".includes("id") ); // true
@@ -457,7 +458,7 @@ The methods str.startsWith and str.endsWith do exactly what they say:
 ## Getting a substring
 There are 3 methods in JavaScript to get a substring: `substring`, `substr` and `slice`.
 
-### `str.slice(start [, end])`
+### 1. Using `str.slice(start [, end])`
 Returns the part of the string from `start` to (but not including) `end`.
 
     let str = "stringify";
@@ -476,14 +477,14 @@ Negative values for `start/end` are also possible. They mean the position is cou
     // start at the 4th position from the right, til the end
     alert( str.slice(-4) ); // gify
 
-### `str.substring(start [, end])`
+### 2. Using `str.substring(start [, end])`
 Returns the part of the string between `start` and `end`.
 
 Almost the same as `slice`, but allows `start` to be greater than `end`.
 
 Negative arguments are (unlike slice) not supported, they are treated as `0`.
 
-### `str.substr(start [, length])`
+### 3. Using `str.substr(start [, length])`
 Returns the part of the string from `start`, with the given `length`.
 
 In contrast with the previous methods, this one allows to specify the `length` instead of the ending position:
@@ -521,6 +522,7 @@ There are several other helpful methods in strings:
 
 Also strings have methods for doing search/replace with regular expressions. But that topic deserves a separate chapter, so we’ll return to that later.
 
+## [Tasks](https://javascript.info/string#tasks): String
 
 # ARRAYS
 
