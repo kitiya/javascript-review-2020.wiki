@@ -255,14 +255,254 @@ More mathematical functions:
 
 * See the [Math](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math) object when you need them. The library is very small, but can cover basic needs.
 
-
-
-
-
-
-
+## [Tasks](https://javascript.info/number#tasks): Numbers (Great ones!!)
 
 # STRING
+In JavaScript, the textual data is stored as strings. There is no separate type for a single character.
+
+The internal format for strings is always [UTF-16](https://en.wikipedia.org/wiki/UTF-16), it is not tied to the page encoding.
+
+## Quotes
+
+Strings can be enclosed either with the single, double quotes or in backticks:
+
+    let single = 'single-quoted';
+    let double = "double-quoted";
+
+    let backticks = `backticks`;
+
+Single and double quotes are essentially the same. Backticks allow to embed any expression into the string, including function calls:
+
+    function sum(a, b) {
+      return a + b;
+    }
+
+    alert(`1 + 2 = ${sum(1, 2)}.`); // 1 + 2 = 3.
+
+Another advantage of using backticks is that they allow a string to span multiple lines:
+
+    let guestList = `Guests:
+     * John
+     * Pete
+     * Mary
+    `;
+
+    alert(guestList); // a list of guests, multiple lines
+
+Backticks also allow to specify a “template function” before the first backtick, the syntax is: `` func`string` ``. The function `func` is called automatically, receives the string and embedded expressions and can process them. You can read more in the [docs](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals#Tagged_template_literals).
+
+## Special characters
+| Character | Description |
+| -- | -- |
+| `\b` | Backspace |
+| `\f` | Form feed |
+| `\n` | New line |
+| `\r` | Carriage return |
+| `\t` | Tab |
+| `\uNNNN` | A unicode symbol with the hex code `NNNN`, for instance `\u00A9` – is a unicode for the copyright symbol `©`. Must be exactly 4 hex digits. |
+| `\u{NNNNNNNN}` | Some rare characters are encoded with two unicode symbols, taking up to 4 bytes. The long unicode requires braces around. |
+
+## String length
+The `length` property has the string length:
+   alert( `My\n`.length ); // 3
+
+### length is a property
+Please note that `str.length` is a numeric property, not a function. There is no need to add brackets after it.
+
+## Accessing characters
+To get a character at position `pos`, use square brackets `[pos]` or call the method [str.charAt(pos)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/charAt). The first character starts from the zero position:
+
+    let str = `Hello`;
+
+    // the first character
+    alert( str[0] ); // H
+    alert( str.charAt(0) ); // H
+
+    // the last character
+    alert( str[str.length - 1] ); // o
+
+The square brackets is a modern way of getting a character, while `charAt` exists mostly for historical reasons.
+
+The only difference between them is that if no character found, `[]` returns `undefined`, and `charAt` returns an empty string:
+
+    let str = `Hello`;
+
+    alert( str[1000] ); // undefined
+    alert( str.charAt(1000) ); // '' (an empty string)
+
+Also we can iterate over characters using `for..of`:
+
+    for(let char of "Hello") {
+      alert(char); // H,e,l,l,o (the alert function is called 6 times: alert("H"); alert("e"); alert("l"); .... )
+    }
+
+## Strings are immutable
+
+Strings can’t be changed in JavaScript. It is impossible to change a character.
+
+    let str = 'Hi';
+
+    str[0] = 'h'; // error
+    alert( str[0] ); // doesn't work
+
+The usual workaround is to create a whole new string and assign it to str instead of the old one.
+
+    let str = 'Hi';
+
+    str = 'h' + str[1];  // replace the string
+    alert( str ); // hi
+
+## Changing the case
+Methods [toLowerCase()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/toLowerCase) and [toUpperCase()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/toUpperCase) change the case:
+
+    alert( 'toUpperCase'.toUpperCase() ); // TOUPPERCASE
+    alert( 'toLowerCase'.toLowerCase() ); // TOLOWERCASE
+
+Or, if we want a single character lowercased:
+
+    alert( 'toUpperCase'[0].toUpperCase() ); // 'T'
+
+## Searching for a substring
+There are multiple ways to look for a substring in a string
+
+### str.indexOf
+The first method is [str.indexOf(substr, pos)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/indexOf).
+
+It looks for the `substr` in `str`, starting from the given position `pos`, and returns the position where the match was found or `-1` if nothing can be found.
+
+    let str = 'Widget with id';
+
+    alert( str.indexOf('Widget') ); // 0, because 'Widget' is found at the beginning
+    alert( str.indexOf('widget') ); // -1, not found, the search is case-sensitive
+
+    alert( str.indexOf("id") ); // 1, "id" is found at the position 1 (..idget with id)
+
+The optional second parameter allows to search starting from the given position.
+
+For instance, the first occurence of "id" is at the position 1. To look for the next occurence, let’s start the search from the position 2:
+
+    let str = 'Widget with id';
+
+    alert( str.indexOf('id', 2) ) // 12
+
+If we’re interested in all occurences, we can run indexOf in a loop. Every new call is made with the position after the previous match:
+
+    let str = 'As sly as a fox, as strong as an ox';
+
+    let target = 'as'; // let's look for it
+
+    let pos = 0;
+    while (true) {
+      let foundPos = str.indexOf(target, pos);
+      if (foundPos == -1) break;
+
+      alert( `Found at ${foundPos}` );
+      pos = foundPos + 1; // continue the search from the next position
+    }
+
+The same algorithm can be layed out shorter:
+
+    let str = "As sly as a fox, as strong as an ox";
+    let target = "as";
+
+    let pos = -1;
+    while ((pos = str.indexOf(target, pos + 1)) != -1) {
+      alert( pos );
+    }
+
+**`str.lastIndexOf(pos)`**
+
+There is also a similar method str.lastIndexOf(pos) that searches from the end of the string to its beginning.
+
+It would list the occurrences in the reverse way.
+
+    let str = 'Widget with id';
+
+    alert( str.indexOf("id") ); // 1, "id" is found at the position 1 (..idget with id)
+    alert( str.lastIndexOf("id") ); // 12
+
+#### Checking for `-1` when using `indexOf` in the `if` test
+There is a slight inconvenience with indexOf in the if test. We can’t put it in the if like this:
+
+    let str = "Widget with id";
+
+    if (str.indexOf("Widget")) {
+        alert("We found it"); // doesn't work!
+    }
+
+The `alert` in the example above doesn’t show, because `str.indexOf("Widget")` returns `0` (meaning that it found the match at the starting position). Right, but `if` considers that to be `false`.
+
+So, we should actualy check for `-1`, like that:
+
+    let str = "Widget with id";
+
+    if (str.indexOf("Widget") != -1) {
+        alert("We found it"); // works now!
+    }
+
+#### [The bitwise NOT trick](https://javascript.info/string#str-indexof)
+Just remember: if `(~str.indexOf(...))` reads as “if found”.
+
+### includes, startsWith, endsWith
+The more modern method str.includes(substr, pos) returns true/false depending on whether str has substr as its part.
+
+    alert( "Midget".includes("id") ); // true
+    alert( "Midget".includes("id", 3) ); // false, from position 3 there is no "id"
+
+The methods str.startsWith and str.endsWith do exactly what they say:
+
+    alert( "Widget".startsWith("Wid") ); // true, "Widget" starts with "Wid"
+    alert( "Widget".endsWith("get") );   // true, "Widget" ends with "get"
+
+## Getting a substring
+There are 3 methods in JavaScript to get a substring: `substring`, `substr` and `slice`.
+
+### `str.slice(start [, end])`
+Returns the part of the string from `start` to (but not including) `end`.
+
+    let str = "stringify";
+    alert( str.slice(0,5) ); // 'strin', the substring from 0 to 5 (not including 5)
+    alert( str.slice(0,1) ); // 's', from 0 to 1, but not including 1, so only character at 0
+
+    alert( str.slice(2) ); // ringify, if there is no second argument, slice from the 2nd position till the end
+
+Negative values for `start/end` are also possible. They mean the position is counted from the string end:
+
+    let str = "stringify";
+
+    // start at the 4th position from the right, end at the 1st from the right
+    alert( str.slice(-4, -1) ); // gif
+    
+    // start at the 4th position from the right, til the end
+    alert( str.slice(-4) ); // gify
+
+### `str.substring(start [, end])`
+Returns the part of the string between `start` and `end`.
+
+Almost the same as `slice`, but allows `start` to be greater than `end`.
+
+Negative arguments are (unlike slice) not supported, they are treated as `0`.
+
+### `str.substr(start [, length])`
+Returns the part of the string from `start`, with the given `length`.
+
+In contrast with the previous methods, this one allows to specify the `length` instead of the ending position:
+
+    let str = "stringify";
+    alert( str.substr(2, 4) ); // ring, from the 2nd position get 4 characters
+
+The first argument may be negative, to count from the end:
+
+    let str = "stringify";
+    alert( str.substr(-4, 2) ); // gi, from the 4th position get 2 characters
+
+### Which one to choose?
+All of them can do the job. Formally, `substr` has a minor drawback: it is described not in the core JavaScript specification, but in Annex B, which covers browser-only features that exist mainly for historical reasons. So, non-browser environments may fail to support it. But in practice it works everywhere.
+
+The author finds himself using `slice` almost all the time.
+
+
+
 
 # ARRAYS
 
