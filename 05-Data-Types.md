@@ -577,6 +577,266 @@ Also strings have methods for doing search/replace with regular expressions. But
 ## [Tasks](https://javascript.info/string#tasks): String
 
 # ARRAYS
+There exists a special data structure named Array, to store ordered collections.
+
+## Declaration
+
+There are two syntaxes for creating an empty array:
+
+    let arr = new Array();
+    let arr = [];
+
+Almost all the time, the second syntax is used. We can supply initial elements in the brackets:
+
+    let fruits = ["Apple", "Orange", "Plum"];
+
+Array elements are numbered, starting with zero.
+
+We can get an element by its number in square brackets:
+
+    let fruits = ["Apple", "Orange", "Plum"];
+
+    alert( fruits[0] ); // Apple
+
+We can replace an element:
+
+    fruits[2] = 'Pear'; // now ["Apple", "Orange", "Pear"]
+
+…Or add a new one to the array:
+
+    fruits[3] = 'Lemon'; // now ["Apple", "Orange", "Pear", "Lemon"]
+
+An array can store elements of any type.
+
+    // mix of values
+    let arr = [ 'Apple', { name: 'John' }, true, function() { alert('hello'); } ];
+
+    // get the object at index 1 and then show its name
+    alert( arr[1].name ); // John
+
+    // get the function at index 3 and run it
+    arr[3](); // hello
+
+### Trailing comma
+An array, just like an object, may end with a comma:
+
+    let fruits = [
+      "Apple",
+      "Orange",
+      "Plum",
+    ];
+
+## Methods pop/push, shift/unshift
+
+A **[queue](https://en.wikipedia.org/wiki/Queue_(abstract_data_type))** is one of most common uses of an array. In computer science, this means an ordered collection of elements which supports two operations:
+
+* `push` appends an element to the end.
+* `shift` get an element from the beginning, advancing the queue, so that the 2nd element becomes the 1st.
+
+![queue](https://javascript.info/article/array/queue.png)
+
+There’s another use case for arrays – the data structure named [stack](https://en.wikipedia.org/wiki/Stack_(abstract_data_type)).
+
+It supports two operations:
+
+* `push` adds an element to the end.
+* `pop` takes an element to the end.
+
+![stack](https://javascript.info/article/array/stack.png)
+
+Arrays in JavaScript can work both as a queue and as a stack. They allow to add/remove elements both to/from the beginning or the end.
+
+In computer science the data structure that allows it is called [deque](https://en.wikipedia.org/wiki/Double-ended_queue).
+
+### Methods that work with the end of the array:
+
+#### `pop`
+Extracts the last element of the array and returns it:
+
+#### `push`
+Append the element to the end of the array:
+
+### Methods that work with the beginning of the array:
+
+#### `shift`
+Extracts the first element of the array and returns it:
+
+#### `unshift`
+Add the element to the beginning of the array:
+
+Methods push and unshift can add multiple elements at once:
+
+    let fruits = ["Apple"];
+
+    fruits.push("Orange", "Peach");
+    fruits.unshift("Pineapple", "Lemon");
+
+    // ["Pineapple", "Lemon", "Apple", "Orange", "Peach"]
+    alert( fruits );
+
+## Internals
+
+An array is a special kind of object. The square brackets used to access a property `arr[0]` actually come from the object syntax. Numbers are used as keys.
+
+They extend objects providing special methods to work with ordered collections of data and also the `length` property. But at the core it’s still an object.
+
+#### The ways to misuse an array:
+* Add a non-numeric property like `arr.test = 5`.
+* Make holes, like: add `arr[0]` and then `arr[1000]` (and nothing between them).
+* Fill the array in the reverse order, like `arr[1000]`, `arr[999]` and so on.
+
+Please think of arrays as special structures to work with the _ordered data_. They provide special methods for that. Arrays are carefully tuned inside JavaScript engines to work with contiguous ordered data, please use them this way. And if you need arbitrary keys, chances are high that you actually require a regular object `{}`.
+
+## Performance
+
+Methods `push/pop` run fast, while `shift/unshift` are slow.
+
+![performance](https://javascript.info/article/array/array-speed.png)
+
+## Loops
+### for
+One of the oldest ways to cycle array items is the **for** loop over indexes:
+
+    let arr = ["Apple", "Orange", "Pear"];
+
+    for (let i = 0; i < arr.length; i++) {
+      alert( arr[i] );
+    }
+
+### `for..of`
+But for arrays there is another form of loop, `for..of`:
+
+    let fruits = ["Apple", "Orange", "Plum"];
+
+    // iterates over array elements
+    for(let fruit of fruits) {
+      alert( fruit );
+    }
+
+The `for..of` doesn’t give access to the number of the current element, just its value, but in most cases that’s enough. And it’s shorter.
+
+### for..in (don't use this for arrays)
+Technically, because arrays are objects, it is also possible to use `for..in`:
+
+But that’s actually a bad idea. There are potential problems with it:
+
+1. The loop `for..in` iterates over all properties, not only the numeric ones.
+1. The `for..in` loop is optimized for generic objects, not arrays, and thus is 10-100 times slower. Of course, it’s still very fast. The speedup may matter only in bottlenecks or just irrelevant. But still we should be aware of the difference.
+
+Generally, we shouldn’t use `for..in` for arrays.
+
+## A word about “length”
+
+### lenght is the greatest numeric index plus one
+The `length` property automatically updates when we modify the array. To be precise, it is actually not the count of values in the array, but the greatest numeric index plus one.
+
+For instance, a single element with a large index gives a big length:
+
+    let fruits = [];
+    fruits[123] = "Apple";
+
+    alert( fruits.length ); // 124
+
+### length is writable
+Another interesting thing about the `length` property is that it’s writable.
+
+If we increase it manually, nothing interesting happens. But if we decrease it, the array is truncated. The process is irreversible, here’s the example:
+
+    let arr = [1, 2, 3, 4, 5];
+
+    arr.length = 2; // truncate to 2 elements
+    alert( arr ); // [1, 2]
+
+    arr.length = 5; // return length back
+    alert( arr[3] ); // undefined: the values do not return
+
+So, the simplest way to clear the array is: `arr.length=0`.
+
+## new Array()
+
+There is one more syntax to create an array:
+
+    let arr = new Array("Apple", "Pear", "etc");
+
+It’s rarely used, because square brackets `[]` are shorter. Also there’s a tricky feature with it.
+
+If `new Array` is called with a single argument which is a number, then it creates an array without items, but with the given _length_.
+
+    let arr = new Array(2); // will it create an array of [2] ?
+
+    alert( arr[0] ); // undefined! no elements.
+
+    alert( arr.length ); // length 2
+
+In the code above, new Array(number) has all elements undefined.
+
+## Multidimentional arrays
+
+Arrays can have items that are also arrays. We can use it for multidimentional arrays, to store matrices:
+
+    let matrix = [
+      [1, 2, 3],
+      [4, 5, 6],
+      [7, 8, 9]
+    ];
+
+    alert( matrix[1][1] ); // the central element
+
+## toString
+
+Arrays have their own implementation of `toString` method that returns a comma-separated list of elements.
+
+    let arr = [1, 2, 3];
+
+    alert( arr ); // 1,2,3
+    alert( String(arr) === '1,2,3' ); // true
+
+Also, let’s try this:
+
+    alert( [] + 1 ); // "1"
+    alert( [1] + 1 ); // "11"
+    alert( [1,2] + 1 ); // "1,21"
+
+## Summary
+
+Array is a special kind of objects, suited to store and manage ordered data items.
+
+* The declaration:
+
+    // square brackets (usual)
+    let arr = [item1, item2...];
+
+    // new Array (exceptionally rare)
+    let arr = new Array(item1, item2...);
+
+  The call to `new Array(number)` creates an array with the given length, but without elements.
+
+* The `length` property is the array length or, to be precise, its last numeric index plus one. It is auto-adjusted by array methods.
+
+* If we shorten `length` manually, the array is truncated.
+
+We can use an array as a deque with the following operations:
+
+* `push(...items)` adds items to the end.
+* `pop()` removes the element from the end and returns it.
+* `shift()` removes the element from the beginning and returns it.
+* `unshift(...items)` adds items to the beginning.
+
+To loop over the elements of the array:
+
+* `for(let i=0; i<arr.length; i++)` – works fastest, old-browser-compatible.
+* `for(let item of arr)` – the modern syntax for items only,
+* `for(let i in arr)` – never use.
+
+## [Tasks](https://javascript.info/array#tasks): Array
+
+
+
+
+
+
+
+
 
 # ARRAY METHODS
 
