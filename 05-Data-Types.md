@@ -503,6 +503,58 @@ All of them can do the job. Formally, `substr` has a minor drawback: it is descr
 The author finds himself using `slice` almost all the time.
 
 ## [Comparing strings](https://javascript.info/string#comparing-strings) // TODO
+As we know from the chapter [Comparisons](https://javascript.info/comparison), strings are compared character-by-character, in the alphabet order.
+
+Although, there are some oddities.
+
+1. A lowercase letter is always greater than the uppercase:
+
+    alert( 'a' > 'Z' ); // true
+
+2. Letters with diacritical marks are “out of order”:
+
+    alert( 'Österreich' > 'Zealand' ); // true
+
+To understand what happens, let’s review the internal representation of strings in JavaScript.
+
+All strings are encoded using UTF-16. That is: each character has a corresponding numeric code. There are special methods that allow to get the character for the code and back.
+
+**`str.codePointAt(pos)`**
+
+Returns the code for the character at position `pos`:
+
+    // different case letters have different codes
+    alert( "z".codePointAt(0) ); // 122
+    alert( "Z".codePointAt(0) ); // 90
+
+**`String.fromCodePoint(code)`**
+
+Creates a character by its numeric code
+
+    alert( String.fromCodePoint(90) ); // Z
+
+The characters are compared by their numeric code. The greater code means that the character is greater. The code for `a` (97) is greater than the code for `Z` (90).
+
+* All lowercase letters go after uppercase letters, their codes are greater.
+* Some letters like `Ö` stand apart from the main alphabet. Here, it’s code is greater than anything from `a` to `z`.
+
+### Correct comparisons
+
+The “right” algorithm to do string comparisons is more complex than it may seem. Because alphabets are different for different languages. The same-looking letter may be located differently in different alphabets.
+
+So, the browser needs to know the language to compare.
+
+It provides a special method to compare strings in different languages, following their rules.
+
+The call `str.localeCompare(str2)`:
+
+* Returns `1` if `str` is greater than `str2` according to the language rules.
+* Returns `-1` if `str` is less than `str2`.
+* Returns `0` if they are equal.
+
+    alert( 'Österreich'.localeCompare('Zealand') ); // -1
+
+The method actually has two additional arguments specified in the [documentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/localeCompare), that allow to specify the language (by default taken from the environment) and setup additional rules like case sensivity or should "a" and "á" be treated as the same etc.
 
 ## Summary
 * There are 3 types of quotes. Backticks allow a string to span multiple lines and embed expressions.
