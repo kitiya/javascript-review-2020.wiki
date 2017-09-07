@@ -523,9 +523,9 @@ All strings are encoded using UTF-16. That is: each character has a correspondin
 
 Returns the code for the character at position `pos`:
 
-    // different case letters have different codes
-    alert( "z".codePointAt(0) ); // 122
-    alert( "Z".codePointAt(0) ); // 90
+     // different case letters have different codes
+     alert( "z".codePointAt(0) ); // 122
+     alert( "Z".codePointAt(0) ); // 90
 
 **`String.fromCodePoint(code)`**
 
