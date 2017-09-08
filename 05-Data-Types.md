@@ -874,12 +874,243 @@ The syntax is:
 
     arr.concat(arg1, arg2...)
 
+## Searching in array
 
+### indexOf/lastIndexOf and includes
 
+The methods [arr.indexOf](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/indexOf), [arr.lastIndexOf](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/lastIndexOf) and [arr.includes](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/includes) have the same syntax and do essentially the same as their string counterparts, but operate on items instead of characters:
 
+* `arr.indexOf(item, from)` – looks for `item` starting from index `from`, and returns the index where it was found, otheriwse -1.
+* `arr.lastIndexOf(item, from)` – same, but looks from right to left.
+* `arr.includes(item, from)` – looks for `item` starting from index `from`, returns `true` if found.
 
+Note that the methods use === comparison. So, if we look for false, it finds exactly false and not the zero.
 
+If we want to check for inclusion, and don’t want to know the exact index, then arr.includes is preferred.
 
+### [find and findIndex](https://javascript.info/array-methods#find-and-findindex)
+
+Imagine we have an array of objects. How do we find an object with the specific condition?
+
+Here the [arr.find](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find) method comes in handy.
+
+The syntax is:
+    let result = arr.find(function(item, index, array) {
+      // should return true if the item is what we are looking for
+    });
+
+For example, we have an array of users, each with the fields `id` and `name`. Let’s find the one with `id == 1`:
+
+    let users = [
+      {id: 1, name: "John"},
+      {id: 2, name: "Pete"},
+      {id: 3, name: "Mary"}
+    ];
+
+    let user = users.find(item => item.id == 1);
+
+    alert(user.name); // John
+
+The [arr.findIndex](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/findIndex) method is essentially the same, but it returns the index where the element was found instead of the element itself.
+
+### [filter](https://javascript.info/array-methods#filter)
+
+The [`arr.filter(fn)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) method creates a new array with all elements that pass the test implemented by the provided function.
+
+    let users = [
+      {id: 1, name: "John"},
+      {id: 2, name: "Pete"},
+      {id: 3, name: "Mary"}
+    ];
+
+    // returns array of the first two users
+    let someUsers = users.filter(item => item.id < 3);
+
+    alert(someUsers.length); // 2
+
+## Transform an array
+
+This section is about the methods transforming or reordering the array.
+
+### map
+
+The [arr.map()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map) method creates a new array with the results of calling a provided function on every element in the calling array. It is one of the most useful and often used.
+
+The syntax is:
+
+    let result = arr.map(function(item, index, array) {
+      // returns the new value instead of item
+    }
+
+For instance, here we transform each element into its length:
+
+    let lengths = ["Bilbo", "Gandalf", "Nazgul"].map(item => item.length)
+    alert(lengths); // 5,7,6
+
+### [sort(fn)](https://javascript.info/array-methods#sort-fn)
+The [sort()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort) method sorts the elements of an array in place and returns the array. The sort is not necessarily stable. The default sort order is according to string Unicode code points.
+
+To use our own sorting order, we need to supply a function of two arguments as the argument of `arr.sort()`.
+
+    function compareNumeric(a, b) {
+      if (a > b) return 1;
+      if (a == b) return 0;
+      if (a < b) return -1;
+    }
+
+    let arr = [ 1, 2, 15 ];
+
+    arr.sort(compareNumeric);
+
+    alert(arr);  // 1, 2, 15
+
+#### A comparison function may return any number
+Actually, a comparison function is only required to return a positive number to say “greater” and a negative number to say “less”.
+
+That allows to write shorter functions:
+
+    let arr = [ 1, 2, 15 ];
+
+    arr.sort(function(a, b) { return a - b; });
+
+    alert(arr);  // 1, 2, 15
+
+#### Arrow functions for the best
+Remember Article "function-expression" not found? We can use them here for neater sorting:
+
+    arr.sort( (a, b) => a - b );
+
+This works exactly the same as the other, longer, version above.
+
+### reverse
+
+The method [`arr.reverse`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reverse) reverses the order of elements in `arr`.
+
+    let arr = [1, 2, 3, 4, 5];
+    arr.reverse();
+
+    alert( arr ); // 5,4,3,2,1
+
+### [split and join](https://javascript.info/array-methods#split-and-join)
+The [`str.split(delim)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split) method splits a String object into an array of strings by separating the string into substrings, using a specified separator string to determine where to make each split.
+
+    let names = 'Bilbo, Gandalf, Nazgul';
+
+    let arr = names.split(', ');
+
+    for (let name of arr) {
+      alert( `A message to ${name}.` ); // A message to Bilbo  (and other names)
+    }
+
+#### Split into letters
+The call to `split(s)` with an empty `s` would split the string into an array of letters:
+
+    let str = "test";
+
+    alert( str.split('') ); // t,e,s,t
+
+#### join()
+The call [`arr.join(str)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join) does the reverse to `split`. It creates a string of `arr` items glued by `str` beween them.
+
+    let arr = ['Bilbo', 'Gandalf', 'Nazgul'];
+
+    let str = arr.join('-');
+
+    alert( str ); // Bilbo-Gandalf-Nazgul
+
+### [reduce/reduceRight](https://javascript.info/array-methods#reduce-reduceright)
+
+When we need to iterate over an array – we can use `forEach`.
+
+When we need to iterate and return the data for each element – we can use `map`.
+
+The methods [`arr.reduce`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce) and [`arr.reduceRight`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduceRight) also belong to that breed, but are a little bit more intricate. They are used to calculate a single value based on the array.
+
+The method `arr.reduceRight` does the same, but goes from right to left.
+
+## Iterate: forEach
+The [arr.forEach](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach) method allows to run a function for every element of the array.
+
+The syntax:
+
+    arr.forEach(function(item, index, array) {
+      // ... do something with item
+    });
+
+For instance, this shows each element of the array:
+
+    // for each element call alert
+    ["Bilbo", "Gandalf", "Nazgul"].forEach(alert);
+
+And this code is more elaborate about their positions in the target array:
+
+    ["Bilbo", "Gandalf", "Nazgul"].forEach((item, index, array) => {
+      alert(`${item} is at index ${index} in ${array}`);
+    });
+
+## Array.isArray
+The [`Array.isArray()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/isArray) function determines whether the passed value is an Array.
+
+    Array.isArray([1, 2, 3]);  // true
+    Array.isArray({foo: 123}); // false
+    Array.isArray('foobar');   // false
+    Array.isArray(undefined);  // false
+
+## Most methods support “[thisArg](https://javascript.info/array-methods#most-methods-support-thisarg)”
+
+Almost all array methods that call functions – like `find`, `filter`, `map`, with a notable exception of `sort`, accept an optional additional parameter `thisArg`.
+
+That parameter is not explained in the sections above, because it’s rarely used. But for completeness we have to cover it.
+
+## Summary
+A cheatsheet of array methods:
+
+To add/remove elements:
+
+  * `push(...items)` – adds items to the end,
+  * `pop()` – extracts an item from the end,
+  * `shift()` – extracts an item from the beginning,
+  * `unshift(...items)` – adds items to the beginning.
+  * `splice(pos, deleteCount, ...items)` – at index `pos` delete `deleteCount` elements and insert `items`.
+  * `slice(start, end)` – creates a new array, copies elements from position `start` till `end` (not inclusive) into it.
+  * `concat(...items)` – returns a new array: copies all members of the current one and adds `items` to it. If any of `items` is an array, then its elements are taken.
+
+To search among elements:
+
+  * `indexOf/lastIndexOf(item, pos)` – look for `item` starting from position `pos`, return the index or `-1` if not found.
+  * `includes(value)` – returns `true` if the array has `value`, otherwise `false`.
+  * `find/filter(func)` – filter elements of through the function, return first/all values that make it return `true`.
+  * `findIndex` is like `find`, but returns the index instead of a value.
+
+To transform the array:
+
+  * `map(func)` – creates a new array from results of calling `func` for every element.
+  * `sort(func)` – sorts the array in-place, then returns it.
+  * `reverse()` – reverses the array in-place, then returns it.
+  * `split/join` – convert a string to array and back.
+  * `reduce(func, initial)` – calculate a single value over the array by calling `func` for each element and passing an intermediate result between the calls.
+
+To iterate over elements:
+
+  * `forEach(func)` – calls `func` for every element, does not return anything.
+
+Additionally:
+
+  * `Array.isArray(arr)` checks `arr` for being an array.
+
+_Of all these methods only `sort`, `reverse` and `splice` modify the array itself, the other ones only return a value._
+
+These methods are the most used ones, they cover 99% of use cases. But there are few others:
+
+  * `arr.some(fn)/arr.every(fn)` checks the array. The function `fn` is called on each element of the array similar to `map`. If any/all results are `true`, returns `true`, otherwise `false`.
+
+  * [`arr.fill(value, start, end)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/fill) – fills the array with repeating `value` from index `start` to `end`.
+
+  * `arr.copyWithin(target, start, end)` – copies its elements from position `start` till position `end` into itself, at position `target` (overwrites existing).
+
+For the full list, see the [manual](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array).
+
+## [Tasks](https://javascript.info/array-methods#tasks): Array Methods
 
 
 
