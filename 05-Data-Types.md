@@ -24,14 +24,16 @@ Is capable of storing multiple values as properties. Can be created with `{}`, f
 
 One of the best things about objects is that we can store a function as one of properties:
 
-    let john = {
-      name: "John",
-      sayHi: function() {
-        alert("Hi buddy!");
-      }
-    };
+```javascript
+let john = {
+  name: "John",
+  sayHi: function() {
+    alert("Hi buddy!");
+  }
+};
 
-    john.sayHi(); // Hi buddy!
+john.sayHi(); // Hi buddy!
+```
 
 ## A primitive as an object
 Here’s the paradox faced by the creator of JavaScript:
