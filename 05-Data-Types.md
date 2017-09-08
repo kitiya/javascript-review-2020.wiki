@@ -832,15 +832,56 @@ To loop over the elements of the array:
 
 ## [Tasks](https://javascript.info/array#tasks): Array
 
-
-
-
-
-
-
-
-
 # ARRAY METHODS
+
+Arrays provide a lot of methods. To make things easier, in this chapter they are split into groups.
+
+## Add/remove items
+
+We already know methods that add and remove items from the beginning or the end:
+
+* `arr.push(...items)` – adds items to the end,
+* `arr.pop()` – extracts an item from the end,
+* `arr.shift()` – extracts an item from the beginning,
+* `arr.unshift(...items)` – adds items to the beginning.
+
+Here are few others.
+
+### [splice](https://javascript.info/array-methods#splice)
+The [`arr.splice(str)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/splice) method is a swiss army knife for arrays. It can do everything: add, remove and insert elements.
+
+The syntax is:
+
+    arr.splice(index[, deleteCount, elem1, ..., elemN])
+
+It starts from the position `index`: removes `deleteCount` elements and then inserts `elem1, ..., elemN` at their place. Returns the array of removed elements.
+
+### [slice](https://javascript.info/array-methods#slice)
+
+The method [`arr.slice`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/slice) is much simpler than similar-looking `arr.splice`.
+
+The syntax is:
+
+    arr.slice(start, end)
+
+It returns a new array where it copies all items start index `"start"` to `"end"` (not including `"end"`). 
+
+### [concat](https://javascript.info/array-methods#concat)
+
+The method [`arr.concat`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/concat) joins the array with other arrays and/or items.
+
+The syntax is:
+
+    arr.concat(arg1, arg2...)
+
+
+
+
+
+
+
+
+
 
 # ITERABLES
 
