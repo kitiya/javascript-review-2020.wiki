@@ -1812,6 +1812,126 @@ for(let value of Object.values(user)) {
 
 # DESTRUCTURING ASSIGNMENT
 
+The two most used data structures in JavaScript are `Object` and `Array`.
+
+Objects allow to pack many pieces of information into a single entity and arrays allow to store ordered collections. So we can make an object or an array and handle it as a single thing, maybe pass to a function call.
+
+[Destructuring assignment](https://javascript.info/destructuring-assignment) is a special syntax that allows to "unpack" arrays or objects into a bunch of variables, as sometimes they are more convenient. Destructuring also works great with complex functions that have a lot of parameters, default values, and soon we'll see how these are handled too.
+
+## [Array destructuring](https://javascript.info/destructuring-assignment#array-destructuring)
+
+An example of how the array is destructured into variables:
+
+```js
+// we have an array with the name and surname
+let arr = ["Ilya", "Kantor"]
+
+// destructuring assignment
+let [firstName, surname] = arr;
+
+alert(firstName); // Ilya
+alert(surname);  // Kantor
+```
+
+## [Object destructuring](https://javascript.info/destructuring-assignment#object-destructuring)
+
+The destructuring assignment also works with objects.
+
+The basic syntax is:
+
+```js
+let {var1, var2} = {var1:…, var2…}
+```
+
+We have an existing object at the right side, that we want to split into variables. To the left side contains a "pattern" for corresponding properties. In the simple case that's a list of variable names in `{...}`.
+
+For instance:
+
+```js run
+let options = {
+  title: "Menu",
+  width: 100,
+  height: 200
+};
+
+let {title, width, height} = options;
+
+alert(title);  // Menu
+alert(width);  // 100
+alert(height); // 200
+```
+
+Properties `options.title`, `options.width` and `options.height` are assigned to the corresponding variables. The order does not matter, that works too:
+
+```js
+// changed the order of properties in let {...}
+let {height, width, title} = { title: "Menu", height: 200, width: 100 }
+```
+
+## Smart function parameters
+We can pass parameters as an object, and the function immediately destructurizes them into variables:
+
+```js run
+// we pass object to function
+let options = {
+  title: "My menu",
+  items: ["Item1", "Item2"]
+};
+
+// ...and it immediately expands it to variables
+function showMenu(*!*{title = "Untitled", width = 200, height = 100, items = []}*/!*) {
+  // title, items – taken from options,
+  // width, height – defaults used
+  alert( title + ' ' + width + ' ' + height ); // My Menu 100 200
+  alert( items ); // Item1, Item2
+}
+
+showMenu(options);
+```
+
+We can also use more complex destructuring with nested objects and colon mappings:
+
+```js run
+let options = {
+  title: "My menu",
+  items: ["Item1", "Item2"]
+};
+
+function showMenu({
+  title = "Untitled",
+  width:w = 100,  // width goes to w
+  height:h = 200, // height goes to h
+  items: [item1, item2] // items first element goes to item1, second to item2
+}) {
+
+  alert( title + ' ' + w + ' ' + h ); // My Menu 100 200
+  alert( item1 ); // Item1
+  alert( item2 ); // Item2
+}
+
+showMenu(options);
+```
+
+## Summary
+
+- Destructuring assignment allows to instantly map an object or array into many variables.
+- The object syntax:
+    ```js
+    let {prop : varName = default, ...} = object
+    ```
+
+    This means that property `prop` should go into the variable `varName` and, if no such property exists, then `default` value should be used.
+
+- The array syntax:
+
+    ```js
+    let [item1 = default, item2, ...rest] = array
+    ```
+
+    The first item goes to `item1`, the second goes into `item2`, all the rest makes the array `rest`.
+
+- For more complex cases, the left side must have the same structure as the right one.
+
 # DATE AND TIME
 
 # JSON METHODS, toJSON
