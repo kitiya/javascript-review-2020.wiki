@@ -24,11 +24,11 @@ Is capable of storing multiple values as properties. Can be created with `{}`, f
 
 One of the best things about objects is that we can store a function as one of properties:
 
-```javascript
+```js
 let john = {
   name: "John",
   sayHi: function() {
-    alert("Hi buddy!");
+alert("Hi buddy!");
   }
 };
 
@@ -53,9 +53,11 @@ For instance, there exists a method [str.toUpperCase()](https://developer.mozill
 
 Here’s how it works:
 
-    let str = "Hello";
+```js
+let str = "Hello";
 
-    alert( str.toUpperCase() ); // HELLO
+alert( str.toUpperCase() ); // HELLO
+```
 
 Here’s what actually happens in `str.toUpperCase()`:
 
@@ -67,9 +69,11 @@ So, primitives can provide methods, but they still remain lightweight.
 
 A number has methods of it’s own, for instance, [toFixed(n)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed) rounds the number to the given precision:
 
-    let n = 1.23456;
+```js
+let n = 1.23456;
 
-    alert( n.toFixed(2) ); // 1.23
+alert( n.toFixed(2) ); // 1.23
+```
 
 ### Constructors `String/Number/Boolean` are for internal use only
 
@@ -79,15 +83,19 @@ In JavaScript that’s also possible for historical reasons, but **highly not re
 
 For instance:
 
-    alert( typeof 1 ); // "number"
+```js
+alert( typeof 1 ); // "number"
 
-    alert( typeof new Number(1) ); // "object"!
-
+alert( typeof new Number(1) ); // "object"!
+```
+		
 From the other side, using the same functions String/Number/Boolean **without `new`** is a totally sane and useful thing. They convert a value to the corresponding type: to a string, a number, or a boolean (primitive).
 
 This is totally valid:
 
-    let num = Number("123"); // convert a string to number
+```js
+let num = Number("123"); // convert a string to number
+```
 
 ### null/undefined have no methods
 Special primitives null and undefined are exceptions. They have no corresponding “wrapper objects” and provide no methods. In a sense, they are “the most primitive”.
@@ -102,32 +110,42 @@ All numbers in JavaScript are stored in 64-bit format [IEEE-754](https://en.wiki
 ## More ways to write a number
 Imagine, we need to write a billion. The obvious way is:
 
-    let billion = 1000000000;
+```js
+let billion = 1000000000;
+```
 
 In JavaScript, we can append the letter `"e"` to the number and specifying the zeroes count:
 
-    let billion = 1e9;  // 1 billion, literally: 1 and 9 zeroes
+```js
+let billion = 1e9;  // 1 billion, literally: 1 and 9 zeroes
 
-    alert( 7.3e9 );  // 7.3 billions (7,300,000,000)
+alert( 7.3e9 );  // 7.3 billions (7,300,000,000)
+```
 
 In other words, a _negative_ number after `"e"` means a division by 1 with the given number of zeroes:
 
-    let ms = 0.000001;
+```js
+let ms = 0.000001;
 
-    let ms = 1e-6; // six zeroes to the left from 1
+let ms = 1e-6; // six zeroes to the left from 1
+```
 
 ### Hex, binary and octal numbers
 Hexadecimal numbers are widely used in JavaScript: to represent colors, encode characters and for many other things. So there exists a short way to write them: `0x` and then the number.
 
-    alert( 0xff ); // 255
-    alert( 0xFF ); // 255 (the same, case doesn't matter)
+```js
+alert( 0xff ); // 255
+alert( 0xFF ); // 255 (the same, case doesn't matter)
+```
 
 Binary and octal numeral systems are rarely used, but also supported using `0b` and `0o` prefixes:
 
-    let a = 0b11111111; // binary form of 255
-    let b = 0o377; // octal form of 255
+```js
+let a = 0b11111111; // binary form of 255
+let b = 0o377; // octal form of 255
 
-    alert( a == b ); // true, the same number 255 at both sides
+alert( a == b ); // true, the same number 255 at both sides
+```
 
 There are only 3 numeral systems with such support. For other numeral systems we should use function `parseInt` (later in this chapter).
 
@@ -135,10 +153,12 @@ There are only 3 numeral systems with such support. For other numeral systems we
 
 The method num.toString(base) returns a string representation of num in the numeral system with the given base.
 
-    let num = 255;
+```js
+let num = 255;
 
-    alert( num.toString(16) );  // ff
-    alert( num.toString(2) );   // 11111111
+alert( num.toString(16) );  // ff
+alert( num.toString(2) );   // 11111111
+```
 
 The base can vary from `2` to `36`. By default it’s `10`.
 
@@ -150,7 +170,9 @@ Most often use cases are:
 
 * **base=36** is the maximum, digits can be `0..9` or `A..Z`. The whole latin alphabet is used to represent a number. A funny, but useful case for `36` is when we need to turn a long numeric identifier into something shorter, for example to make a short url. Can simply represent it in the numeral system with base `36`:
 
-    alert( 123456..toString(36) ); // 2n9c
+```js
+alert( 123456..toString(36) ); // 2n9c
+```
 
 ### Two dots to call a method
 Please note that two dots in `123456..toString(36)` is not a typo. If we want to call a method directly on a number, like toString in the example above, then we need to place two dots `..` after it.
@@ -187,21 +209,27 @@ There are two ways to do so.
 
 1. Multiply-and-divide.
 
-    let num = 1.23456;
+```js
+let num = 1.23456;
 
-    alert( Math.floor(num * 100) / 100 ); // 1.23456 -> 123.456 -> 123 -> 1.23
+alert( Math.floor(num * 100) / 100 ); // 1.23456 -> 123.456 -> 123 -> 1.23
+```
 
 2. The method [toFixed(n)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed) rounds the number to `n` digits after the point and returns a string representation of the result.
 
-    let num = 12.34;
-    alert( num.toFixed(1) ); // "12.3"
+```js
+let num = 12.34;
+alert( num.toFixed(1) ); // "12.3"
+```
 
 The rounding goes to the nearest value, similar to Math.round:
 
 Please note that result of toFixed is a string. If the decimal part is shorter than required, zeroes are appended to its end:
 
-    let num = 12.34;
-    alert( num.toFixed(5) ); // "12.34000", added zeroes to make exactly 5 digits
+```js
+let num = 12.34;
+alert( num.toFixed(5) ); // "12.34000", added zeroes to make exactly 5 digits
+```
 
 We can convert it to a number using the `unary plus` or a `Number()` call: `+num.toFixed(5)`.
 
@@ -213,15 +241,19 @@ There's a number of ways to work around the "precision losses" problem.
 
 1. We can round the result with the help of a method toFixed(n):
 
-    let sum1 = 0.1 + 0.2;
-    alert( sum1.toFixed(2) ); // 0.30 (returns a string)
+```js
+let sum1 = 0.1 + 0.2;
+alert( sum1.toFixed(2) ); // 0.30 (returns a string)
 
-    let sum2 = 0.1 + 0.2;
-    alert( +sum2.toFixed(2) ); // 0.3 (returns a number)
+let sum2 = 0.1 + 0.2;
+alert( +sum2.toFixed(2) ); // 0.3 (returns a number)
+```
 
 2. We can temporarily turn numbers into integers for the maths and then go back. That would looks like this:
 
-    alert( (0.1*10 + 0.2*10) / 10 ); // 0.3
+```js
+alert( (0.1*10 + 0.2*10) / 10 ); // 0.3
+```
 
 It works, because when we get 0.1*10 = 1 and 0.2 * 10 = 2 then both numbers are integers, there’s no precision loss for them.
 
@@ -268,28 +300,34 @@ The internal format for strings is always [UTF-16](https://en.wikipedia.org/wiki
 
 Strings can be enclosed either with the single, double quotes or in backticks:
 
-    let single = 'single-quoted';
-    let double = "double-quoted";
+```js
+let single = 'single-quoted';
+let double = "double-quoted";
 
-    let backticks = `backticks`;
+let backticks = `backticks`;
+```
 
 Single and double quotes are essentially the same. Backticks allow to embed any expression into the string, including function calls:
 
-    function sum(a, b) {
-      return a + b;
-    }
+```js
+function sum(a, b) {
+  return a + b;
+}
 
-    alert(`1 + 2 = ${sum(1, 2)}.`); // 1 + 2 = 3.
+alert(`1 + 2 = ${sum(1, 2)}.`); // 1 + 2 = 3.
+```
 
 Another advantage of using backticks is that they allow a string to span multiple lines:
 
-    let guestList = `Guests:
-     * John
-     * Pete
-     * Mary
-    `;
+```js
+let guestList = `Guests:
+ * John
+ * Pete
+ * Mary
+`;
 
-    alert(guestList); // a list of guests, multiple lines
+alert(guestList); // a list of guests, multiple lines
+```
 
 Backticks also allow to specify a “template function” before the first backtick, the syntax is: `` func`string` ``. The function `func` is called automatically, receives the string and embedded expressions and can process them. You can read more in the [docs](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals#Tagged_template_literals).
 
@@ -315,55 +353,69 @@ Please note that `str.length` is a numeric property, not a function. There is no
 ## Accessing characters
 To get a character at position `pos`, use square brackets `[pos]` or call the method [str.charAt(pos)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/charAt). The first character starts from the zero position:
 
-    let str = `Hello`;
+```js
+let str = `Hello`;
 
-    // the first character
-    alert( str[0] ); // H
-    alert( str.charAt(0) ); // H
+// the first character
+alert( str[0] ); // H
+alert( str.charAt(0) ); // H
 
-    // the last character
-    alert( str[str.length - 1] ); // o
+// the last character
+alert( str[str.length - 1] ); // o
+```
 
 The square brackets is a modern way of getting a character, while `charAt` exists mostly for historical reasons.
 
 The only difference between them is that if no character found, `[]` returns `undefined`, and `charAt` returns an empty string:
 
-    let str = `Hello`;
+```js
+let str = `Hello`;
 
-    alert( str[1000] ); // undefined
-    alert( str.charAt(1000) ); // '' (an empty string)
+alert( str[1000] ); // undefined
+alert( str.charAt(1000) ); // '' (an empty string)
+```
 
 Also we can iterate over characters using `for..of`:
 
-    for(let char of "Hello") {
-      alert(char); // H,e,l,l,o (the alert function is called 6 times: alert("H"); alert("e"); alert("l"); .... )
-    }
-
+```js
+for(let char of "Hello") {
+  alert(char); // H,e,l,l,o (the alert function is called 6 times: alert("H"); alert("e"); alert("l"); .... )
+}
+```
+		
 ## Strings are immutable
 
 Strings can’t be changed in JavaScript. It is impossible to change a character.
 
-    let str = 'Hi';
+```js
+let str = 'Hi';
 
-    str[0] = 'h'; // error
-    alert( str[0] ); // doesn't work
+str[0] = 'h'; // error
+alert( str[0] ); // doesn't work
+```
 
 The usual workaround is to create a whole new string and assign it to str instead of the old one.
 
-    let str = 'Hi';
+```js
+let str = 'Hi';
 
-    str = 'h' + str[1];  // replace the string
-    alert( str ); // hi
+str = 'h' + str[1];  // replace the string
+alert( str ); // hi
+```
 
 ## Changing the case
 Methods [toLowerCase()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/toLowerCase) and [toUpperCase()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/toUpperCase) change the case:
 
-    alert( 'toUpperCase'.toUpperCase() ); // TOUPPERCASE
-    alert( 'toLowerCase'.toLowerCase() ); // TOLOWERCASE
+```js
+alert( 'toUpperCase'.toUpperCase() ); // TOUPPERCASE
+alert( 'toLowerCase'.toLowerCase() ); // TOLOWERCASE
+```
 
 Or, if we want a single character lowercased:
 
-    alert( 'toUpperCase'[0].toUpperCase() ); // 'T'
+```js
+alert( 'toUpperCase'[0].toUpperCase() ); // 'T'
+```
 
 ## Searching for a substring
 There are multiple ways to look for a substring in a string
@@ -373,45 +425,53 @@ The first method is [str.indexOf(substr, pos)](https://developer.mozilla.org/en-
 
 It looks for the `substr` in `str`, starting from the given position `pos`, and returns the position where the match was found or `-1` if nothing can be found.
 
-    let str = 'Widget with id';
+```js
+let str = 'Widget with id';
 
-    alert( str.indexOf('Widget') ); // 0, because 'Widget' is found at the beginning
-    alert( str.indexOf('widget') ); // -1, not found, the search is case-sensitive
+alert( str.indexOf('Widget') ); // 0, because 'Widget' is found at the beginning
+alert( str.indexOf('widget') ); // -1, not found, the search is case-sensitive
 
-    alert( str.indexOf("id") ); // 1, "id" is found at the position 1 (..idget with id)
-
+alert( str.indexOf("id") ); // 1, "id" is found at the position 1 (..idget with id)
+```
+		
 The optional second parameter allows to search starting from the given position.
 
 For instance, the first occurence of "id" is at the position 1. To look for the next occurence, let’s start the search from the position 2:
 
-    let str = 'Widget with id';
+```js
+let str = 'Widget with id';
 
-    alert( str.indexOf('id', 2) ) // 12
+alert( str.indexOf('id', 2) ) // 12
+```
 
 If we’re interested in all occurences, we can run indexOf in a loop. Every new call is made with the position after the previous match:
 
-    let str = 'As sly as a fox, as strong as an ox';
+```js
+let str = 'As sly as a fox, as strong as an ox';
 
-    let target = 'as'; // let's look for it
+let target = 'as'; // let's look for it
 
-    let pos = 0;
-    while (true) {
-      let foundPos = str.indexOf(target, pos);
-      if (foundPos == -1) break;
+let pos = 0;
+while (true) {
+  let foundPos = str.indexOf(target, pos);
+  if (foundPos == -1) break;
 
-      alert( `Found at ${foundPos}` );
-      pos = foundPos + 1; // continue the search from the next position
-    }
+  alert( `Found at ${foundPos}` );
+  pos = foundPos + 1; // continue the search from the next position
+}
+```
 
 The same algorithm can be layed out shorter:
 
-    let str = "As sly as a fox, as strong as an ox";
-    let target = "as";
+```js
+let str = "As sly as a fox, as strong as an ox";
+let target = "as";
 
-    let pos = -1;
-    while ((pos = str.indexOf(target, pos + 1)) != -1) {
-      alert( pos );
-    }
+let pos = -1;
+while ((pos = str.indexOf(target, pos + 1)) != -1) {
+  alert( pos );
+}
+```
 
 **`str.lastIndexOf(pos)`**
 
@@ -419,29 +479,35 @@ There is also a similar method str.lastIndexOf(pos) that searches from the end o
 
 It would list the occurrences in the reverse way.
 
-    let str = 'Widget with id';
+```js
+let str = 'Widget with id';
 
-    alert( str.indexOf("id") ); // 1, "id" is found at the position 1 (..idget with id)
-    alert( str.lastIndexOf("id") ); // 12
+alert( str.indexOf("id") ); // 1, "id" is found at the position 1 (..idget with id)
+alert( str.lastIndexOf("id") ); // 12
+```
 
 #### Checking for `-1` when using `indexOf` in the `if` test
 There is a slight inconvenience with indexOf in the if test. We can’t put it in the if like this:
 
-    let str = "Widget with id";
+```js
+let str = "Widget with id";
 
-    if (str.indexOf("Widget")) {
-        alert("We found it"); // doesn't work!
-    }
+if (str.indexOf("Widget")) {
+alert("We found it"); // doesn't work!
+}
+```
 
 The `alert` in the example above doesn’t show, because `str.indexOf("Widget")` returns `0` (meaning that it found the match at the starting position). Right, but `if` considers that to be `false`.
 
 So, we should actualy check for `-1`, like that:
 
-    let str = "Widget with id";
+```js
+let str = "Widget with id";
 
-    if (str.indexOf("Widget") != -1) {
-        alert("We found it"); // works now!
-    }
+if (str.indexOf("Widget") != -1) {
+alert("We found it"); // works now!
+}
+```
 
 #### [The bitwise NOT trick](https://javascript.info/string#str-indexof)
 Just remember: if `(~str.indexOf(...))` reads as “if found”.
@@ -449,13 +515,17 @@ Just remember: if `(~str.indexOf(...))` reads as “if found”.
 ## 2. Using includes, startsWith, endsWith
 The more modern method str.includes(substr, pos) returns true/false depending on whether str has substr as its part.
 
-    alert( "Midget".includes("id") ); // true
-    alert( "Midget".includes("id", 3) ); // false, from position 3 there is no "id"
+```js
+alert( "Midget".includes("id") ); // true
+alert( "Midget".includes("id", 3) ); // false, from position 3 there is no "id"
+```
 
 The methods str.startsWith and str.endsWith do exactly what they say:
 
-    alert( "Widget".startsWith("Wid") ); // true, "Widget" starts with "Wid"
-    alert( "Widget".endsWith("get") );   // true, "Widget" ends with "get"
+```js
+alert( "Widget".startsWith("Wid") ); // true, "Widget" starts with "Wid"
+alert( "Widget".endsWith("get") );   // true, "Widget" ends with "get"
+```
 
 ## Getting a substring
 There are 3 methods in JavaScript to get a substring: `substring`, `substr` and `slice`.
@@ -463,21 +533,25 @@ There are 3 methods in JavaScript to get a substring: `substring`, `substr` and 
 ### 1. Using `str.slice(start [, end])`
 Returns the part of the string from `start` to (but not including) `end`.
 
-    let str = "stringify";
-    alert( str.slice(0,5) ); // 'strin', the substring from 0 to 5 (not including 5)
-    alert( str.slice(0,1) ); // 's', from 0 to 1, but not including 1, so only character at 0
+```js
+let str = "stringify";
+alert( str.slice(0,5) ); // 'strin', the substring from 0 to 5 (not including 5)
+alert( str.slice(0,1) ); // 's', from 0 to 1, but not including 1, so only character at 0
 
-    alert( str.slice(2) ); // ringify, if there is no second argument, slice from the 2nd position till the end
+alert( str.slice(2) ); // ringify, if there is no second argument, slice from the 2nd position till the end
+```
 
 Negative values for `start/end` are also possible. They mean the position is counted from the string end:
 
-    let str = "stringify";
+```js
+let str = "stringify";
 
-    // start at the 4th position from the right, end at the 1st from the right
-    alert( str.slice(-4, -1) ); // gif
-    
-    // start at the 4th position from the right, til the end
-    alert( str.slice(-4) ); // gify
+// start at the 4th position from the right, end at the 1st from the right
+alert( str.slice(-4, -1) ); // gif
+
+// start at the 4th position from the right, til the end
+alert( str.slice(-4) ); // gify
+```
 
 ### 2. Using `str.substring(start [, end])`
 Returns the part of the string between `start` and `end`.
@@ -491,13 +565,17 @@ Returns the part of the string from `start`, with the given `length`.
 
 In contrast with the previous methods, this one allows to specify the `length` instead of the ending position:
 
-    let str = "stringify";
-    alert( str.substr(2, 4) ); // ring, from the 2nd position get 4 characters
+```js
+let str = "stringify";
+alert( str.substr(2, 4) ); // ring, from the 2nd position get 4 characters
+```
 
 The first argument may be negative, to count from the end:
 
-    let str = "stringify";
-    alert( str.substr(-4, 2) ); // gi, from the 4th position get 2 characters
+```js
+let str = "stringify";
+alert( str.substr(-4, 2) ); // gi, from the 4th position get 2 characters
+```
 
 ### Which one to choose?
 All of them can do the job. Formally, `substr` has a minor drawback: it is described not in the core JavaScript specification, but in Annex B, which covers browser-only features that exist mainly for historical reasons. So, non-browser environments may fail to support it. But in practice it works everywhere.
@@ -511,11 +589,15 @@ Although, there are some oddities.
 
 1. A lowercase letter is always greater than the uppercase:
 
-    alert( 'a' > 'Z' ); // true
+```js
+alert( 'a' > 'Z' ); // true
+```
 
 2. Letters with diacritical marks are “out of order”:
 
-    alert( 'Österreich' > 'Zealand' ); // true
+```js
+alert( 'Österreich' > 'Zealand' ); // true
+```
 
 To understand what happens, let’s review the internal representation of strings in JavaScript.
 
@@ -525,15 +607,19 @@ All strings are encoded using UTF-16. That is: each character has a correspondin
 
 Returns the code for the character at position `pos`:
 
-     // different case letters have different codes
-     alert( "z".codePointAt(0) ); // 122
-     alert( "Z".codePointAt(0) ); // 90
+```js
+ // different case letters have different codes
+ alert( "z".codePointAt(0) ); // 122
+ alert( "Z".codePointAt(0) ); // 90
+```
 
 **`String.fromCodePoint(code)`**
 
 Creates a character by its numeric code
 
-    alert( String.fromCodePoint(90) ); // Z
+```js
+alert( String.fromCodePoint(90) ); // Z
+```
 
 The characters are compared by their numeric code. The greater code means that the character is greater. The code for `a` (97) is greater than the code for `Z` (90).
 
@@ -554,7 +640,9 @@ The call `str.localeCompare(str2)`:
 * Returns `-1` if `str` is less than `str2`.
 * Returns `0` if they are equal.
 
-    alert( 'Österreich'.localeCompare('Zealand') ); // -1
+```js
+alert( 'Österreich'.localeCompare('Zealand') ); // -1
+```
 
 The method actually has two additional arguments specified in the [documentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/localeCompare), that allow to specify the language (by default taken from the environment) and setup additional rules like case sensivity or should "a" and "á" be treated as the same etc.
 
@@ -585,48 +673,62 @@ There exists a special data structure named Array, to store ordered collections.
 
 There are two syntaxes for creating an empty array:
 
-    let arr = new Array();
-    let arr = [];
+```js
+let arr = new Array();
+let arr = [];
+```
 
 Almost all the time, the second syntax is used. We can supply initial elements in the brackets:
 
-    let fruits = ["Apple", "Orange", "Plum"];
+```js
+let fruits = ["Apple", "Orange", "Plum"];
+```
 
 Array elements are numbered, starting with zero.
 
 We can get an element by its number in square brackets:
 
-    let fruits = ["Apple", "Orange", "Plum"];
+```js
+let fruits = ["Apple", "Orange", "Plum"];
 
-    alert( fruits[0] ); // Apple
+alert( fruits[0] ); // Apple
+```
 
 We can replace an element:
 
-    fruits[2] = 'Pear'; // now ["Apple", "Orange", "Pear"]
+```js
+fruits[2] = 'Pear'; // now ["Apple", "Orange", "Pear"]
+```
 
 …Or add a new one to the array:
 
-    fruits[3] = 'Lemon'; // now ["Apple", "Orange", "Pear", "Lemon"]
+```js
+fruits[3] = 'Lemon'; // now ["Apple", "Orange", "Pear", "Lemon"]
+```
 
 An array can store elements of any type.
 
-    // mix of values
-    let arr = [ 'Apple', { name: 'John' }, true, function() { alert('hello'); } ];
+```js
+// mix of values
+let arr = [ 'Apple', { name: 'John' }, true, function() { alert('hello'); } ];
 
-    // get the object at index 1 and then show its name
-    alert( arr[1].name ); // John
+// get the object at index 1 and then show its name
+alert( arr[1].name ); // John
 
-    // get the function at index 3 and run it
-    arr[3](); // hello
+// get the function at index 3 and run it
+arr[3](); // hello
+```
 
 ### Trailing comma
 An array, just like an object, may end with a comma:
 
-    let fruits = [
-      "Apple",
-      "Orange",
-      "Plum",
-    ];
+```js
+let fruits = [
+  "Apple",
+  "Orange",
+  "Plum",
+];
+```
 
 ## Methods pop/push, shift/unshift
 
@@ -668,14 +770,15 @@ Add the element to the beginning of the array:
 
 Methods push and unshift can add multiple elements at once:
 
-    let fruits = ["Apple"];
+```js
+let fruits = ["Apple"];
 
-    fruits.push("Orange", "Peach");
-    fruits.unshift("Pineapple", "Lemon");
+fruits.push("Orange", "Peach");
+fruits.unshift("Pineapple", "Lemon");
 
-    // ["Pineapple", "Lemon", "Apple", "Orange", "Peach"]
-    alert( fruits );
-
+// ["Pineapple", "Lemon", "Apple", "Orange", "Peach"]
+alert( fruits );
+```
 ## Internals
 
 An array is a special kind of object. The square brackets used to access a property `arr[0]` actually come from the object syntax. Numbers are used as keys.
@@ -699,21 +802,25 @@ Methods `push/pop` run fast, while `shift/unshift` are slow.
 ### for
 One of the oldest ways to cycle array items is the **for** loop over indexes:
 
-    let arr = ["Apple", "Orange", "Pear"];
+```js
+let arr = ["Apple", "Orange", "Pear"];
 
-    for (let i = 0; i < arr.length; i++) {
-      alert( arr[i] );
-    }
+for (let i = 0; i < arr.length; i++) {
+  alert( arr[i] );
+}
+```
 
 ### `for..of`
 But for arrays there is another form of loop, `for..of`:
 
-    let fruits = ["Apple", "Orange", "Plum"];
+```js
+let fruits = ["Apple", "Orange", "Plum"];
 
-    // iterates over array elements
-    for(let fruit of fruits) {
-      alert( fruit );
-    }
+// iterates over array elements
+for(let fruit of fruits) {
+  alert( fruit );
+}
+```
 
 The `for..of` doesn’t give access to the number of the current element, just its value, but in most cases that’s enough. And it’s shorter.
 
@@ -734,23 +841,27 @@ The `length` property automatically updates when we modify the array. To be prec
 
 For instance, a single element with a large index gives a big length:
 
-    let fruits = [];
-    fruits[123] = "Apple";
+```js
+let fruits = [];
+fruits[123] = "Apple";
 
-    alert( fruits.length ); // 124
+alert( fruits.length ); // 124
+```
 
 ### length is writable
 Another interesting thing about the `length` property is that it’s writable.
 
 If we increase it manually, nothing interesting happens. But if we decrease it, the array is truncated. The process is irreversible, here’s the example:
 
-    let arr = [1, 2, 3, 4, 5];
+```js
+let arr = [1, 2, 3, 4, 5];
 
-    arr.length = 2; // truncate to 2 elements
-    alert( arr ); // [1, 2]
+arr.length = 2; // truncate to 2 elements
+alert( arr ); // [1, 2]
 
-    arr.length = 5; // return length back
-    alert( arr[3] ); // undefined: the values do not return
+arr.length = 5; // return length back
+alert( arr[3] ); // undefined: the values do not return
+```
 
 So, the simplest way to clear the array is: `arr.length=0`.
 
@@ -758,17 +869,21 @@ So, the simplest way to clear the array is: `arr.length=0`.
 
 There is one more syntax to create an array:
 
-    let arr = new Array("Apple", "Pear", "etc");
+```js
+let arr = new Array("Apple", "Pear", "etc");
+```
 
 It’s rarely used, because square brackets `[]` are shorter. Also there’s a tricky feature with it.
 
 If `new Array` is called with a single argument which is a number, then it creates an array without items, but with the given _length_.
 
-    let arr = new Array(2); // will it create an array of [2] ?
+```js
+let arr = new Array(2); // will it create an array of [2] ?
 
-    alert( arr[0] ); // undefined! no elements.
+alert( arr[0] ); // undefined! no elements.
 
-    alert( arr.length ); // length 2
+alert( arr.length ); // length 2
+```
 
 In the code above, new Array(number) has all elements undefined.
 
@@ -776,28 +891,34 @@ In the code above, new Array(number) has all elements undefined.
 
 Arrays can have items that are also arrays. We can use it for multidimentional arrays, to store matrices:
 
-    let matrix = [
-      [1, 2, 3],
-      [4, 5, 6],
-      [7, 8, 9]
-    ];
+```js
+let matrix = [
+  [1, 2, 3],
+  [4, 5, 6],
+  [7, 8, 9]
+];
 
-    alert( matrix[1][1] ); // the central element
+alert( matrix[1][1] ); // the central element
+```
 
 ## toString
 
 Arrays have their own implementation of `toString` method that returns a comma-separated list of elements.
 
-    let arr = [1, 2, 3];
+```js
+let arr = [1, 2, 3];
 
-    alert( arr ); // 1,2,3
-    alert( String(arr) === '1,2,3' ); // true
+alert( arr ); // 1,2,3
+alert( String(arr) === '1,2,3' ); // true
+```
 
 Also, let’s try this:
 
-    alert( [] + 1 ); // "1"
-    alert( [1] + 1 ); // "11"
-    alert( [1,2] + 1 ); // "1,21"
+```js
+alert( [] + 1 ); // "1"
+alert( [1] + 1 ); // "11"
+alert( [1,2] + 1 ); // "1,21"
+```
 
 ## Summary
 
@@ -805,11 +926,13 @@ Array is a special kind of objects, suited to store and manage ordered data item
 
 The declaration:
 
-    // square brackets (usual)
-    let arr = [item1, item2...];
+```js
+// square brackets (usual)
+let arr = [item1, item2...];
 
-    // new Array (exceptionally rare)
-    let arr = new Array(item1, item2...);
+// new Array (exceptionally rare)
+let arr = new Array(item1, item2...);
+```
 
 * The call to `new Array(number)` creates an array with the given length, but without elements.
 
@@ -854,7 +977,9 @@ The [`arr.splice(str)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/
 
 The syntax is:
 
-    arr.splice(index[, deleteCount, elem1, ..., elemN])
+```js
+arr.splice(index[, deleteCount, elem1, ..., elemN])
+```
 
 It starts from the position `index`: removes `deleteCount` elements and then inserts `elem1, ..., elemN` at their place. Returns the array of removed elements.
 
@@ -864,7 +989,9 @@ The method [`arr.slice`](https://developer.mozilla.org/en-US/docs/Web/JavaScript
 
 The syntax is:
 
-    arr.slice(start, end)
+```js
+arr.slice(start, end)
+```
 
 It returns a new array where it copies all items start index `"start"` to `"end"` (not including `"end"`). 
 
@@ -874,7 +1001,9 @@ The method [`arr.concat`](https://developer.mozilla.org/en-US/docs/Web/JavaScrip
 
 The syntax is:
 
-    arr.concat(arg1, arg2...)
+```js
+arr.concat(arg1, arg2...)
+```
 
 ## Searching in array
 
@@ -897,21 +1026,26 @@ Imagine we have an array of objects. How do we find an object with the specific 
 Here the [arr.find](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find) method comes in handy.
 
 The syntax is:
-    let result = arr.find(function(item, index, array) {
-      // should return true if the item is what we are looking for
-    });
+
+```js
+let result = arr.find(function(item, index, array) {
+  // should return true if the item is what we are looking for
+});
+```
 
 For example, we have an array of users, each with the fields `id` and `name`. Let’s find the one with `id == 1`:
 
-    let users = [
-      {id: 1, name: "John"},
-      {id: 2, name: "Pete"},
-      {id: 3, name: "Mary"}
-    ];
+```js
+let users = [
+  {id: 1, name: "John"},
+  {id: 2, name: "Pete"},
+  {id: 3, name: "Mary"}
+];
 
-    let user = users.find(item => item.id == 1);
+let user = users.find(item => item.id == 1);
 
-    alert(user.name); // John
+alert(user.name); // John
+```
 
 The [arr.findIndex](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/findIndex) method is essentially the same, but it returns the index where the element was found instead of the element itself.
 
@@ -919,16 +1053,18 @@ The [arr.findIndex](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Refe
 
 The [`arr.filter(fn)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) method creates a new array with all elements that pass the test implemented by the provided function.
 
-    let users = [
-      {id: 1, name: "John"},
-      {id: 2, name: "Pete"},
-      {id: 3, name: "Mary"}
-    ];
+```js
+let users = [
+  {id: 1, name: "John"},
+  {id: 2, name: "Pete"},
+  {id: 3, name: "Mary"}
+];
 
-    // returns array of the first two users
-    let someUsers = users.filter(item => item.id < 3);
+// returns array of the first two users
+let someUsers = users.filter(item => item.id < 3);
 
-    alert(someUsers.length); // 2
+alert(someUsers.length); // 2
+```
 
 ## Transform an array
 
@@ -940,47 +1076,57 @@ The [arr.map()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Referenc
 
 The syntax is:
 
-    let result = arr.map(function(item, index, array) {
-      // returns the new value instead of item
-    }
+```js
+let result = arr.map(function(item, index, array) {
+  // returns the new value instead of item
+}
+```
 
 For instance, here we transform each element into its length:
 
-    let lengths = ["Bilbo", "Gandalf", "Nazgul"].map(item => item.length)
-    alert(lengths); // 5,7,6
+```js
+let lengths = ["Bilbo", "Gandalf", "Nazgul"].map(item => item.length)
+alert(lengths); // 5,7,6
+```
 
 ### [sort(fn)](https://javascript.info/array-methods#sort-fn)
 The [sort()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort) method sorts the elements of an array in place and returns the array. The sort is not necessarily stable. The default sort order is according to string Unicode code points.
 
 To use our own sorting order, we need to supply a function of two arguments as the argument of `arr.sort()`.
 
-    function compareNumeric(a, b) {
-      if (a > b) return 1;
-      if (a == b) return 0;
-      if (a < b) return -1;
-    }
+```js
+function compareNumeric(a, b) {
+  if (a > b) return 1;
+  if (a == b) return 0;
+  if (a < b) return -1;
+}
 
-    let arr = [ 1, 2, 15 ];
+let arr = [ 1, 2, 15 ];
 
-    arr.sort(compareNumeric);
+arr.sort(compareNumeric);
 
-    alert(arr);  // 1, 2, 15
+alert(arr);  // 1, 2, 15
+```
 
 #### A comparison function may return any number
 Actually, a comparison function is only required to return a positive number to say “greater” and a negative number to say “less”.
 
 That allows to write shorter functions:
 
-    let arr = [ 1, 2, 15 ];
+```js
+let arr = [ 1, 2, 15 ];
 
-    arr.sort(function(a, b) { return a - b; });
+arr.sort(function(a, b) { return a - b; });
 
-    alert(arr);  // 1, 2, 15
+alert(arr);  // 1, 2, 15
+```
 
 #### Arrow functions for the best
 Remember Article "function-expression" not found? We can use them here for neater sorting:
 
-    arr.sort( (a, b) => a - b );
+```js
+arr.sort( (a, b) => a - b );
+```
 
 This works exactly the same as the other, longer, version above.
 
@@ -988,37 +1134,45 @@ This works exactly the same as the other, longer, version above.
 
 The method [`arr.reverse`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reverse) reverses the order of elements in `arr`.
 
-    let arr = [1, 2, 3, 4, 5];
-    arr.reverse();
+```js
+let arr = [1, 2, 3, 4, 5];
+arr.reverse();
 
-    alert( arr ); // 5,4,3,2,1
+alert( arr ); // 5,4,3,2,1
+```
 
 ### [split and join](https://javascript.info/array-methods#split-and-join)
 The [`str.split(delim)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split) method splits a String object into an array of strings by separating the string into substrings, using a specified separator string to determine where to make each split.
 
-    let names = 'Bilbo, Gandalf, Nazgul';
+```js
+let names = 'Bilbo, Gandalf, Nazgul';
 
-    let arr = names.split(', ');
+let arr = names.split(', ');
 
-    for (let name of arr) {
-      alert( `A message to ${name}.` ); // A message to Bilbo  (and other names)
-    }
+for (let name of arr) {
+  alert( `A message to ${name}.` ); // A message to Bilbo  (and other names)
+}
+```
 
 #### Split into letters
 The call to `split(s)` with an empty `s` would split the string into an array of letters:
 
-    let str = "test";
+```js
+let str = "test";
 
-    alert( str.split('') ); // t,e,s,t
+alert( str.split('') ); // t,e,s,t
+```
 
 #### join()
 The call [`arr.join(str)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join) does the reverse to `split`. It creates a string of `arr` items glued by `str` beween them.
 
-    let arr = ['Bilbo', 'Gandalf', 'Nazgul'];
+```js
+let arr = ['Bilbo', 'Gandalf', 'Nazgul'];
 
-    let str = arr.join('-');
+let str = arr.join('-');
 
-    alert( str ); // Bilbo-Gandalf-Nazgul
+alert( str ); // Bilbo-Gandalf-Nazgul
+```
 
 ### [reduce/reduceRight](https://javascript.info/array-methods#reduce-reduceright)
 
@@ -1035,28 +1189,36 @@ The [arr.forEach](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Refere
 
 The syntax:
 
-    arr.forEach(function(item, index, array) {
-      // ... do something with item
-    });
+```js
+arr.forEach(function(item, index, array) {
+  // ... do something with item
+});
+```
 
 For instance, this shows each element of the array:
 
-    // for each element call alert
-    ["Bilbo", "Gandalf", "Nazgul"].forEach(alert);
+```js
+// for each element call alert
+["Bilbo", "Gandalf", "Nazgul"].forEach(alert);
+```
 
 And this code is more elaborate about their positions in the target array:
 
-    ["Bilbo", "Gandalf", "Nazgul"].forEach((item, index, array) => {
-      alert(`${item} is at index ${index} in ${array}`);
-    });
+```js
+["Bilbo", "Gandalf", "Nazgul"].forEach((item, index, array) => {
+  alert(`${item} is at index ${index} in ${array}`);
+});
+```
 
 ## Array.isArray
 The [`Array.isArray()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/isArray) function determines whether the passed value is an Array.
 
-    Array.isArray([1, 2, 3]);  // true
-    Array.isArray({foo: 123}); // false
-    Array.isArray('foobar');   // false
-    Array.isArray(undefined);  // false
+```js
+Array.isArray([1, 2, 3]);  // true
+Array.isArray({foo: 123}); // false
+Array.isArray('foobar');   // false
+Array.isArray(undefined);  // false
+```
 
 ## Most methods support “[thisArg](https://javascript.info/array-methods#most-methods-support-thisarg)”
 
