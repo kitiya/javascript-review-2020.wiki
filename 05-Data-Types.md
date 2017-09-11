@@ -1278,13 +1278,178 @@ For the full list, see the [manual](https://developer.mozilla.org/en-US/docs/Web
 
 # ITERABLES
 
-_Iterable_ objects is a generalization of arrays. That’s a concept that allows to make any object useable in a `for..of` loop.
+[Iterable objects](https://javascript.info/iterable) is a generalization of arrays. That’s a concept that allows to make any object useable in a `for..of` loop.
 
 ## Symbol.iterator
+We can easily grasp the concept of iterables by making one of our own.
 
+For instance, we have an object, that is not an array, but looks suitable for `for..of`.
 
+Like a `range` object that represents an interval of numbers:
 
+```js
+let range = {
+  from: 1,
+  to: 5
+};
 
+// We want the for..of to work:
+// for(let num of range) ... num=1,2,3,4,5
+```
+
+To make the `range` iterable (and thus let `for..of` work) we need to add a method to the object named `Symbol.iterator` (a special built-in symbol just for that).
+
+- When `for..of` starts, it calls that method (or errors if not found).
+- The method must return an *iterator* -- an object with the method `next`.
+- When `for..of` wants the next value, it calls `next()` on that object.
+- The result of `next()` must have the form `{done: Boolean, value: any}`, where `done=true`  means that the iteration is finished, otherwise `value` must be the new value.
+
+Here's the full implementation for `range`:
+
+```js run
+let range = {
+  from: 1,
+  to: 5
+};
+
+// 1. call to for..of initially calls this
+range[Symbol.iterator] = function() {
+
+  // 2. ...it returns the iterator:
+  return {
+    current: this.from,
+    last: this.to,      
+
+    // 3. next() is called on each iteration by the for..of loop
+    next() {
+      // 4. it should return the value as an object {done:.., value :...}
+      if (this.current <= this.last) {
+        return { done: false, value: this.current++ };
+      } else {
+        return { done: true };
+      }
+    }
+  };
+};
+
+// now it works!
+for (let num of range) {
+  alert(num); // 1, then 2, 3, 4, 5
+}
+```
+
+There is an important separation of concerns in this code:
+
+- The `range` itself does not have the `next()` method.
+- Instead, another object, a so-called "iterator" is created by the call to `range[Symbol.iterator]()`, and it handles the iteration.
+
+So, the iterator object is separate from the object it iterates over.
+
+## String is iterable
+
+Arrays and strings are most widely used built-in iterables.
+
+For a string, `for..of` loops over its characters:
+
+```js run
+for(let char of "test") {
+  alert( char ); // t, then e, then s, then t
+}
+```
+
+## Iterables and array-likes
+
+There are two official terms that look similar, but are very different. Please make sure you understand them well to avoid the confusion.
+
+- *Iterables* are objects that implement the `Symbol.iterator` method, as described above.
+- *Array-likes* are objects that have indexes and `length`, so they look like arrays.
+
+Naturally, these properties can combine. For instance, strings are both iterable (`for..of` works on them) and array-like (they have numeric indexes and `length`).
+
+But an iterable may be not array-like. And vice versa an array-like may be not iterable.
+
+For example, the `range` in the example above is iterable, but not array-like, because it does not have indexed properties and `length`.
+
+And here's the object that is array-like, but not iterable:
+
+```js run
+let arrayLike = { // has indexes and length => array-like
+  0: "Hello",
+  1: "World",
+  length: 2
+};
+
+*!*
+// Error (no Symbol.iterator)
+for(let item of arrayLike) {}
+*/!*
+```
+
+What they share in common -- both iterables and array-likes are usually *not arrays*, they don't have `push`, `pop` etc. That's rather inconvenient if we have such an object and want to work with it as with an array.
+
+## Array.from
+
+There's a universal method [Array.from](mdn:js/Array/from) that brings them together. It takes an iterable or array-like value and makes a "real" `Array` from it. Then we can call array methods on it.
+
+For instance:
+
+```js run
+let arrayLike = {
+  0: "Hello",
+  1: "World",
+  length: 2
+};
+
+*!*
+let arr = Array.from(arrayLike); // (*)
+*/!*
+alert(arr.pop()); // World (method works)
+```
+
+`Array.from` at the line `(*)` takes the object, examines it for being an iterable or array-like, then makes a new array and copies there all items.
+
+The same happens for an iterable:
+
+```js
+// assuming that range is taken from the example above
+let arr = Array.from(range);
+alert(arr); // 1,2,3,4,5 (array toString conversion works)
+```
+
+The full syntax for `Array.from` allows to provide an optional "mapping" function:
+```js
+Array.from(obj[, mapFn, thisArg])
+```
+
+The second argument `mapFn` should be the function to apply to each element before adding to the array, and `thisArg` allows to set `this` for it.
+
+For instance:
+
+```js
+// assuming that range is taken from the example above
+
+// square each number
+let arr = Array.from(range, num => num * num);
+
+alert(arr); // 1,4,9,16,25
+```
+
+## Summary
+
+Objects that can be used in `for..of` are called *iterable*.
+
+- Technically, iterables must implement the method named `Symbol.iterator`.
+    - The result of `obj[Symbol.iterator]` is called an *iterator*. It handles the further iteration process.
+    - An iterator must have the method named `next()` that returns an object `{done: Boolean, value: any}`, here `done:true` denotes the iteration end, otherwise the `value` is the next value.
+- The `Symbol.iterator` method is called automatically by `for..of`, but we also can do it directly.
+- Built-in iterables like strings or arrays, also implement `Symbol.iterator`.
+- String iterator knows about surrogate pairs.
+
+Objects that have indexed properties and `length` are called *array-like*. Such objects may also have other properties and methods, but lack built-in methods of arrays.
+
+If we look inside the specification -- we'll see that most built-in methods assume that they work with iterables or array-likes instead of "real" arrays, because that's more abstract.
+
+`Array.from(obj[, mapFn, thisArg])` makes a real `Array` of an iterable or array-like `obj`, and then we can use array methods on it. The optional arguments `mapFn` and `thisArg` allow to apply a function to each item.
 
 # MAP, SET, WEAKMAP AND WEAKSET
 
