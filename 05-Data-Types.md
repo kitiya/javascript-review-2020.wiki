@@ -1760,7 +1760,7 @@ The most notable limitation of `WeakMap` and `WeakSet` is the absence of iterati
 
 `WeakMap` and `WeakSet` are used as "secondary" data structures in additional to the "main" object storage. Once the object is removed from the main storage, so it only stays in `WeakMap/WeakSet`, they clean up aumatically.
 
-
+## [Tasks](https://javascript.info/map-set-weakmap-weakset#tasks): Map, Set, WeakMap and WeakSet
 
 # OBJECT.KEYS, VALUES, ENTRIES
 
