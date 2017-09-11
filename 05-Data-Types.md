@@ -1932,6 +1932,73 @@ showMenu(options);
 
 - For more complex cases, the left side must have the same structure as the right one.
 
-# DATE AND TIME
+# [DATE AND TIME](https://javascript.info/date)
+Let's meet a new built-in object: [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date). It stores the date, time and provides methods for date/time management.
+
+## Creation
+
+To create a new `Date` object call `new Date()` with one of the following arguments:
+
+#### `new Date()`
+: Without arguments -- create a `Date` object for the current date and time:
+
+```js run
+let now = new Date();
+alert( now ); // shows current date/time
+```
+
+#### `new Date(milliseconds)`
+: Create a `Date` object with the time equal to number of milliseconds (1/1000 of a second) passed after the Jan 1st of 1970 UTC+0.
+
+```js run
+// 0 means 01.01.1970 UTC+0
+let Jan01_1970 = new Date(0);
+alert( Jan01_1970 );
+
+// now add 24 hours, get 02.01.1970 UTC+0
+let Jan02_1970 = new Date(24 * 3600 * 1000);
+alert( Jan02_1970 );
+```
+
+The number of milliseconds that has passed since the beginning of 1970 is called a *timestamp*.
+
+#### `new Date(datestring)`
+: If there is a single argument, and it's a string, then it is parsed with the `Date.parse` algorithm (see below).
+
+```js run
+let date = new Date("2017-01-26");
+alert(date); // Thu Jan 26 2017 ...
+```
+
+#### `new Date(year, month, date, hours, minutes, seconds, ms)`
+: Create the date with the given components in the local time zone. Only two first arguments are obligatory.
+
+Note:
+
+- The `year` must have 4 digits: `2013` is okay, `98` is not.
+- The `month` count starts with `0` (Jan), up to `11` (Dec).
+- The `date` parameter is actually the day of month, if absent then `1` is assumed.
+- If `hours/minutes/seconds/ms` is absent, they are assumed to be equal `0`.
+
+For instance:
+
+```js
+new Date(2011, 0, 1, 0, 0, 0, 0); // // 1 Jan 2011, 00:00:00
+new Date(2011, 0, 1); // the same, hours etc are 0 by default
+```
+
+## [Access date components](https://javascript.info/date#access-date-components)
+
+## [Setting date components](https://javascript.info/date#setting-date-components)
+
+## [Autocorrection](https://javascript.info/date#autocorrection)
+The autocorrection is a very handy feature of Date objects. We can set out-of-range values, and it will auto-adjust itself.
+
+```js run
+let date = new Date(2013, 0, *!*32*/!*); // 32 Jan 2013 ?!?
+alert(date); // ...is 1st Feb 2013!
+```
+
+
 
 # JSON METHODS, toJSON
