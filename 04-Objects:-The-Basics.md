@@ -371,17 +371,19 @@ That’s because we need the value from the variable `id` as the key, not the st
 
 Symbolic properties do not participate in `for..in` loop.
 
-   let id = Symbol("id");
-   let user = {
-     name: "John",
-     age: 30,
-     [id]: 123
-   };
+```js
+let id = Symbol("id");
+let user = {
+  name: "John",
+  age: 30,
+  [id]: 123
+};
 
-   for(let key in user) alert(key); // name, age (no symbols)
+for(let key in user) alert(key); // name, age (no symbols)
 
-   // the direct access by the symbol works
-   alert( "Direct: " + user[id] );
+// the direct access by the symbol works
+alert( "Direct: " + user[id] );
+```
 
 That’s a part of the general “hiding” concept. If another script or a library loops over our object, it won’t unexpectedly access a symbolic property.
 
