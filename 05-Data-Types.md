@@ -1763,6 +1763,52 @@ The most notable limitation of `WeakMap` and `WeakSet` is the absence of iterati
 ## [Tasks](https://javascript.info/map-set-weakmap-weakset#tasks): Map, Set, WeakMap and WeakSet
 
 # OBJECT.KEYS, VALUES, ENTRIES
+Let's step away from the individual data structures and talk about the iterations over them. 
+
+In the previous chapter we saw methods `map.keys()`, `map.values()`, `map.entries()`.
+
+These methods are generic, there is a common agreement to use them for data structures. If we ever create a data structure of our own, we should implement them too. 
+
+They are supported for:
+
+- `Map`
+- `Set`
+- `Array` (except `arr.values()`)
+
+Plain objects also support similar methods, but the syntax is a bit different.
+
+## Object.keys, values, entries
+
+For plain objects, the following methods are available:
+
+- [Object.keys(obj)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys) -- returns an array of keys.
+- [Object.values(obj)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/values) -- returns an array of values.
+- [Object.entries(obj)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries) -- returns an array of `[key, value]` pairs.
+
+...But please note the distinctions (compared to map for example):
+
+|             | Map              | Object       |
+|-------------|------------------|--------------|
+| Call syntax | `map.keys()`  | `Object.keys(obj)`, but not `obj.keys()` |
+| Returns     | iterable    | "real" Array                     |
+
+Here's an example of using `Object.values` to loop over property values:
+
+```js run
+let user = {
+  name: "John",
+  age: 30
+};
+
+// loop over values
+for(let value of Object.values(user)) {
+  alert(value); // John, then 30
+}
+```
+
+### Object.keys/values/entries ignore symbolic properties
+
+## [Tasks](https://javascript.info/keys-values-entries#tasks): Object.keys, values, entries
 
 # DESTRUCTURING ASSIGNMENT
 
