@@ -1276,9 +1276,15 @@ For the full list, see the [manual](https://developer.mozilla.org/en-US/docs/Web
 
 ## [Tasks](https://javascript.info/array-methods#tasks): Array Methods
 
-
-
 # ITERABLES
+
+_Iterable_ objects is a generalization of arrays. That’s a concept that allows to make any object useable in a `for..of` loop.
+
+## Symbol.iterator
+
+
+
+
 
 # MAP, SET, WEAKMAP AND WEAKSET
 
