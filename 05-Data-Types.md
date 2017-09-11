@@ -1453,6 +1453,248 @@ If we look inside the specification -- we'll see that most built-in methods assu
 
 # MAP, SET, WEAKMAP AND WEAKSET
 
+Now we know the following complex data structures:
+
+- Objects for storing keyed collections.
+- Arrays for storing ordered collections.
+
+But that's not enough for real life. That's why there also exist `Map` and `Set`.
+
+## Map
+
+[Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) is a collection of keyed data items. Just like an `Object`. But the main difference is that `Map` allows keys of any type.
+
+The main methods are:
+
+- `new Map()` -- creates the map.
+- `map.set(key, value)` -- stores the value by the key.
+- `map.get(key)` -- returns the value by the key.
+- `map.has(key)` -- returns `true` if the `key` exists, `false` otherwise.
+- `map.delete(key)` -- removes the value by the key.
+- `map.clear()` -- clears the map
+- `map.size` -- is the current elements count.
+
+For instance:
+
+```js run
+let map = new Map();
+
+map.set('1', 'str1');   // a string key
+map.set(1, 'num1');     // a numeric key
+map.set(true, 'bool1'); // a boolean key
+
+// remember the regular Object? it would convert keys to string
+// Map keeps the type, so these two are different:
+alert( map.get(1)   ); // 'num1'
+alert( map.get('1') ); // 'str1'
+
+alert( map.size ); // 3
+```
+
+As we can see, unlike objects, keys are not converted to strings. Any type of key is possible.
+
+**Map can also use objects as keys.**
+
+For instance:
+```js run
+let john = { name: "John" };
+
+// for every user, let's store his visits count
+let visitsCountMap = new Map();
+
+// john is the key for the map
+visitsCountMap.set(john, 123);
+
+alert( visitsCountMap.get(john) ); // 123
+```
+
+### How `Map` compares keys
+To test values for equivalence, `Map` uses the algorithm [SameValueZero](https://tc39.github.io/ecma262/#sec-samevaluezero). It is roughly the same as the strict equality `===`, but the difference is that `NaN` is considered equal to `NaN`. So `NaN` can be used as the key as well.
+
+This algorithm can't be changed or customized.
+
+### Chaining
+
+Every `map.set` call returns the map itself, so we can "chain" the calls:
+
+```js
+map.set('1', 'str1')
+  .set(1, 'num1')
+  .set(true, 'bool1');
+```
+
+## Map from Object
+
+When a `Map` is created, we can pass an array (or another iterable) with key-value pairs, like this:
+
+```js
+// array of [key, value] pairs
+let map = new Map([
+  ['1',  'str1'],
+  [1,    'num1'],
+  [true, 'bool1']
+]);
+```
+
+There is a built-in method [Object.entries(obj)](mdn:js/Object/entries) that returns the array of key/value pairs for an object exactly in that format.
+
+So we can initialize a map from an object like this:
+
+```js
+let map = new Map(Object.entries({
+  name: "John",
+  age: 30
+}));
+```
+
+Here, `Object.entries` returns the array of key/value pairs: `[ ["name","John"], ["age", 30] ]`. That's what `Map` needs.
+
+## Iteration over Map
+
+For looping over a `map`, there are 3 methods:
+
+- `map.keys()` -- returns an iterable for keys,
+- `map.values()` -- returns an iterable for values,
+- `map.entries()` -- returns an iterable for entries `[key, value]`, it's used by default in `for..of`.
+
+For instance:
+
+```js run
+let recipeMap = new Map([
+  ['cucumber', 500],
+  ['tomatoes', 350],
+  ['onion',    50]
+]);
+
+// iterate over keys (vegetables)
+for(let vegetable of recipeMap.keys()) {
+  alert(vegetable); // cucumber, tomateos, onion
+}
+
+// iterate over values (amounts)
+for(let amount of recipeMap.values()) {
+  alert(amount); // 500, 350, 50
+}
+
+// iterate over [key, value] entries
+for(let entry of recipeMap) { // the same as of recipeMap.entries()
+  alert(entry); // cucumber,50 (and so on)
+}
+```
+
+#### The insertion order is used
+The iteration goes in the same order as the values were inserted. `Map` preserves this order, unlike a regular `Object`.
+
+#### forEach method
+Besides that, `Map` has a built-in `forEach` method, similar to `Array`:
+
+```js
+recipeMap.forEach( (value, key, map) => {
+  alert(`${key}: ${value}`); // cucumber: 50 etc
+});
+```
+## WeakMap and WeakSet
+
+**[`WeakMap/WeakSet`](https://javascript.info/map-set-weakmap-weakset#weakmap-and-weakset) does not prevent the object removal from the memory.**
+
+### Let's start with `WeakMap`.
+
+The first difference from `Map` is that its keys must be  objects, not primitive values:
+
+```js run
+let weakMap = new WeakMap();
+
+let obj = {};
+
+weakMap.set(obj, "ok"); // works fine (object key)
+
+*!*
+weakMap.set("test", "Whoops"); // Error, because "test" is a primitive
+*/!*
+```
+
+Now, if we use an object as the key in it, and there are no other references to that object -- it will be removed from memory (and from the map) automatically.
+
+```js
+let john = { name: "John" };
+
+let weakMap = new WeakMap();
+weakMap.set(john, "...");
+
+john = null; // overwrite the reference
+
+// john is removed from memory!
+```
+
+Compare it with the regular `Map` example above. Now if `john` only exists as the key of `WeakMap` -- it is to be automatically deleted.
+
+...And `WeakMap` does not support methods `keys()`, `values()`, `entries()`, we can not iterate over it. So there's really no way to receive all keys or values from it.
+
+`WeakMap` has only the following methods:
+
+- `weakMap.get(key)`
+- `weakMap.set(key, value)`
+- `weakMap.delete(key, value)`
+- `weakMap.has(key)`
+
+### `WeakSet` behaves similarly:
+
+- It is analogous to `Set`, but we may only add objects to `WeakSet` (not primitives).
+- An object exists in the set while it has reachable from somewhere else.
+- Like `Set`, it supports `add`, `has` and `delete`, but not `size`, `keys()` and no iterations.
+
+For instance, we can use it to keep track of whether an item is checked:
+
+```js
+let messages = [
+    {text: "Hello", from: "John"},
+    {text: "How goes?", from: "John"},
+    {text: "See you soon", from: "Alice"}
+];
+
+// fill it with array elements (3 items)
+let unreadSet = new WeakSet(messages);
+
+// we can use unreadSet to see whether a message is unread
+alert(unreadSet.has(messages[1])); // true
+// remove it from the set after reading
+unreadSet.delete(messages[1]); // true
+
+// and when we shift our messages history, the set is cleaned up automatically
+messages.shift();
+// no need to clean unreadSet, it now has 2 items
+// unfortunately, there's no method to get the exact count of items, so can't show it
+```
+
+The most notable limitation of `WeakMap` and `WeakSet` is the absence of iterations, and inability to get all current content. That may appear inconvenient, but actually does not prevent `WeakMap/WeakSet` from doing their main job -- be an "additional" storage of data for objects which are stored/managed at another place.
+
+## Summary
+
+- `Map` -- is a a collection of keyed values.
+
+    The differences from a regular `Object`:
+
+    - Any keys, objects can be keys.
+    - Iterates in the insertion order.
+    - Additional convenient methods, the `size` property.
+
+- `Set` -- is a collection of unique values.
+
+    - Unlike an array, does not allow to reorder elements.
+    - Keeps the insertion order.
+
+- `WeakMap` -- a variant of `Map` that allows only objects as keys and removes them once they become unaccessible by other means.
+
+    - It does not support operations on the structure as a whole: no `size`, no `clear()`, no iterations.
+
+- `WeakSet` -- is a variant of `Set` that only stores objects and removes them once they become unaccessible by other means.
+
+    - Also does not support `size/clear()` and iterations.
+
+`WeakMap` and `WeakSet` are used as "secondary" data structures in additional to the "main" object storage. Once the object is removed from the main storage, so it only stays in `WeakMap/WeakSet`, they clean up aumatically.
+
+
+
 # OBJECT.KEYS, VALUES, ENTRIES
 
 # DESTRUCTURING ASSIGNMENT
