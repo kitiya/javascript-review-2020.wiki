@@ -2002,3 +2002,152 @@ alert(date); // ...is 1st Feb 2013!
 
 
 # JSON METHODS, toJSON
+
+## Summary
+
+- JSON is a data format that has its own independent standard and libraries for most programming languages.
+- JSON supports plain objects, arrays, strings, numbers, booleans and `null`.
+- JavaScript provides methods [JSON.stringify](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) to serialize into JSON and [JSON.parse](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse) to read from JSON.
+- Both methods support transformer functions for smart reading/writing.
+- If an object has `toJSON`, then it is called by `JSON.stringify`.
+
+## [JSON.stringify](https://javascript.info/json#json-stringify)
+
+The [JSON](http://en.wikipedia.org/wiki/JSON) (JavaScript Object Notation) is a general format to represent values and objects. It is described as in [RFC 4627](http://tools.ietf.org/html/rfc4627) standard. Initially it was made for JavaScript, but many other languages have libraries to handle it as well.  So it's easy to use JSON for data exchange when the client uses JavaScript and the server is written on Ruby/PHP/Java/Whatever.
+
+JavaScript provides methods:
+
+- `JSON.stringify` to convert objects into JSON.
+- `JSON.parse` to convert JSON back into an object.
+
+For instance, here we `JSON.stringify` a student:
+```js run
+let student = {
+  name: 'John',
+  age: 30,
+  isAdmin: false,
+  courses: ['html', 'css', 'js'],
+  wife: null
+};
+
+*!*
+let json = JSON.stringify(student);
+*/!*
+
+alert(typeof json); // we've got a string!
+
+alert(json);
+*!*
+/* JSON-encoded object:
+{
+  "name": "John",
+  "age": 30,
+  "isAdmin": false,
+  "courses": ["html", "css", "js"],
+  "wife": null
+}
+*/
+*/!*
+```
+
+The method `JSON.stringify(student)` takes the object and converts it into a string.
+
+The resulting `json` string is a called *JSON-encoded* or *serialized* or *stringified* or *marshalled* object. We are ready to send it over the wire or put into plain data store.
+
+Please note that JSON-encoded object has several important differences from the object literal:
+
+- Strings use double quotes. No single quotes or backticks in JSON. So `'John'` becomes `"John"`.
+- Object property names are double-quoted also. That's obligatory. So `age:30` becomes `"age":30`.
+
+## Excluding and transforming: [replacer](https://javascript.info/json#excluding-and-transforming-replacer)
+
+The full syntax of `JSON.stringify` is:
+
+```js
+let json = JSON.stringify(value[, replacer, space])
+```
+
+value
+: A value to encode.
+
+replacer
+: Array of properties to encode or a mapping function `function(key, value)`.
+
+space
+: Amount of space to use for formatting
+
+Most of time, `JSON.stringify` is used with first argument only. But if we need to fine-tune the replacement process, like to filter out circular references, we can use the second argument of `JSON.stringify`.
+
+## Formatting: [spacer](https://javascript.info/json#formatting-spacer)
+
+The third argument of `JSON.stringify(value, replacer, spaces)` is the number of spaces to use for pretty formatting.
+
+## Custom "[toJSON[(https://javascript.info/json#custom-tojson)"
+
+Like `toString` for a string conversion, an object may provide method `toJSON` for to-JSON conversion. `JSON.stringify` automatically calls it if available.
+
+```js run
+let room = {
+  number: 23,
+*!*
+  toJSON() {
+    return this.number;
+  }
+*/!*
+};
+
+let meetup = {
+  title: "Conference",
+  room
+};
+
+*!*
+alert( JSON.stringify(room) ); // 23
+*/!*
+
+alert( JSON.stringify(meetup) );
+/*
+  {
+    "title":"Conference",
+*!*
+    "room": 23
+*/!*
+  }
+*/
+```
+
+## [JSON.parse](https://javascript.info/json#json-parse)
+
+To decode a JSON-string, we need another method named [JSON.parse](mdn:js/JSON/parse).
+
+The syntax:
+```js
+let value = JSON.parse(str[, reviver]);
+```
+
+str
+: JSON-string to parse.
+
+reviver
+: Optional function(key,value) that will be called for each `(key,value)` pair and can transform the value.
+
+## [Using reviver](https://javascript.info/json#using-reviver)
+
+
+Let's pass to `JSON.parse` the reviving function that returns all values "as is", but `date` will become a `Date`:
+
+```js run
+let str = '{"title":"Conference","date":"2017-11-30T12:00:00.000Z"}';
+
+*!*
+let meetup = JSON.parse(str, function(key, value) {
+  if (key == 'date') return new Date(value);
+  return value;
+});
+*/!*
+
+alert( meetup.date.getDate() ); // now works!
+```
+
+
+
