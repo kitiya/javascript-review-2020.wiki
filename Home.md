@@ -1,6 +1,6 @@
-## JS Language
-### [Overview](https://github.com/kitiya/javascript-review/wiki/01-Overview)
-### Fundamentals
+# JS LANGUAGE
+## [Overview](https://github.com/kitiya/javascript-review/wiki/01-Overview)
+## Fundamentals
 * [Variables](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#variables)
 * [Data Types](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#data-types)
 * [Operators](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#operator)
@@ -11,9 +11,9 @@
 * [Function Expressions and Arrows](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#function-expressions-and-arrows)
 * [Javascript Specials](https://javascript.info/javascript-specials)
 
-### Code Quality
+## Code Quality
 
-### Objects: The Basics
+## Objects: The Basics
 * [Objects](https://github.com/kitiya/javascript-review/wiki/04-Objects:-The-Basics#objects)
 * [Garbage collection](https://github.com/kitiya/javascript-review/wiki/04-Objects:-The-Basics#garbage-collection)
 * [Symbol type](https://github.com/kitiya/javascript-review/wiki/04-Objects:-The-Basics#symbol-type)
@@ -21,7 +21,7 @@
 * [Object to primitive conversion](https://github.com/kitiya/javascript-review/wiki/04-Objects:-The-Basics#object-to-primitive-conversion)
 * [Constructor, operator "new"](https://github.com/kitiya/javascript-review/wiki/04-Objects:-The-Basics#constructor-operator-new)
 
-### Data Types
+## Data Types
 * [Methods of Primitives](https://github.com/kitiya/javascript-review/wiki/05-Data-Types#methods-of-primitives)
 * [Numbers](https://github.com/kitiya/javascript-review/wiki/05-Data-Types#numbers)
 * [String](https://github.com/kitiya/javascript-review/wiki/05-Data-Types#string)
@@ -34,19 +34,19 @@
 * [Date and Time](https://github.com/kitiya/javascript-review/wiki/05-Data-Types#date-and-time)
 * [JSON Methods, toJSON](https://github.com/kitiya/javascript-review/wiki/05-Data-Types#json-methods-tojson)
 
-## Browser: DOM
-### Document
-### Events
-### Events in Details
+# BROWSER: DOM
+## Document
+## Events
+## Events in Details
 * Mouse
 * Keyboard
 * Scrolling
 * Page lifecycle
 * Resource loading
-### Forms, Controls
+## Forms, Controls
 
-## Additional Article
-### Animation
-### Frames and Windows
-### Regular Expression
-### Promises, async/await
+# ADDITIONAL ARTICLE
+## Animation
+## Frames and Windows
+## Regular Expression
+## Promises, async/await
