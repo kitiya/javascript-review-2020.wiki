@@ -11,9 +11,9 @@
 1. [Currying and partials]()
 1. [Arrow functions revisited]()
 
-# [REST PARAMETERS AND SPREAD OPERATOR](https://javascript.info/rest-parameters-spread-operator)
+# REST PARAMETERS AND SPREAD OPERATOR
 
-When we see `"..."` in the code, it is either rest parameters or the spread operator.
+When we see `"..."` in the code, it is either [rest parameters or the spread operator](https://javascript.info/rest-parameters-spread-operator).
 
 There's an easy way to distinguish between them:
 
