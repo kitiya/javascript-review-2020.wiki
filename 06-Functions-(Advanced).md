@@ -17,8 +17,8 @@ When we see `"..."` in the code, it is either [rest parameters or the spread ope
 
 There's an easy way to distinguish between them:
 
-### [Rest parameters](https://javascript.info/rest-parameters-spread-operator#rest-parameters) `...`
-* When `...` is at the end of function parameters, it's "rest parameters" and gathers the rest of the list into the array.
+### Rest parameters `...`
+* When `...` is at the end of function parameters, it's "[rest parameters](https://javascript.info/rest-parameters-spread-operator#rest-parameters)" and gathers the rest of the list into the array.
 
 
 ```js
@@ -38,8 +38,8 @@ showName("Julius", "Caesar", "Consul", "Imperator");
 
 * Rest parameters are used to create functions that accept any number of arguments.
 
-### [Spread operator](https://javascript.info/rest-parameters-spread-operator#spread-operator)
-* When `...` occurs in a function call or alike, it's called a "spread operator" and expands an array into the list.
+### Spread operator
+* When `...` occurs in a function call or alike, it's called a "[spread operator](https://javascript.info/rest-parameters-spread-operator#spread-operator)" and expands an array into the list.
 
 ```js
 let arr1 = [1, -2, 3, 4];
@@ -52,8 +52,8 @@ alert( Math.max(...arr1, ...arr2) ); // 8
 
 **Together they help to travel between a list and an array of parameters with ease.**
 
-### [The “arguments” variable](https://javascript.info/rest-parameters-spread-operator#the-arguments-variable)
-All arguments of a function call are also available in "old-style" `arguments`: array-like iterable object.
+### The “arguments” variable
+All [arguments](https://javascript.info/rest-parameters-spread-operator#the-arguments-variable) of a function call are also available in "old-style" `arguments`: array-like iterable object.
 
 ```js 
 function showName() {
