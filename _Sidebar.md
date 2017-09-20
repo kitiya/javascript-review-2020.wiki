@@ -35,19 +35,18 @@
 * [JSON Methods, toJSON](https://github.com/kitiya/javascript-review/wiki/05-Data-Types#json-methods-tojson)
 
 ### Functions (Advanced)
-* Recursion & stack
-* Rest & spread
-* Closure
-* The old "var"
-* Global object
-* Function object, NFE
-* The "new Function" syntax
-* Scheduling
-* Decorators and forwarding
-* Function binding
-* Currying and partials
-* Arrow functions revisited
-
+* [Recursion and stack](https://github.com/kitiya/javascript-review/wiki/06-Advanced-Working-with-Functions#recursion-and-stack)
+* [Rest & spread](https://github.com/kitiya/javascript-review/wiki/06-Advanced-Working-with-Functions#rest-parameters-and-spread-operator)
+* [Closure](https://github.com/kitiya/javascript-review/wiki/06-Advanced-Working-with-Functions#closure)
+* [The old "var"](https://github.com/kitiya/javascript-review/wiki/06-Advanced-Working-with-Functions#the-old-var)
+* [Global object](https://github.com/kitiya/javascript-review/wiki/06-Advanced-Working-with-Functions#global-object)
+* [Function object, NFE](https://github.com/kitiya/javascript-review/wiki/06-Advanced-Working-with-Functions#function-object-nfe)
+* [The "new Function" syntax](https://github.com/kitiya/javascript-review/wiki/06-Advanced-Working-with-Functions#the-new-function-syntax)
+* [Scheduling](https://github.com/kitiya/javascript-review/wiki/06-Advanced-Working-with-Functions#scheduling-settimeout-and-setinterval)
+* [Decorators and forwarding](https://github.com/kitiya/javascript-review/wiki/06-Advanced-Working-with-Functions#decorators-and-forwarding-callapply)
+* [Function binding](https://github.com/kitiya/javascript-review/wiki/06-Advanced-Working-with-Functions#function-binding)
+* [Currying and partials](https://github.com/kitiya/javascript-review/wiki/06-Advanced-Working-with-Functions#currying-and-partials)
+* [Arrow functions revisited](https://github.com/kitiya/javascript-review/wiki/06-Advanced-Working-with-Functions#arrow-functions-revisited)
 
 ### Objects, Classes, Inheritance
 
