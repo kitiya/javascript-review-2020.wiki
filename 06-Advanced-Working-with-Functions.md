@@ -145,7 +145,7 @@ alert( counter() ); // 1
 alert( counter() ); // 2
 ```
 ## Environments in detail 
-[_[More Details...]_](https://javascript.info/closure#environments-in-detail)
+[_[More Details - great explaination from JS Info ...]_](https://javascript.info/closure#environments-in-detail)
 
 ### Closures
 There is a general programming term "closure", that developers generally should know.
