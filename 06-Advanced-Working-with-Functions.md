@@ -76,6 +76,7 @@ showName("Ilya");
 ```
 
 # CLOSURE
+[_[More details from JS Info..._]](https://javascript.info/closure)
 ## Lexical Environment
 To understand what's going on, let's first discuss what a "variable" technically is.
 
@@ -265,11 +266,29 @@ g();
 ```
 
 # THE OLD "VAR"
+[_[More details from JS Info..._]](https://javascript.info/var)
+
 # GLOBAL OBJECT
+[_[More details from JS Info..._]](https://javascript.info/global-object)
+
 # FUNCTION OBJECT, NFE
+[_[More details from JS Info..._]](https://javascript.info/function-object)
+
 # THE "NEW FUNCTION" SYNTAX
+[_[More details from JS Info..._]](https://javascript.info/new-function)
+
 # SCHEDULING: SETTIMEOUT AND SETINTERVAL
+[_[More details from JS Info..._]](https://javascript.info/settimeout-setinterval)
+
 # DECORATORS AND FORWARDING, CALL/APPLY
+[_[More details from JS Info..._]](https://javascript.info/call-apply-decorators)
+
 # FUNCTION BINDING
+[_[More details from JS Info..._]](https://javascript.info/bind)
+
 # CURRYING AND PARTIALS
+[_[More details from JS Info..._]](https://javascript.info/currying-partials)
+
 # ARROW FUNCTIONS REVISITED
+[_[More details from JS Info..._]](https://javascript.info/arrow-functions)
+
