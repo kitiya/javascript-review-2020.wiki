@@ -11,6 +11,9 @@
 1. [Currying and partials]()
 1. [Arrow functions revisited]()
 
+# RECURSION AND STACK
+
+
 # REST PARAMETERS AND SPREAD OPERATOR
 
 When we see `"..."` in the code, it is either [rest parameters or the spread operator](https://javascript.info/rest-parameters-spread-operator).
@@ -71,3 +74,14 @@ showName("Julius", "Caesar");
 // shows: 1, Ilya, undefined (no second argument)
 showName("Ilya");
 ```
+
+# CLOSURE
+# THE OLD "VAR"
+# GLOBAL OBJECT
+# FUNCTION OBJECT, NFE
+# THE "NEW FUNCTION" SYNTAX
+# SCHEDULING: SETTIMEOUT AND SETINTERVAL
+# DECORATORS AND FORWARDING, CALL/APPLY
+# FUNCTION BINDING
+# CURRYING AND PARTIALS
+# ARROW FUNCTIONS REVISITED
