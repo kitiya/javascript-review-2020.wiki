@@ -1,15 +1,16 @@
-1. [Recursion and stack]()
-1. [Rest parameters and spread operator]()
-1. [Closure]()
-1. [The old "var"]()
-1. [Global object]()
-1. [Function object, NFE]()
-1. [The "new Function" syntax]()
-1. [Scheduling: setTimeout and setInterval]()
-1. [Decorators and forwarding, call/apply]()
-1. [Function binding]()
-1. [Currying and partials]()
-1. [Arrow functions revisited]()
+1. [Recursion and stack](https://github.com/kitiya/javascript-review/wiki/06-Advanced-Working-with-Functions#recursion-and-stack)
+1. [Rest parameters and spread operator](https://github.com/kitiya/javascript-review/wiki/06-Advanced-Working-with-Functions#rest-parameters-and-spread-operator)
+1. [Closure](https://github.com/kitiya/javascript-review/wiki/06-Advanced-Working-with-Functions#closure)
+1. [The old "var"](https://github.com/kitiya/javascript-review/wiki/06-Advanced-Working-with-Functions#the-old-var)
+1. [Global object](https://github.com/kitiya/javascript-review/wiki/06-Advanced-Working-with-Functions#global-object)
+1. [Function object, NFE](https://github.com/kitiya/javascript-review/wiki/06-Advanced-Working-with-Functions#function-object-nfe)
+1. [The "new Function" syntax](https://github.com/kitiya/javascript-review/wiki/06-Advanced-Working-with-Functions#the-new-function-syntax)
+1. [Scheduling: setTimeout and setInterval](https://github.com/kitiya/javascript-review/wiki/06-Advanced-Working-with-Functions#scheduling-settimeout-and-setinterval)
+1. [Decorators and forwarding, call/apply](https://github.com/kitiya/javascript-review/wiki/06-Advanced-Working-with-Functions#decorators-and-forwarding-callapply)
+1. [Function binding](https://github.com/kitiya/javascript-review/wiki/06-Advanced-Working-with-Functions#function-binding)
+1. [Currying and partials](https://github.com/kitiya/javascript-review/wiki/06-Advanced-Working-with-Functions#currying-and-partials)
+1. [Arrow functions revisited](https://github.com/kitiya/javascript-review/wiki/06-Advanced-Working-with-Functions#arrow-functions-revisited
+)
 
 # RECURSION AND STACK
 
