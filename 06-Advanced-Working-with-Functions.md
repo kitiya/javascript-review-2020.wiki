@@ -1,0 +1,275 @@
+1. [Recursion and stack]()
+1. [Rest parameters and spread operator]()
+1. [Closure]()
+1. [The old "var"]()
+1. [Global object]()
+1. [Function object, NFE]()
+1. [The "new Function" syntax]()
+1. [Scheduling: setTimeout and setInterval]()
+1. [Decorators and forwarding, call/apply]()
+1. [Function binding]()
+1. [Currying and partials]()
+1. [Arrow functions revisited]()
+
+# RECURSION AND STACK
+
+
+# REST PARAMETERS AND SPREAD OPERATOR
+
+When we see `"..."` in the code, it is either [rest parameters or the spread operator](https://javascript.info/rest-parameters-spread-operator).
+
+There's an easy way to distinguish between them:
+
+### Rest parameters `...`
+* When `...` is at the end of function parameters, it's "[rest parameters](https://javascript.info/rest-parameters-spread-operator#rest-parameters)" and gathers the rest of the list into the array.
+
+
+```js
+function showName(firstName, lastName, ...titles) {
+  alert( firstName + ' ' + lastName ); // Julius Caesar
+
+  // the rest go into titles array
+  // i.e. titles = ["Consul", "Imperator"]
+  alert( titles[0] ); // Consul
+  alert( titles[1] ); // Imperator
+  alert( titles.length ); // 2
+}
+
+showName("Julius", "Caesar", "Consul", "Imperator");
+```
+* _The rest parameters must be at the end_
+
+* Rest parameters are used to create functions that accept any number of arguments.
+
+### Spread operator
+* When `...` occurs in a function call or alike, it's called a "[spread operator](https://javascript.info/rest-parameters-spread-operator#spread-operator)" and expands an array into the list.
+
+```js
+let arr1 = [1, -2, 3, 4];
+let arr2 = [8, 3, -8, 1];
+
+alert( Math.max(...arr1, ...arr2) ); // 8
+```
+
+* The spread operator is used to pass an array to functions that normally require a list of many arguments.
+
+**Together they help to travel between a list and an array of parameters with ease.**
+
+### The “arguments” variable
+All [arguments](https://javascript.info/rest-parameters-spread-operator#the-arguments-variable) of a function call are also available in "old-style" `arguments`: array-like iterable object.
+
+```js 
+function showName() {
+  alert( arguments.length );
+  alert( arguments[0] );
+  alert( arguments[1] );
+
+  // it's iterable
+  // for(let arg of arguments) alert(arg);
+}
+
+// shows: 2, Julius, Caesar
+showName("Julius", "Caesar");
+
+// shows: 1, Ilya, undefined (no second argument)
+showName("Ilya");
+```
+
+# CLOSURE
+## Lexical Environment
+To understand what's going on, let's first discuss what a "variable" technically is.
+
+In JavaScript, every running function, code block and the script as a whole have an associated object named *Lexical Environment*.
+
+The Lexical Environment object consists of two parts:
+
+1. *Environment Record* -- an object that has all local variables as its properties (and some other information like the value of `this`).
+2. A reference to the *outer lexical environment*, usually the one associated with the code lexically right outside of it (outside of the current figure brackets).
+
+So, a "variable" is just a property of the special internal object, Environment Record. "To get or change a variable" means "to get or change the property of that object".
+
+### Function Declaration
+
+Function Declarations are special. Unlike `let` variables, they are processed not when the execution reaches them, but when a Lexical Environment is created. For the global Lexical Environment, it means the moment when the script is started.
+
+...And that is why we can call a function declaration before it is defined.
+
+### Inner and outer Lexical Environment
+
+![lexical environment](https://javascript.info/article/closure/lexical-environment-simple.png)
+
+During the function call we have two Lexical Environments: the inner one (for the function call) and the outer one (global):
+
+- The inner Lexical Environment corresponds to the current execution of  `say`. It has a single variable: `name`, the function argument. We called `say("John")`, so the value of `name` is `"John"`.
+- The outer Lexical Environment is the global Lexical Environment.
+
+The inner Lexical Environment has the `outer` reference to the outer one.
+
+**When a code wants to access a variable -- it is first searched in the inner Lexical Environment, then in the outer one, then the more outer one and so on until the end of the chain.**
+
+If a variable is not found anywhere, that's an error in strict mode. Without `use strict`, an assignment to an undefined variable creates a new global variable, for backwards compatibility.
+
+**A function gets outer variables as they are now, the most recent values.**
+
+```js
+let name = "John";
+
+function sayHi() {
+  alert("Hi, " + name);
+}
+
+name = "Pete"; // (*)
+
+sayHi(); // Pete
+```
+
+**Lexical Environment is a specification object**
+
+"Lexical Environment" is a specification object. We can't get this object in our code and manipulate it directly.
+
+## Nested functions
+
+```js
+function makeCounter() {
+  let count = 0;
+
+  return function() {
+    return count++; // has access to the outer counter
+  };
+}
+
+let counter = makeCounter();
+
+alert( counter() ); // 0
+alert( counter() ); // 1
+alert( counter() ); // 2
+```
+## Environments in detail 
+[_[More Details...]_](https://javascript.info/closure#environments-in-detail)
+
+### Closures
+There is a general programming term "closure", that developers generally should know.
+
+A [closure](https://en.wikipedia.org/wiki/Closure_(computer_programming)) is a function that remembers its outer variables and can access them. In some languages, that's not possible, or a function should be written in a special way to make it happen. But as explained above, in JavaScript all functions are naturally closures (there is only one exclusion, to be covered in <info:new-function>).
+
+That is: they automatically remember where they are created using a hidden `[[Environment]]` property, and all of them can access outer variables.
+
+When on an interview a frontend developer gets a question about "what's a closure?", a valid answer would be a definition of the closure and an explanation that all functions in JavaScript are closures, and maybe few more words about technical details: the `[[Environment]]` property and how Lexical Environments work.
+
+## Code blocks and loops, IIFE
+
+The examples above concentrated on functions. But Lexical Environments also exist for code blocks `{...}`.
+
+They are created when a code block runs and contain block-local variables.
+
+### Code blocks
+
+We also can use a "bare" code block `{…}` to isolate variables into a "local scope".
+
+```js
+{
+  // do some job with local variables that should not be seen outside
+
+  let message = "Hello";
+
+  alert(message); // Hello
+}
+
+alert(message); // Error: message is not defined
+```
+### IIFE
+
+In old scripts, one can find so-called "immediately-invoked function expressions" (abbreviated as IIFE) used for this purpose.
+
+```js run
+(function() {
+
+  let message = "Hello";
+
+  alert(message); // Hello
+
+})();
+```
+There are other ways to tell JavaScript that we mean Function Expression:
+
+```js
+// Ways to create IIFE
+
+(function() {
+  alert("Brackets around the function");
+})();
+
+(function() {
+  alert("Brackets around the whole thing");
+}());
+
+!function() {
+  alert("Bitwise NOT operator starts the expression");
+}();
+
++function() {
+  alert("Unary plus starts the expression");
+}();
+```
+
+## Garbage collection
+
+Lexical Environment objects that we've been talking about are subjects to same memory management rules as regular values.
+
+### Real-life optimizations
+
+As we've seen, in theory while a function is alive, all outer variables are also retained.
+
+But in practice, JavaScript engines try to optimize that. They analyze variable usage and if it's easy to see that an outer variable is not used -- it is removed.
+
+**An important side effect in V8 (Chrome, Opera) is that such variable will become unavailable in debugging.**
+
+Try running the example below with the open Developer Tools in Chrome.
+
+When it pauses, in console type `alert(value)`.
+
+```js
+function f() {
+  let value = Math.random();
+
+  function g() {
+    debugger; // in console: type alert( value ); No such variable!
+  }
+
+  return g;
+}
+
+let g = f();
+g();
+```
+
+As you could see -- there is no such variable! In theory, it should be accessible, but the engine optimized it out.
+
+That may lead to funny (if not such time-consuming) debugging issues. One of them -- we can see a same-named outer variable instead of the expected one:
+
+```js run global
+let value = "Surprise!";
+
+function f() {
+  let value = "the closest value";
+
+  function g() {
+    debugger; // in console: type alert( value ); Surprise!
+  }
+
+  return g;
+}
+
+let g = f();
+g();
+```
+
+# THE OLD "VAR"
+# GLOBAL OBJECT
+# FUNCTION OBJECT, NFE
+# THE "NEW FUNCTION" SYNTAX
+# SCHEDULING: SETTIMEOUT AND SETINTERVAL
+# DECORATORS AND FORWARDING, CALL/APPLY
+# FUNCTION BINDING
+# CURRYING AND PARTIALS
+# ARROW FUNCTIONS REVISITED
