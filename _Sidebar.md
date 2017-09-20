@@ -34,6 +34,25 @@
 * [Date and Time](https://github.com/kitiya/javascript-review/wiki/05-Data-Types#date-and-time)
 * [JSON Methods, toJSON](https://github.com/kitiya/javascript-review/wiki/05-Data-Types#json-methods-tojson)
 
+### Functions (Advanced)
+* Recursion & stack
+* Rest & spread
+* Closure
+* The old "var"
+* Global object
+* Function object, NFE
+* The "new Function" syntax
+* Scheduling
+* Decorators and forwarding
+* Function binding
+* Currying and partials
+* Arrow functions revisited
+
+
+### Objects, Classes, Inheritance
+
+### Error Handling
+
 ## Browser: DOM
 ### Document
 ### Events
