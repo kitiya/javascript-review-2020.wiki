@@ -9,8 +9,7 @@
 1. [Decorators and forwarding, call/apply](https://github.com/kitiya/javascript-review/wiki/06-Advanced-Working-with-Functions#decorators-and-forwarding-callapply)
 1. [Function binding](https://github.com/kitiya/javascript-review/wiki/06-Advanced-Working-with-Functions#function-binding)
 1. [Currying and partials](https://github.com/kitiya/javascript-review/wiki/06-Advanced-Working-with-Functions#currying-and-partials)
-1. [Arrow functions revisited](https://github.com/kitiya/javascript-review/wiki/06-Advanced-Working-with-Functions#arrow-functions-revisited
-)
+1. [Arrow functions revisited](https://github.com/kitiya/javascript-review/wiki/06-Advanced-Working-with-Functions#arrow-functions-revisited)
 
 # RECURSION AND STACK
 
