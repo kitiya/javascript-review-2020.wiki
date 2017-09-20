@@ -268,6 +268,96 @@ g();
 # THE OLD "VAR"
 [_[More details from JS Info..._]](https://javascript.info/var)
 
+In the very first chapter about variables, we mentioned three ways of variable declaration:
+
+1. `let`
+2. `const`
+3. `var`
+
+`let` and `const` behave exactly the same way in terms of Lexical Environments.
+
+But `var` is a very different beast, that originates from very old times. It's generally not used in modern scripts, but still lurks in the old ones.
+
+## "var" has no block scope
+
+`var` variables are either function-wide or global, they are visible through blocks.
+
+
+```js
+if (true) {
+  var test = true; // use "var" instead of "let"
+}
+
+alert(test); // true, the variable lives after if
+```
+
+
+If a code block in inside a function, then `var` becomes a function-level variable:
+
+```js
+function sayHi() {
+  if (true) {
+    var phrase = "Hello";
+  }
+
+  alert(phrase); // works
+}
+
+sayHi();
+alert(phrase); // Error: phrase is not defined
+```
+
+## "var" are processed at the function start
+
+In other words, `var` variables are defined from the beginning of the function, no matter where the definition is (assuming that the definition is not in the nested function).
+
+```js
+function sayHi() {
+  phrase = "Hello"; // (*)
+
+  if (false) {
+    var phrase;
+  }
+
+  alert(phrase); // Hello
+}
+```
+
+People also call such behavior "hoisting" (raising), because all `var` are "hoisted" (raised) to the top of the function.
+
+So in the example above, `if (false)` branch never executes, but that doesn't matter. The `var` inside it is processed in the beginning of the function, so at the moment of `(*)` the variable exists.
+
+### Declarations are hoisted, but assignments are not.
+
+That's better to demonstrate with an example, like this:
+
+```js
+function sayHi() {
+  alert(phrase);  
+
+  var phrase = "Hello";
+}
+
+sayHi(); // undefined
+```
+
+The declaration is processed at the start of function execution ("hoisted"), but the assignment always works at the place where it appears. So the code works essentially like this:
+
+```js run
+function sayHi() {
+  var phrase; // declaration works at the start...
+
+  alert(phrase); // undefined
+
+  phrase = "Hello"; // ...assignment - when the execution reaches it.
+}
+
+sayHi(); // undefined
+```
+
+Because all `var` declarations are processed at the function start, we can reference them at any place. But variables are undefined until the assignments.
+
+
 # GLOBAL OBJECT
 [_[More details from JS Info..._]](https://javascript.info/global-object)
 
