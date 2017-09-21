@@ -357,9 +357,68 @@ sayHi(); // undefined
 
 Because all `var` declarations are processed at the function start, we can reference them at any place. But variables are undefined until the assignments.
 
-
 # GLOBAL OBJECT
 [_[More details from JS Info..._]](https://javascript.info/global-object)
+
+In a browser the global object is named "window", for Node.JS it is "global", for other environments it may have another name.
+
+It does two things:
+
+1. Provides access to built-in functions and values, defined by the specification and the environment.
+    For instance, we can call `alert` directly or as a method of `window`:
+
+    ```js
+    alert("Hello");
+
+    // the same as
+    window.alert("Hello");
+    ```
+
+    The same applies to other built-ins. E.g. we can use `window.Array` instead of `Array`.
+
+2. Provides access to global Function Declarations and `var` variables. We can read and write them using its properties, for instance:
+
+    ```js
+    var phrase = "Hello";
+
+    function sayHi() {
+      alert(phrase);
+    }
+
+    // can read from window
+    alert( window.phrase ); // Hello (global var)
+    alert( window.sayHi ); // function (global function declaration)
+
+    // can write to window (creates a new global variable)
+    window.test = 5;
+
+    alert(test); // 5
+    ```
+
+...But the global object does not have variables declared with `let/const`!
+
+```js 
+let user = "John";
+alert(user); // John
+
+alert(window.user); // undefined, don't have let
+alert("user" in window); // false
+```
+
+### The global object is not a global Environment Record
+In versions of ECMAScript prior to ES-2015, there were no `let/const` variables, only `var`. And global object was used as a global Environment Record (wordings were a bit different, but that's the gist).
+
+But starting from ES-2015, these entities are split apart. There's a global Lexical Environment with its Environment Record. And there's a global object that provides *some* of the global variables.
+
+As a practical difference, global `let/const` variables are definitively properties of the global Environment Record, but they do not exist in the global object.
+
+Naturally, that's because the idea of a global object as a way to access "all global things" comes from ancient times. Nowadays is not considered to be a good thing. Modern language features like `let/const` do not make friends with it, but old ones are still compatible.
+
+
+
+
+
+
 
 # FUNCTION OBJECT, NFE
 [_[More details from JS Info..._]](https://javascript.info/function-object)
