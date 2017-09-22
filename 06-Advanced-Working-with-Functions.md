@@ -508,6 +508,82 @@ func(); // Error, func is not defined (not visible outside of the function)
 # THE "NEW FUNCTION" SYNTAX
 [_[More details from JS Info...]_](https://javascript.info/new-function)
 
+## The syntax
+All arguments of `new Function` are strings. Parameters go first, and the body is the last.
+
+```js
+let sum = new Function('arg1', 'arg2', 'return arg1 + arg2');
+
+alert( sum(1, 2) ); // 3
+```
+
+For historical reasons, arguments can also be given as a comma-separated list. 
+
+These three mean the same:
+
+```js 
+new Function('a', 'b', ' return a + b; '); // basic syntax
+new Function('a,b', ' return a + b; '); // comma-separated
+new Function('a , b', ' return a + b; '); // comma-separated with spaces
+```
+
+## The closure
+
+Usually, a function remembers where it was born in the special property `[[Environment]]`. It references the Lexical Environment from where it's created.
+
+But when a function is created using `new Function`, its `[[Environment]]` references not the current Lexical Environment, but instead the global one.
+
+
+```js
+
+function getFunc() {
+  let value = "test";
+
+*!*
+  let func = new Function('alert(value)');
+*/!*
+
+  return func;
+}
+
+getFunc()(); // error: value is not defined
+```
+
+Compare it with the regular behavior:
+
+```js
+function getFunc() {
+  let value = "test";
+
+*!*
+  let func = function() { alert(value); };
+*/!*
+
+  return func;
+}
+
+getFunc()(); // *!*"test"*/!*, from the Lexical Environment of getFunc
+```
+
+This special feature of `new Function` looks strange, but appears very useful in practice.
+
+If we need to pass something to a function, created by new Function, we should pass it explicitly as arguments.
+
+The “sum” function actually does that right:
+
+```js
+*!*
+let sum = new Function('a', 'b', ' return a + b; ');
+*/!*
+
+let a = 1, b = 2;
+
+*!*
+// outer values are passed as arguments
+alert( sum(a, b) ); // 3
+*/!*
+```
+
 # SCHEDULING: SETTIMEOUT AND SETINTERVAL
 [_[More details from JS Info...]_](https://javascript.info/settimeout-setinterval)
 
