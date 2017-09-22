@@ -34,7 +34,7 @@
 * [Date and Time](https://github.com/kitiya/javascript-review/wiki/05-Data-Types#date-and-time)
 * [JSON Methods, toJSON](https://github.com/kitiya/javascript-review/wiki/05-Data-Types#json-methods-tojson)
 
-### Functions (Advanced)
+### Advanced w/ Functions 
 * [Recursion and stack](https://github.com/kitiya/javascript-review/wiki/06-Advanced-Working-with-Functions#recursion-and-stack)
 * [Rest & spread](https://github.com/kitiya/javascript-review/wiki/06-Advanced-Working-with-Functions#rest-parameters-and-spread-operator)
 * [Closure](https://github.com/kitiya/javascript-review/wiki/06-Advanced-Working-with-Functions#closure)
