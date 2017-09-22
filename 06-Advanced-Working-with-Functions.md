@@ -266,7 +266,7 @@ g();
 ```
 
 # THE OLD "VAR"
-[_[More details from JS Info..._]](https://javascript.info/var)
+[_[More details from JS Info...]_](https://javascript.info/var)
 
 In the very first chapter about variables, we mentioned three ways of variable declaration:
 
@@ -358,7 +358,7 @@ sayHi(); // undefined
 Because all `var` declarations are processed at the function start, we can reference them at any place. But variables are undefined until the assignments.
 
 # GLOBAL OBJECT
-[_[More details from JS Info..._]](https://javascript.info/global-object)
+[_[More details from JS Info...]_](https://javascript.info/global-object)
 
 In a browser the global object is named "window", for Node.JS it is "global", for other environments it may have another name.
 
@@ -414,30 +414,112 @@ As a practical difference, global `let/const` variables are definitively propert
 
 Naturally, that's because the idea of a global object as a way to access "all global things" comes from ancient times. Nowadays is not considered to be a good thing. Modern language features like `let/const` do not make friends with it, but old ones are still compatible.
 
-
-
-
-
-
-
 # FUNCTION OBJECT, NFE
 [_[More details from JS Info..._]](https://javascript.info/function-object)
 
+Functions are objects.
+
+Function objects contain few sometimes-useable properties.
+
+## The “name” property
+name – the function name. Exists not only when given in the function definition, but also for assignments and object properties.
+
+```js
+let user = {
+  sayHi() { // ... },
+
+  sayBye: function() { // ... }
+}
+
+alert(user.sayHi.name); // sayHi
+alert(user.sayBye.name); // sayBye
+```
+
+## The “length” property
+length – the number of arguments in the function definition. Rest parameters are not counted.
+
+```js
+function f1(a) {}
+function f2(a, b) {}
+function many(a, b, ...more) {}
+
+alert(f1.length); // 1
+alert(f2.length); // 2
+alert(many.length); // 2
+```
+
+## Custom properties
+
+Also, functions may carry additional properties. Many well-known JavaScript libraries make a great use of this feature.
+
+```js run
+function sayHi() {
+  alert("Hi");
+
+  // let's count how many times we run
+  sayHi.counter++;
+}
+sayHi.counter = 0; // initial value
+
+sayHi(); // Hi
+sayHi(); // Hi
+
+alert( `Called ${sayHi.counter} times` ); // Called 2 times
+```
+
+#### A property is not a variable
+A property assigned to a function like `sayHi.counter = 0` does *not* define a local variable `counter` inside it. In other words, a property `counter` and a variable `let counter` are two unrelated things.
+
+We can treat a function as an object, store properties in it, but that has no effect on its execution. Variables never use function properties and vice versa. These are just parallel words.
+
+## Named Function Expression
+
+If the function is declared as a Function Expression (not in the main code flow), and it carries the name, then it is called Named Function Expression. The name can be used inside to reference itself, for recursive calls or such.
+
+[_[See good full explanation from JS Info.]_](https://javascript.info/function-object#named-function-expression)
+
+```js
+let sayHi = function *!*func*/!*(who) {
+  alert(`Hello, ${who}`);
+};
+```
+
+There are two special things about the name `func`:
+
+1. It allows to reference the function from inside itself.
+2. It is not visible outside of the function.
+
+```js
+let sayHi = function *!*func*/!*(who) {
+  if (who) {
+    alert(`Hello, ${who}`);
+  } else {
+
+    func("Guest"); // use func to re-call itself
+  }
+};
+
+sayHi(); // Hello, Guest
+
+// But this won't work:
+func(); // Error, func is not defined (not visible outside of the function)
+```
+
 # THE "NEW FUNCTION" SYNTAX
-[_[More details from JS Info..._]](https://javascript.info/new-function)
+[_[More details from JS Info...]_](https://javascript.info/new-function)
 
 # SCHEDULING: SETTIMEOUT AND SETINTERVAL
-[_[More details from JS Info..._]](https://javascript.info/settimeout-setinterval)
+[_[More details from JS Info...]_](https://javascript.info/settimeout-setinterval)
 
 # DECORATORS AND FORWARDING, CALL/APPLY
-[_[More details from JS Info..._]](https://javascript.info/call-apply-decorators)
+[_[More details from JS Info...]_](https://javascript.info/call-apply-decorators)
 
 # FUNCTION BINDING
-[_[More details from JS Info..._]](https://javascript.info/bind)
+[_[More details from JS Info...]_](https://javascript.info/bind)
 
 # CURRYING AND PARTIALS
-[_[More details from JS Info..._]](https://javascript.info/currying-partials)
+[_[More details from JS Info...]_](https://javascript.info/currying-partials)
 
 # ARROW FUNCTIONS REVISITED
-[_[More details from JS Info..._]](https://javascript.info/arrow-functions)
+[_[More details from JS Info...]_](https://javascript.info/arrow-functions)
 
