@@ -12,7 +12,7 @@
 1. [Arrow functions revisited](https://github.com/kitiya/javascript-review/wiki/06-Advanced-Working-with-Functions#arrow-functions-revisited)
 
 # RECURSION AND STACK
-[_[More details from JS Info..._]](https://javascript.info/recursion)
+[_[More details from JS Info...]_](https://javascript.info/recursion)
 
 # REST PARAMETERS AND SPREAD OPERATOR
 
@@ -76,7 +76,7 @@ showName("Ilya");
 ```
 
 # CLOSURE
-[_[More details from JS Info..._]](https://javascript.info/closure)
+[_[More details from JS Info...]_](https://javascript.info/closure)
 ## Lexical Environment
 To understand what's going on, let's first discuss what a "variable" technically is.
 
@@ -415,7 +415,7 @@ As a practical difference, global `let/const` variables are definitively propert
 Naturally, that's because the idea of a global object as a way to access "all global things" comes from ancient times. Nowadays is not considered to be a good thing. Modern language features like `let/const` do not make friends with it, but old ones are still compatible.
 
 # FUNCTION OBJECT, NFE
-[_[More details from JS Info..._]](https://javascript.info/function-object)
+[_[More details from JS Info...]_](https://javascript.info/function-object)
 
 Functions are objects.
 
