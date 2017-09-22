@@ -527,6 +527,21 @@ new Function('a,b', ' return a + b; '); // comma-separated
 new Function('a , b', ' return a + b; '); // comma-separated with spaces
 ```
 
+The major difference from other ways we've seen -- the function is created literally from a string, that is passed at run time. 
+
+All previous declarations required us, programmers, to write the function code in the script.
+
+But `new Function` allows to turn any string into a function, for example we can receive a new function from the server and then execute it:
+
+```js
+let str = ... receive the code from the server dynamically ...
+
+let func = new Function(str);
+func();
+```
+
+It is used in very specific cases, like when we receive the code from the server, or to dynamically compile a function from a template. The need for that usually arises at advanced stages of development.
+
 ## The closure
 
 Usually, a function remembers where it was born in the special property `[[Environment]]`. It references the Lexical Environment from where it's created.
