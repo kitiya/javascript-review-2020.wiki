@@ -602,6 +602,192 @@ alert( sum(a, b) ); // 3
 # SCHEDULING: SETTIMEOUT AND SETINTERVAL
 [_[More details from JS Info...]_](https://javascript.info/settimeout-setinterval)
 
+## Scheduling: setTimeout and setInterval
+
+We may decide to execute a function not right now, but at a certain time later. That's called "scheduling a call".
+
+There are two methods for it:
+
+- `setTimeout` allows to run a function once after the interval of time.
+- `setInterval` allows to run a function regularly with the interval between the runs.
+
+These methods are not a part of JavaScript specification. But most environments have the internal scheduler and provide these methods. In particular, they are supported in all browsers and Node.JS.
+
+## setTimeout
+**The syntax:**
+
+```js
+let timerId = setTimeout(func|code, delay[, arg1, arg2...])
+```
+
+**Parameters:**
+
+`func|code`
+: Function or a string of code to execute.
+Usually, that's a function. For historical reasons, a string of code can be passed, but that's not recommended.
+
+`delay`
+: The delay before run, in milliseconds (1000 ms = 1 second).
+
+`arg1`, `arg2`...
+: Arguments for the function (not supported in IE9-)
+
+
+```js
+function sayHi(phrase, who) {
+  alert( phrase + ', ' + who );
+}
+
+setTimeout(sayHi, 1000, "Hello", "John"); // Hello, John
+```
+
+### Canceling with clearTimeout
+
+A call to `setTimeout` returns a "timer identifier" `timerId` that we can use to cancel the execution.
+
+```js
+let timerId = setTimeout(() => alert("never happens"), 1000);
+alert(timerId); // timer identifier
+
+clearTimeout(timerId);
+alert(timerId); // same identifier (doesn't become null after canceling)
+```
+
+## setInterval
+
+Method `setInterval` has the same syntax as `setTimeout`:
+
+```js
+let timerId = setInterval(func|code, delay[, arg1, arg2...])
+```
+
+All arguments have the same meaning. But unlike `setTimeout` it runs the function not only once, but regularly after the given interval of time.
+
+To stop further calls, we should call `clearInterval(timerId)`.
+
+The following example will show the message every 2 seconds. After 5 seconds, the output is stopped:
+
+```js
+// repeat with the interval of 2 seconds
+let timerId = setInterval(() => alert('tick'), 2000);
+
+// after 5 seconds stop
+setTimeout(() => { clearInterval(timerId); alert('stop'); }, 5000);
+```
+
+#### Modal windows freeze time in Chrome/Opera/Safari
+In browsers IE and Firefox the internal timer continues "ticking" while showing `alert/confirm/prompt`, but in Chrome, Opera and Safari the internal timer becomes "frozen".
+
+So if you run the code above and don't dismiss the `alert` window for some time, then in Firefox/IE next `alert` will be shown immediately as you do it (2 seconds passed from the previous invocation), and in Chrome/Opera/Safari -- after 2 more seconds (timer did not tick during the `alert`).
+
+## Recursive setTimeout
+
+There are two ways of running something regularly.
+
+One is `setInterval`. The other one is a recursive `setTimeout`, like this:
+
+```js
+/** instead of:
+let timerId = setInterval(() => alert('tick'), 2000);
+*/
+
+let timerId = setTimeout(function tick() {
+  alert('tick');
+*!*
+  timerId = setTimeout(tick, 2000); // (*)
+*/!*
+}, 2000);
+```
+
+The `setTimeout` above schedules next call right at the end of the current one `(*)`.
+
+Recursive `setTimeout` is more flexible method than `setInterval`. This way the next call may be scheduled differently, depending on the results of the current one.
+
+**Recursive `setTimeout` guarantees a delay between the executions, `setInterval` -- does not.**
+
+Let's compare two code fragments. The first one uses `setInterval`:
+
+```js
+let i = 1;
+setInterval(function() {
+  func(i);
+}, 100);
+```
+
+The second one uses recursive `setTimeout`:
+
+```js
+let i = 1;
+setTimeout(function run() {
+  func(i);
+  setTimeout(run, 100);
+}, 100);
+```
+
+For `setInterval` the internal scheduler will run `func(i)` every 100ms:
+
+![setInterval](https://javascript.info/article/settimeout-setinterval/setinterval-interval.png)
+
+**The real delay between `func` calls for `setInterval` is less than in the code!**
+
+And here is the picture for recursive `setTimeout`:
+
+![setTimeout](https://javascript.info/article/settimeout-setinterval/settimeout-interval.png)
+
+**Recursive `setTimeout` guarantees the fixed delay (here 100ms).**
+
+That's because a new call is planned at the end of the previous one.
+
+### Garbage collection
+When a function is passed in `setInterval/setTimeout`, an internal reference is created to it and saved in the scheduler. It prevents the function from being garbage collected, even if there are no other references to it.
+
+```js
+// the function stays in memory until the scheduler calls it
+setTimeout(function() {...}, 100);
+```
+
+For `setInterval` the function stays in memory until `cancelInterval` is called.
+
+There's a side-effect. A function references the outer lexical environment, so, while it lives, outer variables live too. They may take much more memory than the function itself. So when we don't need the scheduled function any more, it's better to cancel it, even if it's very small.
+
+## setTimeout(...,0)
+
+There's a special use case: `setTimeout(func, 0)`.
+
+This schedules the execution of `func` as soon as possible. But scheduler will invoke it only after the current code is complete.
+
+So the function is scheduled to run "right after" the current code. In other words, *asynchronously*.
+
+For instance, this outputs "Hello", then immediately "World":
+
+```js
+setTimeout(() => alert("World"), 0);
+
+alert("Hello1");
+alert("Hello2");
+```
+
+The first line "puts the call into calendar after 0ms". But the scheduler will only "check the calendar" after the current code is complete, so `"Hello1"` and `"Hello2"` is first, and `"World"` -- after it.
+
+**Some use cases of `setTimeout(...,0)`:**
+- To split CPU-hungry tasks into pieces, so that the script doesn't "hang"
+- To let the browser do something else while the process is going on (paint the progress bar).
+
+### Splitting CPU-hungry tasks
+[_[See more details from JS Info]_](https://javascript.info/settimeout-setinterval#splitting-cpu-hungry-tasks)
+
+### Allowing the browser to render
+[_[See more details from JS Info]_](https://javascript.info/settimeout-setinterval#allowing-the-browser-to-render)
+
+
+
+
+
+
+
+
+
+
 # DECORATORS AND FORWARDING, CALL/APPLY
 [_[More details from JS Info...]_](https://javascript.info/call-apply-decorators)
 
