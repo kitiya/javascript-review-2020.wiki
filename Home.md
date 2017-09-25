@@ -1,5 +1,3 @@
-# [HOME](https://github.com/kitiya/javascript-review/wiki)
-
 # 1. JS LANGUAGE
 ## [Overview](https://github.com/kitiya/javascript-review/wiki/01-Overview)
 ## Fundamentals
