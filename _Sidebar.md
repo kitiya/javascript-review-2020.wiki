@@ -1,4 +1,7 @@
-## JS Language
+## [HOME](https://github.com/kitiya/javascript-review/wiki)
+
+## 1. JS Language
+
 ### [Overview](https://github.com/kitiya/javascript-review/wiki/01-Overview)
 ### Fundamentals
 * [Variables](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#variables)
@@ -52,7 +55,7 @@
 
 ### Error Handling
 
-## Browser: DOM
+## 2. Browser: DOM
 ### Document
 ### Events
 ### Events in Details
@@ -63,7 +66,7 @@
 * Resource loading
 ### Forms, Controls
 
-## Additional Article
+## 3. Additional Article
 ### Animation
 ### Frames and Windows
 ### Regular Expression
