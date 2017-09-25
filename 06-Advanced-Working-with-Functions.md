@@ -523,7 +523,7 @@ These three mean the same:
 
 ```js 
 new Function('a', 'b', ' return a + b; '); // basic syntax
-new Function('a,b', ' return a + b; '); // comma-separated
+new Function('a, b', ' return a + b; '); // comma-separated
 new Function('a , b', ' return a + b; '); // comma-separated with spaces
 ```
 
