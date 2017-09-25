@@ -1,4 +1,6 @@
-# JS LANGUAGE
+# [HOME](https://github.com/kitiya/javascript-review/wiki)
+
+# 1. JS LANGUAGE
 ## [Overview](https://github.com/kitiya/javascript-review/wiki/01-Overview)
 ## Fundamentals
 * [Variables](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#variables)
@@ -48,7 +50,7 @@
 * [Currying and partials](https://github.com/kitiya/javascript-review/wiki/06-Advanced-Working-with-Functions#currying-and-partials)
 * [Arrow functions revisited](https://github.com/kitiya/javascript-review/wiki/06-Advanced-Working-with-Functions#arrow-functions-revisited)
 
-# BROWSER: DOM
+# 2. BROWSER: DOM
 ## Document
 ## Events
 ## Events in Details
@@ -59,7 +61,7 @@
 * Resource loading
 ## Forms, Controls
 
-# ADDITIONAL ARTICLE
+# 3. ADDITIONAL ARTICLE
 ## Animation
 ## Frames and Windows
 ## Regular Expression
