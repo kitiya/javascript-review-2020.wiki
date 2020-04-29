@@ -1,4 +1,4 @@
 ## [JavaScript.info](https://github.com/kitiya/javascript-review/wiki/JavaScript.info)
 
 
-## [ZTM: Advance JS]()
+## [ZTM: Advance JS](https://github.com/kitiya/javascript-review/wiki/ztm-advance-js)
