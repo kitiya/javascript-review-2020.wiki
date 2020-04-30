@@ -48,6 +48,8 @@ Both of these do exactly what compilers do: Take one language and convert it int
 
 
 # JavaScript Foundation II
+### Creation Context
+
 ### Execution Context
 - Global Object
 - this
@@ -57,3 +59,7 @@ Both of these do exactly what compilers do: Take one language and convert it int
 In javascript, our **lexical scope** (available data + variables where the function was defined) determines our available variables. Not where the function is called (dynamic scope).
 
 ### Hoisting
+**Hoisting** is a JavaScript mechanism where variables and function declarations are moved to the top of their scope before code execution. Remember that JavaScript only hoists declarations, not initialization.
+* `function` are fully hoisted.
+* `var`: partially hoisted.
+* `let`, `const` doesn't support hoisted.
