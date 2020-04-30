@@ -114,3 +114,15 @@ var sing2 = () => {
 
 ### `this` Keyword
 **`this`** is the **object** that the function is a property of.
+
+
+### Dynamic Scope vs Lexical Scope 
+// TODO: add example code from the tutorial.
+* The `this` keyword is not a lexical scope. It doesn't matter where it is written, it matters how the function was called.
+* Everything in JavaScript is actually a lexical scope (how you write it determines what we have available), except for the `this` keyword.
+* The `this` keyword is actually a dynamic scope. It doesn't matter where it's run, it matters how the function was called.
+
+**To avoid the pitfall.**
+1. using the arrow function
+2. using the `bind` function
+3. using `var self = this;`
