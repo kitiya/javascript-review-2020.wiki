@@ -63,3 +63,54 @@ In javascript, our **lexical scope** (available data + variables where the funct
 * `function` are fully hoisted.
 * `var`: partially hoisted.
 * `let`, `const` doesn't support hoisted.
+
+### Function Invocation
+```
+// function declaration
+function sing() {
+  console.log("la..la..la..");
+}
+
+// function expression: doesn't support hoisted
+var sing1 = function() {
+  console.log("la..");
+}
+
+// function expression: doesn't support hoisted
+var sing2 = () => {
+  console.log("la..la");
+}
+```
+
+#### Arguments Keyword
+
+#### Variable Environment (inside the execution context)
+* Each execution context has its own variable environment
+
+### Scope Chain
+* Global lexical environment
+* Function lexical environment
+
+#### JS is weird
+* leakage global variables
+* enclosing function
+
+### Function Scope vs Block Scope
+* JS uses function scope when using `var`
+* with `let` and `const`, JS uses a block scope
+
+
+### Global Variables
+* One of the issues of the global variables is polluting the global namespace
+
+#### IIFE (Immediately Invoked Function Expression)
+```js
+// an example of IIFE
+(function() {
+  // do something
+})();
+```
+
+
+### `this` Keyword
+**`this`** is the **object** that the function is a property of.
