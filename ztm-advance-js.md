@@ -126,3 +126,7 @@ var sing2 = () => {
 1. using the arrow function
 2. using the `bind` function
 3. using `var self = this;`
+
+[Javascript ES6 — Arrow Functions and Lexical `this`](https://medium.com/hackernoon/javascript-es6-arrow-functions-and-lexical-this-f2a3e2a5e8c4)
+
+### Context vs Scope
