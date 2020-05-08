@@ -52,11 +52,15 @@ To declare a constant (unchanging) variable, one can use const instead of let:
 ### Uppercase constants
 Capital-named constants are only used as aliases for “hard-coded” values.
 
+```js
     const COLOR_RED = "#F00";
+```
 
 Being a “constant” just means that the value never changes. But there are constants that are known prior to execution (like a hexadecimal value for red), and there are those that are calculated in run-time, during the execution, but do not change after the assignment.
 
+```js
     const pageLoadTime = /* time taken by a webpage to load */;
+```
 
 ## Var
 **var** variables are either function-wide or global, they are visible through blocks.
@@ -109,7 +113,9 @@ Double and single quotes are “simple” quotes. There’s no difference betwee
 
 Backticks are “extended functionality” quotes. They allow us to embed variables and expressions into a string by wrapping them in `${…}`, for example:
 
+```js
     alert( `the result is ${1 + 2}` ); // the result is 3
+```
 
 ### There is no character type.
 In some languages, there is a special “character” type for a single character. For example, in the C language and in Java it is `char`.
@@ -126,21 +132,27 @@ In JavaScript null is not a “reference to a non-existing object” or a “nul
 
 It’s just a special value which has the sense of “nothing”, “empty” or “value unknown”.
 
+```js
     let age = null;
+```
 
 ## 5. The “undefined” value
 The special value undefined stands apart. It makes a type of its own, just like null.
 
 The meaning of undefined is “value is not assigned”.
 
+```js
     let x;
     alert(x); // shows "undefined"
+```
 
 Technically, it is possible to assign any variable to undefined:
 
+```js
     let x = 123;
     x = undefined;
     alert(x); // "undefined"
+```
 
 But it’s not recommended to do that. Normally, we use null to write an “empty” or an “unknown” value into the variable, and undefined is only used for checks, to see if the variable is assigned or similar.
 
@@ -163,6 +175,7 @@ In other words, it works both with the brackets or without them. The result is t
 
 The call to `typeof x` returns a string with the type name:
 
+```js
     typeof undefined      // "undefined"
     typeof 0              // "number"
     typeof true           // "boolean"
@@ -171,6 +184,7 @@ The call to `typeof x` returns a string with the type name:
     typeof Math           // "object"  (1)
     typeof null           // "object"  (2)
     typeof alert          // "function"  (3)
+```
 
 The last three lines may need additional explanations:
 
@@ -195,8 +209,10 @@ Explicit conversion is usually required when we read a value from a string-based
 
 If the string is not a valid number, the result of such conversion is NaN, for instance:
     
+```js
     let age = Number("an arbitrary string instead of a number");
     alert(age); // NaN, conversion failed
+```
 
 ### [Numeric conversion rules](https://javascript.info/type-conversions#tonumber)
 * `undefined`  => `NaN`
@@ -207,8 +223,10 @@ If the string is not a valid number, the result of such conversion is NaN, for i
 ### Addition ‘+’ concatenates strings
 Almost all mathematical operations convert values to numbers. With a notable exception of the addition +. If one of the added values is a string, then another one is also converted to a string. Then it concatenates (joins) them:
 
+```js
     alert( 1 + '2' ); // '12' (string to the right)
     alert( '1' + 2 ); // '12' (string to the left)
+```
 
 ## [Boolean Conversion](https://javascript.info/type-conversions#boolean-conversion)
 Occurs in logical operations, or can be performed with Boolean(value).
@@ -227,8 +245,10 @@ Occurs in logical operations, or can be performed with Boolean(value).
 ### Please note: the string with zero "0" is true
 Some languages (namely PHP) treat "0" as false. But in JavaScript a non-empty string is always true.
 
+```js
     alert( Boolean("0") ); // true
     alert( Boolean(" ") ); // spaces, also true (any non-empty string is true)
+```
 
 ### Notable exceptions
 Most of these rules are easy to understand and memorize. The notable exceptions where people usually make mistakes are:
@@ -252,20 +272,23 @@ But if the binary + is applied to strings, it merges (concatenates) them:
 
 Note that if any of operands is a string, then the other one is converted to a string too.
 
+```js
     alert( '1' + 2 ); // "12"
     alert( 2 + '1' ); // "21"
 
     alert( 1 + 2 + '4' ); // "34"
-
+```
 
 ## Numeric conversion, unary +
 The plus + exist in two forms. The binary form that we used above and the unary form.
 
 The unary plus or, in other words, the plus operator + applied to a single value, doesn’t do anything with numbers, but if the operand is not a number, then it is converted into it.
 
+```js
     // Converts non-numbers
     alert( +true ); // 1
     alert( +"" );   // 0
+```
 
 It actually does the same as Number(...), but shorter.
 
@@ -299,16 +322,20 @@ Let’s note that an assignment = is also an operator. It is listed in the prece
 
 ### It is possible to chain assignments:
 
+```js
     let a, b, c;
     a = b = c = 2 + 2; // a = 4, b = 4, c = 4
+```
 
 Chained assignments evaluate from right to left. First the rightmost expression `2+2` is evaluated then assigned to the variables on the left: `c`, `b` and `a`. At the end, all variables share a single value.
 
 ### The assignment operator "=" returns a value
+```js
     let a = 1;
     let b = 2;
 
     let c = 3 - (a = b + 1);  // a = 3, c = 0
+```
 
 In the example above, the result of `(a = b + 1)` is the value which is assigned to a (that is `3`). It is then used to subtract from `3`.
 
@@ -317,19 +344,25 @@ Funny code, isn’t it? We should understand how it works, because sometimes we 
 ## Remainder %
 The result of a % b is the remainder of the integer division of a by b.
 
+```js
     alert( 5 % 2 ); // 1 is a remainder of 5 divided by 2
     alert( 8 % 3 ); // 2 is a remainder of 8 divided by 3
     alert( 6 % 3 ); // 0 is a remainder of 6 divided by 3
+```
 
 ## Exponentiation **
 The exponentiation operator ** is a recent addition to the language.
 
+```js
     alert( 2 ** 4 ); // 16 (2 * 2 * 2 * 2)
+```
 
 The operator works for non-integer numbers of a and b as well, for instance:
 
+```js
     alert( 4 ** (1/2) ); // 2 (power of 1/2 is the same as a square root, that's maths)
     alert( 8 ** (1/3) ); // 2 (power of 1/3 is the same as a cubic root)
+```
 
 ## Increment/decrement
 Increasing or decreasing a number by one is among the most common numerical operations.
@@ -362,26 +395,32 @@ To summarize:
 
 If the result of increment/decrement is not used, then there is no difference in which form to use:
 
+```js
     let counter = 0;
     counter++;
     ++counter;
     alert( counter ); // 2, the lines above did the same
+```
 
 If we’d like to increase the value and use the result of the operator right now, then we need the prefix form:
-
+```js
     let counter = 0;
     alert( ++counter ); // 1
+```
 
 If we’d like to increment, but use the previous value, then we need the postfix form:
-
+```js
     let counter = 0;
     alert( counter++ ); // 0
+```
 
 ### Increment/decrement among other operators
 Operators ++/-- can be used inside an expression as well. Their precedence is higher than most other arithmetical operations.
 
+```js
     let counter = 1;
     alert( 2 * ++counter ); // 4
+```
 
 Though technically allowable, such notation usually makes the code less readable. One line does multiple things – not good.
 
@@ -394,32 +433,40 @@ Bitwise operators treat arguments as 32-bit integer numbers and work on the leve
 
 We often need to apply an operator to a variable and store the new result in it.
 
+```js
     let n = 2;
     n += 5; // now n=7 (same as n = n + 5)
     n *= 2; // now n=14 (same as n = n * 2)
 
     alert( n ); // 14
+```
 
 Short “modify-and-assign” operators exist for all arithmetical and bitwise operators:  `*=`, `/=`, `+=`, `-=` etc.
 
 Such operators have the same precedence as a normal assignment, so they run after most other calculations:
 
+```js
     let n = 2;
     n *= 3 + 5; // n = 16
+```
 
 ## Comma Operator
 The comma operator allows us to evaluate several expressions, dividing them with a comma `','`. Each of them is evaluated, but the result of only the last one is returned.
 
+```js
     let a = (1+2, 3+4); // a = 7
+```
 
 Comma operator has very low precedence, lower than `=`, so parentheses are important in the example above.
 
 Sometimes people use it in more complex constructs to put several actions in one line.
 
+```js
     // three operations in one line
     for (a = 1, b = 3, c = a * b; a < 10; a++) {
       ...
     }
+```
 
 [Comma examples](https://javascript.info/operators#comma)
 
@@ -442,9 +489,11 @@ Many comparison operators we know from maths:
 ## String comparison
 To see which string is greater than the other, the so-called “dictionary” or “lexicographical” order is used.
     
+```js
     alert( 'Z' > 'A' ); // true
     alert( 'Glow' > 'Glee' ); // true
     alert( 'Bee' > 'Be' ); // true
+```
 
 ### Not a real dictionary, but Unicode order
 The comparison algorithm given above is roughly equivalent to the one used in book dictionaries or phone books. But it’s not exactly the same.
@@ -454,13 +503,17 @@ For instance, case matters. A capital letter `"A"` is not equal to the lowercase
 ## Comparison of different types
 When compared values belong to different types, they are _converted to numbers_.
 
+```js
     alert( '2' > 1 ); // true, string '2' becomes a number 2
     alert( '01' == 1 ); // true, string '01' becomes a number 1
+```
 
 For boolean values, `true` becomes `1` and `false` becomes `0`, that’s why:
 
+```js
     alert( true == 1 ); // true
     alert( false == 0 ); // true
+```
 
 ### A funny consequence
 It is possible that at the same time:
@@ -469,6 +522,7 @@ It is possible that at the same time:
 
 For example:
 
+```js
     let a = 0;
     alert( Boolean(a) ); // false
 
@@ -476,18 +530,23 @@ For example:
     alert( Boolean(b) ); // true
 
     alert(a == b); // true!
+```
 
 From JavaScript’s standpoint that’s quite normal. An equality check converts using the numeric conversion (hence "0" becomes 0), while Boolean conversion uses another set of rules.
 
 ## Strict equality
 A regular equality check `"=="` has a problem. It cannot differ `0` from `false`:
 
+```js
     alert( 0 == false ); // true
     alert( '' == false ); // true
+```
 
 ### A strict equality operator `===` checks the equality without type conversion.
 
+```js
     alert( 0 === false ); // false, because the types are different
+```
 
 There also exists a “strict non-equality” operator !==, as an analogy for !=.
 
@@ -499,28 +558,35 @@ There’s a non-intuitive behavior when null or undefined are compared with othe
 ### For a strict equality check `===`
 These values are different, because each of them belong to a separate type of it’s own.
 
+```js
     alert( null === undefined ); // false
+```
 
 ### For a non-strict check `==`
 There’s a special rule. These two are a “sweet couple”: they equal each other (in the sense of ==), but not any other value.
 
+```js
     alert( null == undefined ); // true
-
+```
 ### For maths and other comparisons `< > <= >=`
 Values null/undefined are converted to a number: null becomes 0, while undefined becomes NaN.
 
 ### [Strange result: null vs 0](https://javascript.info/comparison#strange-result-null-vs-0)
 
+```js
     alert( null > 0 );  // (1) false
     alert( null == 0 ); // (2) false
     alert( null >= 0 ); // (3) true
+```
 
 ### [An incomparable undefined](https://javascript.info/comparison#an-incomparable-undefined)
 The value undefined shouldn’t participate in comparisons at all:
 
+```js
     alert( undefined > 0 ); // false (1)
     alert( undefined < 0 ); // false (2)
     alert( undefined == 0 ); // false (3)
+```
 
 ### Evade problems
 Treat any comparison with `undefined`/`null` except the strict equality `===` with exceptional care.
@@ -535,19 +601,24 @@ There are 3 browser-specific functions to interact with the visitor:
 ### alert
 shows a message.
 
+```js
     alert("Hello");
-
+```
 ### prompt
 shows a message asking the user to input text. It returns the text or, if CANCEL or Esc is clicked, all browsers return `null`.
 
+```js
     let age = prompt('How old are you?', 20);
     alert(`You are ${age} years old!`); // You are 20 years old!
+```
 
 ### confirm
 shows a message and waits for the user to press “OK” or “CANCEL”. It returns `true` for OK and `false` for CANCEL/Esc.
 
+```js
     let isBoss = confirm("Are you the boss?");
     alert( isBoss ); // true if OK is pressed
+```
 
 # [CONDITIONAL OPERATORS: IF, '?'](https://javascript.info/ifelse)
 ## The “if” statement
@@ -562,6 +633,7 @@ Let’s recall the conversion rules from the chapter Type Conversions:
 
 ## Several conditions: “else if”
 
+```js
     let year = prompt('In which year was ECMAScript-2015 specification published?', '');
 
     if (year < 2017) {
@@ -571,11 +643,14 @@ Let’s recall the conversion rules from the chapter Type Conversions:
     } else {
       alert( 'Exactly!' );
     }
+```
 
 ## Ternary operator ‘?’
 The operator is represented by a question mark `"?"`. The formal term “ternary” means that the operator has three operands. It is actually the one and only operator in JavaScript which has that many.
 
+```js
     let result = condition ? value1 : value2
+```
 
 The condition is evaluated, if it’s truthy then value1 is returned, otherwise – value2.
 
@@ -583,8 +658,10 @@ The condition is evaluated, if it’s truthy then value1 is returned, otherwise 
 
 Note: In the example above it’s possible to evade the question mark operator, because the comparison by itself returns true/false:
  
+```js
     // the same
     let accessAllowed = age > 18;
+```
 
 ### Multiple ‘?’
 A sequence of question mark "?" operators allows returning a value that depends on more than one condition.
@@ -593,9 +670,11 @@ A sequence of question mark "?" operators allows returning a value that depends 
 
 Sometimes the question mark '?' is used as a replacement for if:
 
+```js
     let company = prompt('Which company created JavaScript?', '');
 
     (company == 'Netscape') ? alert('Right!') : alert('Wrong.');
+```
 
 We don’t assign a result to a variable here. The idea is to execute different code depending on the condition.
 
@@ -610,16 +689,22 @@ Although they are called “logical”, they can be applied to values of any typ
 
 ## || (OR)
 
+```js
     result = a || b;
+```
 
 If an operand is not boolean, then it’s converted to boolean for the evaluation.
 
+```js
     alert( 1 || 0 );   // true
+```
 
 ### OR seeks the first truthy value
 Given multiple OR’ed values:
 
+```js
     result = value1 || value2 || value3;
+```
 
 The OR `"||"` operator does the following:
 * Evaluate operands from left to right.
@@ -632,12 +717,14 @@ In other words, a chain of OR `"||"` returns the first truthy value or the last 
 
 For instance:
 
+```js
     alert( 1 || 0 ); // 1 (1 is truthy)
     alert( true || 'no matter what' ); // (true is truthy)
 
     alert( null || 1 ); // 1 (1 is the first truthy value)
     alert( null || 0 || 1 ); // 1 (the first truthy value)
     alert( undefined || null || 0 ); // 0 (all falsy, returns the last value)
+```
 
 [That leads to some interesting usages compared to a “pure, classical, boolean-only OR”.](https://javascript.info/logical-operators#or-seeks-the-first-truthy-value)
 1. **Getting the first truthy value from the list of variables or expressions. 
@@ -646,17 +733,21 @@ For instance:
 ## && (AND)
 Just as for OR, any value is allowed as an operand of AND:
 
+```js
     let hour = 12;
     let minute = 30;
 
     if (hour == 12 && minute == 30) {
       alert( 'Time is 12:30' );
     }
+```
 
 ### AND seeks the first falsy value
 Given multiple AND’ed values:
 
+```js
     result = value1 && value2 && value3;
+```
 
 The AND "&&" operator does the following:
 * Evaluate operands from left to right.
@@ -669,6 +760,7 @@ The rules above are similar to OR. The difference is that AND returns the first 
 
 Examples:
 
+```js
     // if the first operand is truthy,
     // AND returns the second operand:
     alert( 1 && 0 ); // 0
@@ -684,19 +776,24 @@ Examples:
 
     // When all values are truthy, the last value is returned:
     alert( 1 && 2 && 3 ); // 3, the last one
+```
 
 ### AND `&&` executes before OR `||`
 The precedence of the AND && operator is higher than OR ||, so it executes before OR.
 
+```js
     // In the code below 1 && 0 is calculated first:
     alert( 5 || 1 && 0 ); // 5
+```
 
 Just like OR, the AND `&&` operator can sometimes replace if.
 
 For instance:
 
+```js
     let x = 1;
     (x > 0) && alert( 'Greater than zero!' );
+```
 
 The action in the right part of && would execute only if the evaluation reaches it. That is: only if (x > 0) is true.
 
@@ -707,22 +804,28 @@ The operator accepts a single argument and does the following:
 
 For instance:
 
+```js
     alert( !true ); // false
     alert( !0 ); // true
+```
 
 A double NOT !! is sometimes used for converting a value to boolean type:
 
+```js
     alert( !!"non-empty string" ); // true
     alert( !!null ); // false
+```
 
 There’s a little more verbose way to do the same thing – a built-in Boolean function:
 
+```js
     alert( Boolean("non-empty string") ); // true
     alert( Boolean(null) ); // false
+```
 
 ## [Tasks - Logical Operators](https://javascript.info/logical-operators#tasks)
 
-# LOOPS: WHILE AND FOR
+# [LOOPS: WHILE AND FOR](https://javascript.info/while-for)
 ## Summary
 We will cover 3 types of loops:
 
@@ -741,44 +844,54 @@ If we don’t want to do anything on the current iteration and would like to for
 
 The `while` loop has the following syntax:
 
+```js
     while (condition) {
       // code
       // so-called "loop body"
     }
+```
 
 Any expression or a variable can be a loop condition, not just a comparison. They are evaluated and converted to boolean by `while`.
 
 For instance, the shorter way to write `while (i!=0)` could be `while (i)`:
 
+```js
     let i = 3;
     while (i) { // when i becomes 0, the condition becomes falsy, and the loop stops
       alert( i );
       i--;
     }
+```
 
 ## The “do…while” loop
 
 The condition check can be moved below the loop body using the `do..while` syntax:
 
+```js
     do {
       // loop body
     } while (condition);
+```
 
 This form of syntax is rarely used except when you want the body of the loop to execute **at least once** regardless of the condition being truthy. Usually, the other form is preferred: `while(…) {…}`.
 
 ## The “for” loop
 
+```js
     for (let i = 0; i < 3; i++) { // shows 0, then 1, then 2
       alert(i);
     }
+```
 
 ### Inline variable declaration
 Here the “counter” variable `i` is declared right in the loop. That’s called an “inline” variable declaration. Such variables are visible only inside the loop.
 
+```js
     for (let i = 0; i < 3; i++) {
       alert(i); // 0, 1, 2
     }
     alert(i); // error, no such variable
+```
 
 ### Skipping parts
 
@@ -786,27 +899,34 @@ Any part of `for` can be skipped.
 
 For example, we can omit `begin` if we don’t need to do anything at the loop start.
 
+```js
     let i = 0; // we have i already declared and assigned
 
     for (; i < 3; i++) { // no need for "begin"
       alert( i ); // 0, 1, 2
     }
+```
 
 We can also remove the `step` part:
 
+```js
     let i = 0;
 
     for (; i < 3;) {
       alert( i );    // got alert(0) infinite times.
     }
+```
 
 The loop became identical to `while (i<3)`.
 
 We can actually remove everything, thus creating an infinite loop:
 
+```js
     for (;;) {
       // repeats without limits
     }
+```
+
 Please note that the two `for` semicolons `;` must be present, otherwise it would be a syntax error.
 
 ## Breaking the loop
@@ -817,6 +937,7 @@ But we can force the exit at any moment. There’s a special `break` directive f
 
 For example, the loop below asks the user for a series of numbers, but “breaks” when no number is entered:
 
+```js
     let sum = 0;
 
     while (true) {
@@ -829,6 +950,7 @@ For example, the loop below asks the user for a series of numbers, but “breaks
 
     }
     alert( 'Sum: ' + sum );
+```
 
 The `break` directive is activated in the line `(*)` if the user enters an empty line or cancels the input. It stops the loop immediately, passing the control to the first line after the loop. Namely, `alert`.
 
@@ -841,6 +963,7 @@ The `continue` directive is a “lighter version” of `break`. It doesn’t sto
 We can use it if we’re done on the current iteration and would like to move on to the next.
 
 The loop above uses `continue` to output only odd values:
+```js
     for (let i = 0; i < 10; i++) {
 
         // if true, skip the remaining part of the body
@@ -848,11 +971,13 @@ The loop above uses `continue` to output only odd values:
 
         alert(i); // 1, then 3, 5, 7, 9
     }
+```
 
 ### The directive continue helps to decrease nesting level
 
 A loop that shows odd values could look like this:
 
+```js
     for (let i = 0; i < 10; i++) {
 
       if (i % 2) {
@@ -860,6 +985,7 @@ A loop that shows odd values could look like this:
       }
 
     }
+```
 
 From a technical point of view it’s identical to the example above. Surely, we can just wrap the code in the `if` block instead of `continue`.
 
@@ -871,14 +997,19 @@ Please note that syntax constructs that are not expressions cannot be used in `'
 
 For example, if we take this code:
 
+```js
     if (i > 5) {
       alert(i);
     } else {
       continue;
     }
+```
+
 …And rewrite it using a question mark:
 
+```js
     (i > 5) ? alert(i) : continue; // continue not allowed here
+```
 
 …Then it stops working. The code like this will give a syntax error:
 
@@ -889,6 +1020,7 @@ Sometimes we need to break out from multiple nested loops at once.
 
 For example, in the code below we loop over `i` and `j` prompting for coordinates `(i, j)` from `(0,0)` to `(3,3)`:
 
+```js
     outer: for (let i = 0; i < 3; i++) {
 
       for (let j = 0; j < 3; j++) {
@@ -902,6 +1034,7 @@ For example, in the code below we loop over `i` and `j` prompting for coordinate
       }
     }
     alert('Done!');
+```
 
 In the code above break outer looks upwards for the label named outer and breaks out of that loop.
 
@@ -909,8 +1042,10 @@ So the control goes straight from `(*)` to `alert('Done!')`.
 
 We can also move the label onto a separate line:
 
+```js
     outer:
     for (let i = 0; i < 3; i++) { ... }
+```
 
 The `continue` directive can also be used with a label. In this case the execution jumps to the next iteration of the labeled loop.
 
@@ -919,13 +1054,15 @@ Labels do not allow us to jump into an arbitrary place of code.
 
 For example, it is impossible to do this:
 
+```js
     break label;  // jumps to label? No.
 
     label: for(...)
+```
 
 The call to a `break/continue` is only possible from inside the loop, and the label must be somewhere upwards from the directive.
 
-# THE "SWITCH" STATEMENT
+# [THE "SWITCH" STATEMENT](https://javascript.info/switch)
 A `switch` statement can replace multiple `if` checks.
 
 It gives a more descriptive way to compare a value with multiple variants.
@@ -934,6 +1071,7 @@ It gives a more descriptive way to compare a value with multiple variants.
 
 The `switch` has one or more `case` blocks and an optional default.
 
+```js
     let a = 2 + 2;
 
     switch (a) {
@@ -949,12 +1087,14 @@ The `switch` has one or more `case` blocks and an optional default.
       default:
         alert( "I don't know such values" );
     }
+```
 
 **If there is no `break` then the execution continues with the next `case` without any checks.**
 
 ### Any expression can be a `switch/case` argument
 Both `switch` and `case` allow arbitrary expressions.
 
+```js
     let a = "1";
     let b = 0;
 
@@ -966,11 +1106,13 @@ Both `switch` and `case` allow arbitrary expressions.
       default:
         alert("this doesn't run");
     }
+```
 
 ### Grouping of “case”
 
 Several variants of `case` which share the same code can be grouped.
 
+```js
     let a = 2 + 2;
 
     switch (a) {
@@ -987,10 +1129,12 @@ Several variants of `case` which share the same code can be grouped.
       default:
         alert('The result is strange. Really.');
     }
+```
 
 ### Type matters
 Let’s emphasize that the equality check is always strict. The values must be of the same type to match.
 
+```js
    let arg = prompt("Enter a value?")
    switch (arg) {
      case '0':
@@ -1008,7 +1152,7 @@ Let’s emphasize that the equality check is always strict. The values must be o
      default:
        alert( 'An unknown value' )
     }
-
+```
 * For `0`, `1`, the first `alert` runs.
 * For `2` the second `alert` runs.
 * But for `3`, the result of the `prompt` is a string `"3"`, which is not strictly equal `===` to the number `3`. So we’ve got a dead code in `case 3`! The `default` variant will execute.
@@ -1039,17 +1183,20 @@ Function naming:
 ## Function Declaration
 The `function` keyword goes first, then goes the _name of the function_, then a list of _parameters_ in the brackets (empty in the example above) and finally the code of the function, also named “_the function body_”.
 
+```js
     function showMessage() {
       alert( 'Hello everyone!' );
     }
 
     showMessage();
     showMessage();
+```
 
 ## Local variables
 
 A variable declared inside a function is only visible inside that function.
 
+```js
     function showMessage() {
       let message = "Hello, I'm JavaScript!"; // local variable
 
@@ -1059,11 +1206,13 @@ A variable declared inside a function is only visible inside that function.
     showMessage(); // Hello, I'm JavaScript!
 
     alert( message ); // <-- Error! The variable is local to the function
+```
 
 ## Outer variables
 
 A function can access an outer variable as well, for example:
 
+```js
     let userName = 'John';
 
     function showMessage() {
@@ -1072,9 +1221,11 @@ A function can access an outer variable as well, for example:
     }
 
     showMessage(); // Hello, John
+```
 
 The function has full access to the outer variable. It can modify it as well.
 
+```js
     let userName = 'John';
 
     function showMessage() {
@@ -1089,11 +1240,13 @@ The function has full access to the outer variable. It can modify it as well.
     showMessage();
 
     alert( userName ); // Bob, the value was modified by the function
+```
 
 The outer variable is only used if there’s no local one. So an occasional modification may happen if we forget `let`.
 
 If a same-named variable is declared inside the function then it shadows the outer one. For instance, in the code below the function uses the local `userName`. The outer one is ignored:
 
+```js
     let userName = 'John';
 
     function showMessage() {
@@ -1107,6 +1260,7 @@ If a same-named variable is declared inside the function then it shadows the out
     showMessage();
 
     alert( userName ); // John, unchanged, the function did not access the outer variable
+```
 
 ### Global variables
 Variables declared outside of any function, such as the outer `userName` in the code above, are called global.
@@ -1121,17 +1275,20 @@ We can pass arbitrary data to functions using parameters (also called function a
 
 In the example below, the function has two parameters: from and text.
 
+```js
     function showMessage(from, text) { // arguments: `from`, `text`
       alert(from + ': ' + text);
     }
 
     showMessage('Ann', 'Hello!'); // Ann: Hello! (*)
     showMessage('Ann', "What's up?"); // Ann: What's up? (**)
+```
 
 When the function is called in lines `(*)` and `(**)`, the given values are copied to local variables `from` and `text`. Then the function uses them.
 
 Here’s one more example: we have a variable `from` and pass it to the function. Please note: the function changes `from`, but the change is not seen outside, because a function always gets a copy of the value:
 
+```js
     function showMessage(from, text) {
 
       from = '*' + from + '*'; // make "from" look nicer
@@ -1145,6 +1302,7 @@ Here’s one more example: we have a variable `from` and pass it to the function
 
     // the value of "from" is the same, the function modified a local copy
     alert( from ); // Ann
+```
 
 ## Default values
 
@@ -1152,26 +1310,32 @@ If a parameter is not provided, then its value becomes `undefined`.
 
 For instance, the aforementioned function `showMessage(from, text)` can be called with a single argument:
 
+```js
     showMessage("Ann");
+```
 
 That’s not an error. Such a call would output `"Ann: undefined"`. There’s no `text`, so it’s assumed that `text === undefined`.
 
 If we want to use a “default” `text` in this case, then we can specify it after `=`:
 
+```js
     function showMessage(from, text = "no text given") {
       alert( from + ": " + text );
     }
 
     showMessage("Ann"); // Ann: no text given
+```
 
 Now if the `text` parameter is not passed, it will get the value `"no text given"`
 
 Here `"no text given"` is a string, but it can be a more complex expression, which is only evaluated and assigned if the parameter is missing. So, this is also possible:
 
+```js
     function showMessage(from, text = anotherFunction()) {
       // anotherFunction() only executed if no text given
       // its result becomes the value of text
     }
+```
 
 ## Returning a value
 A function can return a value back into the calling code as the result.
@@ -1180,6 +1344,7 @@ The directive `return` can be in any place of the function. When the execution r
 
 There may be many occurrences of `return` in a single function. For instance:
 
+```js
     function checkAge(age) {
       if (age > 18) {
         return true;
@@ -1195,6 +1360,7 @@ There may be many occurrences of `return` in a single function. For instance:
     } else {
       alert( 'Access denied' );
     }
+```
 
 It is possible to use `return` without a value. That causes the function to exit immediately.
 
@@ -1213,28 +1379,36 @@ In the code above, if `checkAge(age)` returns `false`, then `showMovie` won’t 
 
 If a function does not return a value, it is the same as if it returns `undefined`:
 
+```js
     function doNothing() { /* empty */ }
 
     alert( doNothing() === undefined ); // true
+```
 
 An empty `return` is also the same as `return undefined`:
 
+```js
     function doNothing() {
       return;
     }
 
     alert( doNothing() === undefined ); // true
+```
 
 ### Never add a newline between return and the value
 For a long expression in `return`, it might be tempting to put it on a separate line, like this:
 
+```js
     return
      (some + long + expression + or + whatever * f(a) + f(b))
+```
 
 That doesn’t work, because JavaScript assumes a semicolon after `return`. That’ll work the same as:
 
+```js
     return;
      (some + long + expression + or + whatever * f(a) + f(b))
+```
 
 ## Naming a function
 
@@ -1275,15 +1449,19 @@ In JavaScript, a function is not a “magical language structure”, but **a spe
 
 The syntax that we used before is called a _Function Declaration_:
 
+```js
     function sayHi() {
       alert( "Hello" );
     }
+```
 
 There is another syntax for creating a function that is called a _Function Expression_.
 
+```js
     let sayHi = function() {
       alert( "Hello" );
     };
+```
 
 Here, the function is created and assigned to the variable explicitly, like any other value. No matter how the function is defined, it’s just a value stored in the variable `sayHi`.
 
@@ -1291,11 +1469,13 @@ The meaning of these code samples is the same: "create a function and put it int
 
 We can even print out that value using `alert`:
 
+```js
     function sayHi() {
       alert( "Hello" );
     }
 
     alert( sayHi ); // shows the function code
+```
 
 Please note that the last line does not run the function, because there are no parentheses after `sayHi`. There are programming languages where any mention of a function name causes its execution, but JavaScript is not like that.
 
@@ -1307,6 +1487,7 @@ But it’s still a value. So we can work with it like with other kinds of values
 
 We can copy a function to another variable:
 
+```js
     function sayHi() {   // (1) create
       alert( "Hello" );
     }
@@ -1315,6 +1496,7 @@ We can copy a function to another variable:
 
     func(); // Hello     // (3) run the copy (it works)!
     sayHi(); // Hello    //     this still works too (why wouldn't it)
+```
 
 Here’s what happens above in detail:
 
@@ -1329,6 +1511,7 @@ Here’s what happens above in detail:
 ### Why there’s a semicolon at the end?
 There might be a question, why does Function Expression have a semicolon `;` at the end, and Function Declaration does not:
 
+```js
     function sayHi() {
       // ...
     }
@@ -1336,6 +1519,7 @@ There might be a question, why does Function Expression have a semicolon `;` at 
     let sayHi = function() {
       // ...
     };
+```
 
 The answer is simple:
 
@@ -1358,6 +1542,7 @@ Function to run if the answer is “No”
 
 The function should ask the `question` and, depending on the user’s answer, call `yes()` or `no()`: [run](https://javascript.info/function-expressions-arrows#callback-functions)
 
+```js
     function ask(question, yes, no) {
       if (confirm(question)) yes()
       else no();
@@ -1373,6 +1558,7 @@ The function should ask the `question` and, depending on the user’s answer, ca
 
     // usage: functions showOk, showCancel are passed as arguments to ask
     ask("Do you agree?", showOk, showCancel);
+```
 
 Before we explore how we can write it in a much shorter way, let’s note that in the browser (and on the server-side in some cases) such functions are quite popular.
 
@@ -1384,6 +1570,7 @@ So, `showOk` becomes the callback for the “yes” answer, and `showCancel` for
 
 We can use Function Expressions to write the same function much shorter:
 
+```js
     function ask(question, yes, no) {
       if (confirm(question)) yes()
       else no();
@@ -1394,6 +1581,7 @@ We can use Function Expressions to write the same function much shorter:
       function() { alert("You agreed."); },
       function() { alert("You canceled the execution."); }
     );
+```
 
 Here, functions are declared right inside the `ask(...)` call. They have no name, and so are called anonymous. Such functions are not accessible outside of `ask` (because they are not assigned to variables), but that’s just what we want here.
 
@@ -1432,21 +1620,25 @@ And after all of the Function Declarations are processed, the execution goes on.
 
 As a result, a function declared as a Function Declaration can be called earlier than it is defined.
 
+```js
     sayHi("John"); // Hello, John
 
     function sayHi(name) {
       alert( `Hello, ${name}` );
     }
+```
 
 The Function Declaration `sayHi` is created when JavaScript is preparing to start the script and is visible everywhere in it.
 
 …If it was a Function Expression, then it wouldn’t work:
 
+```js
     sayHi("John"); // error!
 
     let sayHi = function(name) {  // (*) no magic any more
       alert( `Hello, ${name}` );
     };
+```
 
 Function Expressions are created when the execution reaches them. That would happen only in the line `(*)`. Too late.
 
@@ -1460,6 +1652,7 @@ For instance, let’s imagine that we need to declare a function `welcome()` dep
 
 The code below doesn’t work:
 
+```js
     let age = prompt("What is your age?", 18);
 
     if (age < 18) {
@@ -1477,11 +1670,13 @@ The code below doesn’t work:
     }
 
     welcome(); // Error: welcome is not defined
+```
 
 A Function Declaration is only visible inside the code block in which it resides.
 
 We can call it from within the block, but not from outside:
 
+```js
     let age = 16; // take 16 as an example
 
     if (age < 18) {
@@ -1505,11 +1700,13 @@ We can call it from within the block, but not from outside:
     // so we can not see Function Declarations made inside of them.
 
     welcome(); // Error: welcome is not defined
+```
 
 What can we do to make `welcome` visible outside of `if`?
 
 The correct approach would be to use a Function Expression and assign `welcome` to the variable that is declared outside of `if` and has the proper visibility:
 
+```js
     let age = prompt("What is your age?", 18);
 
     let welcome;
@@ -1529,9 +1726,11 @@ The correct approach would be to use a Function Expression and assign `welcome` 
     }
 
     welcome(); // ok now
+```
 
 Or we could simplify it even further using a question mark operator `?`:
 
+```js
     let age = prompt("What is your age?", 18);
 
     let welcome = (age < 18) ?
@@ -1539,6 +1738,7 @@ Or we could simplify it even further using a question mark operator `?`:
       function() { alert("Greetings!"); };
 
     welcome(); // ok now
+```
 
 ### What to choose: Function Declaration or Function Expression?
 
@@ -1552,48 +1752,61 @@ It’s also a little bit easier to look up `function f(…) {…}` in the code t
 
 There’s one more very simple and concise syntax for creating functions. It’s called “arrow functions”, because it looks like this:
 
+```js
     let func = (arg1, arg2, ...argN) => expression
+```
 
 …This creates a function `func` that has arguments `arg1..argN`, evaluates the `expression` on the right side with their use and returns its result.
 
 In other words, it’s roughly the same as:
 
+```js
     let func = function(arg1, arg2, ...argN) {
       return expression;
     }
+```
 
 …But much shorter.
 
 Let’s see an example:
 
+```js
     let sum = (a, b) => a + b;
 
     alert( sum(1, 2) ); // 3
+```
 
 Here the arrow function is a shorter form of:
 
+```js
     let sum = function(a, b) {
       return a + b;
     };
+```
 
 If we have only one argument, then parentheses can be omitted, making that even shorter:
 
+```js
     // same as
     // let double = function(n) { return n*2 }
     let double = n => n*2;
 
     alert( double(3) ); // 6
+```
 
 If there are no arguments, we can insert empty parentheses:
 
+```js
     let sayHi = () => alert("Hello!");
 
     sayHi();
+```
 
 Arrow functions can be used in the same way as Function Expressions.
 
 For instance, here’s the rewritten example with `welcome()`:
 
+```js
     let age = prompt("What is your age?", 18);
 
     let welcome = (age < 18) ?
@@ -1601,6 +1814,7 @@ For instance, here’s the rewritten example with `welcome()`:
       () => alert("Greetings!");
 
     welcome(); // ok now
+```
 
 The syntax may appear unfamiliar and not very readable at first, but that quickly changes as the eyes get used to the structure.
 
@@ -1612,12 +1826,14 @@ The examples above took arguments from the left of `=>` and evaluated the right-
 
 Sometimes we need something a little bit more complex, like multiple expressions or statements. It is also possible, but we should enclose them in figure brackets. Then use a normal `return` within them.
 
+```js
     let sum = (a, b) => {  // the figure bracket opens a multiline function
       let result = a + b;
       return result; // if we use figure brackets, use return to get results
     };
 
     alert( sum(1, 2) ); // 3
+```
 
 ## [Tasks: Function expression and arrows](https://javascript.info/function-expressions-arrows#tasks)
 
