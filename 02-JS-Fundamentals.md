@@ -13,7 +13,7 @@ Contents
 1. [Function Expressions and Arrows](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#function-expressions-and-arrows)
 1. [Javascript Specials](https://javascript.info/javascript-specials)
 
-# VARIABLES
+# [VARIABLES](https://javascript.info/variables)
 We can declare variables to store data. That can be done using `var `or `let `or `const`.
 
 1. [let](https://javascript.info/variables) – is a modern variable declaration. The code must be in strict mode to use `let `in Chrome (V8).
@@ -67,7 +67,7 @@ Being a “constant” just means that the value never changes. But there are co
 
 These differences are actually a bad thing most of time. First, we can’t create block-local variables. And hoisting just creates more space for errors. So, for new scripts var is used exceptionally rarely.
 
-# DATA TYPES
+# [DATA TYPES](https://javascript.info/types)
 A variable in JavaScript can contain any data, "**dynamically typed**" . A variable can at one moment be a string and later receive a numeric value:
 
 There are seven basic data types in JavaScript. 
@@ -86,9 +86,9 @@ The `typeof` operator allows us to see which type is stored in the variable.
 * For `null` returns `"object"` – that’s an error in the language, it’s not an object in fact.
 
 ## 1. A number
-The number type serves both for integer and floating point numbers.
+The number type serves both for integer and floating-point numbers.
 
-Besides regular numbers, there are so-called “special numeric values” which also belong to the "number" type: `Infinity`, -`Infinity` and `NaN`.
+Besides regular numbers, there are so-called “special numeric values” which also belong to the "number" type: `Infinity`, `-Infinity` and `NaN`.
 
 ### Mathematical operations are safe
 Doing maths is safe in JavaScript. We can do anything: divide by zero, treat non-numeric strings as numbers, etc.
@@ -178,7 +178,7 @@ The last three lines may need additional explanations:
 1. The result of `typeof null` is `"object"`. That’s wrong. It is an officially recognized error in typeof, kept for compatibility. Of course, `null` is not an object. It is a special value with a separate type of its own. So, again, that’s an error in the language.
 1. The result of `typeof alert` is `"function"`, because `alert` is a function of the language.There’s no special “function” type in the language. Functions belong to the object type. But `typeof` treats them differently. Formally, it’s incorrect, but very convenient in practice.
 
-# TYPE CONVERSIONS
+# [TYPE CONVERSIONS](https://javascript.info/type-conversions)
 Most of the time, operators and functions automatically convert a value to the right type. That’s called “type coercion”.
 
 For example, alert automatically converts any value to a string to show it. Mathematical operations convert values to numbers.
