@@ -239,11 +239,11 @@ Most of these rules are easy to understand and memorize. The notable exceptions 
 
 ## [Tasks - Type Conversions](https://javascript.info/type-conversions#tasks)
 
-# OPERATOR
+# [OPERATOR](https://javascript.info/operators)
 ## Terms: “unary”, “binary”, “operand”
 * **An operand** – is what operators are applied to. For instance in multiplication 5 * 2 there are two operands: the left operand is 5, and the right operand is 2. Sometimes people say “arguments” instead of “operands”.
-* **An operator** is unary if it has a single operand. For example, the unary negation "-" reverses the sign of the number.
-* **An operator** is binary if it has two operands. The same minus exists in the binary form as well.
+* **An operator** is **`unary`** if it has a single operand. For example, the unary negation "-" reverses the sign of the number.
+* **An operator** is **`binary`** if it has two operands. The same minus exists in the binary form as well.
 
 ## Strings concatenation, binary +
 Usually the plus operator '+' sums numbers.
@@ -257,9 +257,6 @@ Note that if any of operands is a string, then the other one is converted to a s
 
     alert( 1 + 2 + '4' ); // "34"
 
-See, it doesn’t matter whether the first operand is a string or the second one. The rule is simple: if either operand is a string, then convert the other one into a string as well.
-
-String concatenation and conversion is a special feature of the binary plus "+". Other arithmetic operators work only with numbers. They always convert their operands to numbers.
 
 ## Numeric conversion, unary +
 The plus + exist in two forms. The binary form that we used above and the unary form.
@@ -281,11 +278,15 @@ There are many operators in JavaScript. Every operator has a corresponding prece
 
 | Precedence | Name | Sign |
 | --- | --- | --- |
+| 21 | Groupting | ( ... ) |
 | ... | ... | ... |
-| 16 | unary plus | + |
-| 16 | unary negation | - |
-| 14 | multiplication | * |
-| 14 | division | / |
+| 18 | Postfix Increment | ++ |
+| 18 | Postfix Decrement | -- |
+| 17 | unary plus | + |
+| 17 | unary negation | - |
+| 16 | exponentiation | ** |
+| 15 | multiplication | * |
+| 15 | division | / |
 | 13 | addition | + |
 | 13 | subtraction | - |
 | ... | ... | ... |
