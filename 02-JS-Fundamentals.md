@@ -340,7 +340,19 @@ Increment/decrement can be applied only to a variable. An attempt to use it on a
 Operators ++ and -- can be placed both after and before the variable.
 
 * **Postfix form**: when the operator goes after the variable. `counter++`.
+  * If used postfix, then it increments and returns the value **before** incrementing.
 * **Prefix form**: when the operator stands before the variable. `++counter`.
+  * If used prefix, then it increments and returns the value **after** incrementing.
+
+```js
+// Postfix 
+var x = 3;
+y = x++; // y = 3, x = 4
+
+// Prefix
+var a = 2;
+b = ++a; // a = 3, b = 3
+```
 
 Is there any difference? Yes, but we can only see it if we use the returned value of `++`/`--`.
 
@@ -411,9 +423,9 @@ Sometimes people use it in more complex constructs to put several actions in one
 
 [Comma examples](https://javascript.info/operators#comma)
 
-## [Tasks - Operators](https://javascript.info/operators#tasks)
+### [Tasks - Operators](https://javascript.info/operators#tasks)
 
-# COMPARISONS
+# [COMPARISONS](https://javascript.info/comparison)
 Many comparison operators we know from maths:
 * Greater/less than: `a > b`, `a < b`.
 * Greater/less than or equals: `a >= b`, `a <= b`.
@@ -517,7 +529,7 @@ Don’t use comparisons `>= > < <=` with a variable which may be `null`/`undefin
 
 ## [Tasks - Comparisons](https://javascript.info/comparison#tasks)
 
-# INTERACTION: alert, prompt, confirm
+# [INTERACTION: alert, prompt, confirm](https://javascript.info/alert-prompt-confirm)
 There are 3 browser-specific functions to interact with the visitor:
 
 ### alert
@@ -537,7 +549,7 @@ shows a message and waits for the user to press “OK” or “CANCEL”. It ret
     let isBoss = confirm("Are you the boss?");
     alert( isBoss ); // true if OK is pressed
 
-# CONDITIONAL OPERATORS: IF, '?'
+# [CONDITIONAL OPERATORS: IF, '?'](https://javascript.info/ifelse)
 ## The “if” statement
 The “if” statement gets a condition, evaluates it and, if the result is `true`, executes the code.
 
@@ -591,7 +603,7 @@ It is not recommended to use the question mark operator in this way.
 
 ## [Tasks - IfElse](https://javascript.info/ifelse#tasks)
 
-# LOGICAL OPERATORS
+# [LOGICAL OPERATORS](https://javascript.info/logical-operators)
 There are three logical operators in JavaScript: || (OR), && (AND), ! (NOT).
 
 Although they are called “logical”, they can be applied to values of any type, not only boolean. The result can also be of any type.
