@@ -179,16 +179,16 @@ The last three lines may need additional explanations:
 1. The result of `typeof alert` is `"function"`, because `alert` is a function of the language.There’s no special “function” type in the language. Functions belong to the object type. But `typeof` treats them differently. Formally, it’s incorrect, but very convenient in practice.
 
 # [TYPE CONVERSIONS](https://javascript.info/type-conversions)
-Most of the time, operators and functions automatically convert a value to the right type. That’s called “type coercion”.
+Most of the time, operators and functions automatically convert a value to the right type. That’s called “**type coercion**”.
 
 For example, alert automatically converts any value to a string to show it. Mathematical operations convert values to numbers.
 
 There are three most widely used type conversions: to string, to number and to boolean.
 
-## [ToString](https://javascript.info/type-conversions#tostring)
+## [String Conversion](https://javascript.info/type-conversions#string-conversion)
 Occurs when we output something, can be performed with String(value). The conversion to string is usually obvious for primitive values.
 
-## ToNumber
+## [Numeric Conversion](https://javascript.info/type-conversions#numeric-conversion)
 Occurs in math operations, can be performed with Number(value).
 
 Explicit conversion is usually required when we read a value from a string-based source like a text form, but we expect a number to be entered.
@@ -210,12 +210,19 @@ Almost all mathematical operations convert values to numbers. With a notable exc
     alert( 1 + '2' ); // '12' (string to the right)
     alert( '1' + 2 ); // '12' (string to the left)
 
-## [ToBoolean](https://javascript.info/type-conversions#toboolean)
+## [Boolean Conversion](https://javascript.info/type-conversions#boolean-conversion)
 Occurs in logical operations, or can be performed with Boolean(value).
 
 ### The Boolean conversion rule:
 * Values that are intuitively “empty”, like `0`, an empty string (`""`), `null`, `undefined` and `NaN` become `false`.
 * Other values become `true`.
+
+| Value | Becomes... |
+|---|---|
+| `0`, an empty string (`""`), `null`, `undefined` and `NaN` | false |
+| any other value | true |
+| `"0"`, `" "` | true |
+
 
 ### Please note: the string with zero "0" is true
 Some languages (namely PHP) treat "0" as false. But in JavaScript a non-empty string is always true.
