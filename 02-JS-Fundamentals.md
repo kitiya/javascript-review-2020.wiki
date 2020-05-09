@@ -11,7 +11,7 @@ Contents
 1. [The "switch" Statement](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#the-switch-statement)
 1. [Functions](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#functions)
 1. [Function Expressions](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#function-expressions)
-1. [Arrow Functions, The Basic]()
+1. [Arrow Functions, The Basic](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#arrow-functions)
 1. [Javascript Specials](https://javascript.info/javascript-specials)
 
 # [VARIABLES](https://javascript.info/variables)
