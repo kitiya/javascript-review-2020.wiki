@@ -10,7 +10,8 @@ Contents
 1. [Loops: while and for](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#loops-while-and-for)
 1. [The "switch" Statement](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#the-switch-statement)
 1. [Functions](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#functions)
-1. [Function Expressions and Arrows](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#function-expressions-and-arrows)
+1. [Function Expressions](https://github.com/kitiya/javascript-review/wiki/02-JS-Fundamentals#function-expressions)
+1. [Arrow Functions, The Basic]()
 1. [Javascript Specials](https://javascript.info/javascript-specials)
 
 # [VARIABLES](https://javascript.info/variables)
@@ -1431,7 +1432,7 @@ Functions are the main building blocks of scripts. Now we’ve covered the basic
 
 ## [Tasks - Functions](https://javascript.info/function-basics#tasks)
 
-# FUNCTION EXPRESSIONS AND ARROWS
+# FUNCTION EXPRESSIONS
 ## Summary
 * Functions are values. They can be assigned, copied or declared in any place of the code.
 * If the function is declared as a separate statement in the main code flow, that’s called a “Function Declaration”.
@@ -1752,7 +1753,12 @@ It’s also a little bit easier to look up `function f(…) {…}` in the code t
 
 …But if a Function Declaration does not suit us for some reason (we’ve seen an example above), then Function Expression should be used.
 
-## Arrow functions
+# Arrow functions
+## Summary
+Arrow functions are handy for one-liners. They come in two flavors:
+
+1. Without figure brackets: `(...args) => expression` – the right side is an expression: the function evaluates it and returns the result.
+1. With figure brackets: `(...args) => { body }` – brackets allow us to write multiple statements inside the function, but we need an explicit return to return something.
 
 There’s one more very simple and concise syntax for creating functions. It’s called “arrow functions”, because it looks like this:
 
