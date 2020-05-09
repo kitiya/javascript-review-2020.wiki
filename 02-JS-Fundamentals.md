@@ -1444,11 +1444,6 @@ In most cases when we need to declare a function, a Function Declaration is pref
 
 So we should use a Function Expression only when a Function Declaration is not fit for the task. We’ve seen a couple of examples of that in this chapter, and will see more in the future.
 
-Arrow functions are handy for one-liners. They come in two flavors:
-
-1. Without figure brackets: `(...args) => expression` – the right side is an expression: the function evaluates it and returns the result.
-1. With figure brackets: `(...args) => { body }` – brackets allow us to write multiple statements inside the function, but we need an explicit return to return something.
-
 ## Overview
 In JavaScript, a function is not a “magical language structure”, but **a special kind of value**.
 
