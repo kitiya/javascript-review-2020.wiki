@@ -1162,9 +1162,11 @@ Let’s emphasize that the equality check is always strict. The values must be o
 
 A function declaration looks like this:
 
+```js
     function name(parameters, delimited, by, comma) {
       /* code */
     }
+```
 
 * Values passed to a function as parameters are copied to its local variables.
 * A function may access outer variables. But it works only from inside out. The code outside of the function doesn’t see its local variables.
@@ -1364,6 +1366,7 @@ There may be many occurrences of `return` in a single function. For instance:
 
 It is possible to use `return` without a value. That causes the function to exit immediately.
 
+```js
     function showMovie(age) {
       if ( !checkAge(age) ) {
         return;
@@ -1372,6 +1375,7 @@ It is possible to use `return` without a value. That causes the function to exit
       alert( "Showing you the movie" ); // (*)
       // ...
     }
+```
 
 In the code above, if `checkAge(age)` returns `false`, then `showMovie` won’t proceed to the `alert`.
 
