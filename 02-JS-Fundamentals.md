@@ -1756,7 +1756,7 @@ Arrow functions are handy for one-liners. They come in two flavors:
 1. With figure brackets: `(...args) => { body }` – brackets allow us to write multiple statements inside the function, but we need an explicit return to return something.
 
 ## Arrow functions, the basics
-There’s one more very simple and concise syntax for creating functions. It’s called “arrow functions”, because it looks like this:
+There’s another very simple and concise syntax for creating functions, that’s often better than Function Expressions. It’s called “arrow functions”, because it looks like this:
 
 ```js
     let func = (arg1, arg2, ...argN) => expression
@@ -1810,7 +1810,7 @@ If there are no arguments, we can insert empty parentheses:
 
 Arrow functions can be used in the same way as Function Expressions.
 
-For instance, here’s the rewritten example with `welcome()`:
+For instance, to dynamically create a function. Here’s the rewritten example with `welcome()`:
 
 ```js
     let age = prompt("What is your age?", 18);
