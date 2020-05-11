@@ -1755,6 +1755,7 @@ Arrow functions are handy for one-liners. They come in two flavors:
 1. Without figure brackets: `(...args) => expression` – the right side is an expression: the function evaluates it and returns the result.
 1. With figure brackets: `(...args) => { body }` – brackets allow us to write multiple statements inside the function, but we need an explicit return to return something.
 
+## Arrow functions, the basics
 There’s one more very simple and concise syntax for creating functions. It’s called “arrow functions”, because it looks like this:
 
 ```js
