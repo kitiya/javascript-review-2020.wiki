@@ -1,0 +1,1 @@
+* [JavaScript scoping and hoisting](http://www.adequatelygood.com/JavaScript-Scoping-and-Hoisting.html)
