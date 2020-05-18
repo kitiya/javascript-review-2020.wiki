@@ -15,11 +15,6 @@ Contents
 1. [Javascript Specials](https://javascript.info/javascript-specials)
 
 # [VARIABLES](https://javascript.info/variables)
-We can declare variables to store data. That can be done using `var `or `let `or `const`.
-
-1. [let](https://javascript.info/variables) – is a modern variable declaration. The code must be in strict mode to use `let `in Chrome (V8).
-1. [var](https://javascript.info/var) – is an old-school variable declaration. Normally we don’t use it at all, but we’ll cover subtle differences from `let `in the chapter The old "`var`", just in case you need them.
-1. [const](https://javascript.info/variables#constants) – is like `let`, but the value of the variable can’t be changed.
 
 ## Variable naming
 There are two limitations for a variable name in JavaScript:
@@ -27,53 +22,22 @@ There are two limitations for a variable name in JavaScript:
 * The first character must not be a digit.
 * **Hyphens** are not allowed in JavaScript. It is reserved for subtractions.
 
-**camelCase** is commonly used. 
-
-**Case matters**: Variables named `apple` and `AppLE` – are two different variables.
-
-**Non-english letters** are allowed, but not recommended
+* Variable names are case-sensitive.
+* ** Non-english letters** are allowed, but not recommended
 
 ### Reserved names
-There is a list of reserved words, which cannot be used as variable names, because they are used by the language itself.
-
-JavaScript **keywords** are used to identify actions to be performed.
-For example, the `var` keyword tells the browser to create variables:
-
 [JavaScript Reserved Words](https://www.w3schools.com/js/js_reserved.asp)
 
-### An assignment without use strict
-Normally, we need to define a variable before using it. But in the old times, it was technically possible to create a variable by a mere assignment of the value, without `let`. This still works now if we don’t put `use strict`. The behavior is kept for compatibility with old scripts.
-
-## let
-Modern JavaScript uses the **let** keyword to declare variables.
-
-## Constants
-To declare a constant (unchanging) variable, one can use const instead of let:
-
-### Uppercase constants
-Capital-named constants are only used as aliases for “hard-coded” values.
-
-```js
-    const COLOR_RED = "#F00";
-```
-
-Being a “constant” just means that the value never changes. But there are constants that are known prior to execution (like a hexadecimal value for red), and there are those that are calculated in run-time, during the execution, but do not change after the assignment.
-
-```js
-    const pageLoadTime = /* time taken by a webpage to load */;
-```
-
-## Var
-**var** variables are either function-wide or global, they are visible through blocks.
 
 ### The differences between "let" and "var"
 * Variables have no block scope, they are visible minimum at the function level.
 * Variable declarations are processed at function start.
 
-These differences are actually a bad thing most of time. First, we can’t create block-local variables. And hoisting just creates more space for errors. So, for new scripts var is used exceptionally rarely.
+**var** variables are either function-wide or global, they are visible through blocks.
+
 
 # [DATA TYPES](https://javascript.info/types)
-A variable in JavaScript can contain any data, "**dynamically typed**" . A variable can at one moment be a string and later receive a numeric value:
+A variable in JavaScript can contain any data, "**dynamically typed**". A variable can at one moment be a string and later receive a numeric value:
 
 There are seven basic data types in JavaScript. 
 1. `number` for numbers of any kind: integer or floating-point.
@@ -90,89 +54,12 @@ The `typeof` operator allows us to see which type is stored in the variable.
 * Returns a string with the name of the type, like `"string"`.
 * For `null` returns `"object"` – that’s an error in the language, it’s not an object in fact.
 
-## 1. A number
-The number type serves both for integer and floating-point numbers.
-
-Besides regular numbers, there are so-called “special numeric values” which also belong to the "number" type: `Infinity`, `-Infinity` and `NaN`.
-
-### Mathematical operations are safe
-Doing maths is safe in JavaScript. We can do anything: divide by zero, treat non-numeric strings as numbers, etc.
-
-The script will never stop with a fatal error (“die”). At worst we’ll get NaN as the result.
-
-[More details about Numbers](https://javascript.info/number)
-
-## 2. A string
-A string in JavaScript must be quoted.
-
-In JavaScript, there are 3 types of quotes.
-1. Double quotes: `"Hello"`.
-1. Single quotes: `'Hello'`.
-1. Backticks: `` `Hello` ``.
-
-Double and single quotes are “simple” quotes. There’s no difference between them in JavaScript.
-
-Backticks are “extended functionality” quotes. They allow us to embed variables and expressions into a string by wrapping them in `${…}`, for example:
-
-```js
-    alert( `the result is ${1 + 2}` ); // the result is 3
-```
-
-### There is no character type.
-In some languages, there is a special “character” type for a single character. For example, in the C language and in Java it is `char`.
-
-In JavaScript, there is no such type. There’s only one type: `string`. A string may consist of only one character or many of them.
-
-[More details about Strings](https://javascript.info/string)
-
-## 3. A boolean (logical type)
-The boolean type has only two values: `true` and `false`.
-
-## 4. The “null” value
-In JavaScript null is not a “reference to a non-existing object” or a “null pointer” like in some other languages.
-
-It’s just a special value which has the sense of “nothing”, “empty” or “value unknown”.
-
-```js
-    let age = null;
-```
-
-## 5. The “undefined” value
-The special value undefined stands apart. It makes a type of its own, just like null.
-
-The meaning of undefined is “value is not assigned”.
-
-```js
-    let x;
-    alert(x); // shows "undefined"
-```
-
-Technically, it is possible to assign any variable to undefined:
-
-```js
-    let x = 123;
-    x = undefined;
-    alert(x); // "undefined"
-```
-
-But it’s not recommended to do that. Normally, we use null to write an “empty” or an “unknown” value into the variable, and undefined is only used for checks, to see if the variable is assigned or similar.
-
-## 6. Objects
-The `object` type is special.
-
-All other types are called “primitive”, because their values can contain only a single thing (be it a string or a number or whatever). In contrast, objects are used to store collections of data and more complex entities.
-
-## 7. Symbols
-The `symbol` type is used to create unique identifiers for objects. We have to mention it here for completeness, but it’s better to study them after objects.
-
 ## The typeof operator
 The typeof operator returns the type of the argument. It’s useful when we want to process values of different types differently, or just want to make a quick check.
 
 It supports two forms of syntax:
 1. As an operator: `typeof x`.
 1. Function style: `typeof(x)`.
-
-In other words, it works both with the brackets or without them. The result is the same.
 
 The call to `typeof x` returns a string with the type name:
 
@@ -195,8 +82,6 @@ The last three lines may need additional explanations:
 
 # [TYPE CONVERSIONS](https://javascript.info/type-conversions)
 Most of the time, operators and functions automatically convert a value to the right type. That’s called “**type coercion**”.
-
-For example, alert automatically converts any value to a string to show it. Mathematical operations convert values to numbers.
 
 There are three most widely used type conversions: to string, to number and to boolean.
 
@@ -258,20 +143,12 @@ Most of these rules are easy to understand and memorize. The notable exceptions 
 * `"0"` and space-only strings like `" "` are true as a boolean.
 * Addition `+`, If one of the added values is a string, then another one is also converted to a string.
 
-## [Tasks - Type Conversions](https://javascript.info/type-conversions#tasks)
+
 
 # [OPERATOR](https://javascript.info/operators)
-## Terms: “unary”, “binary”, “operand”
-* **An operand** – is what operators are applied to. For instance in multiplication 5 * 2 there are two operands: the left operand is 5, and the right operand is 2. Sometimes people say “arguments” instead of “operands”.
-* **An operator** is **`unary`** if it has a single operand. For example, the unary negation "-" reverses the sign of the number.
-* **An operator** is **`binary`** if it has two operands. The same minus exists in the binary form as well.
 
 ## Strings concatenation, binary +
-Usually the plus operator '+' sums numbers.
-
-But if the binary + is applied to strings, it merges (concatenates) them:
-
-Note that if any of operands is a string, then the other one is converted to a string too.
+If any of operands is a string, then the other one is converted to a string too.
 
 ```js
     alert( '1' + 2 ); // "12"
@@ -622,8 +499,6 @@ shows a message and waits for the user to press “OK” or “CANCEL”. It ret
 ```
 
 # [CONDITIONAL OPERATORS: IF, '?'](https://javascript.info/ifelse)
-## The “if” statement
-The “if” statement gets a condition, evaluates it and, if the result is `true`, executes the code.
 
 ## Boolean conversion
 The if (…) statement evaluates the expression in parentheses and converts it to the boolean type.
@@ -647,15 +522,9 @@ Let’s recall the conversion rules from the chapter Type Conversions:
 ```
 
 ## Ternary operator ‘?’
-The operator is represented by a question mark `"?"`. The formal term “ternary” means that the operator has three operands. It is actually the one and only operator in JavaScript which has that many.
-
 ```js
-    let result = condition ? value1 : value2
-```
-
-The condition is evaluated, if it’s truthy then value1 is returned, otherwise – value2.
-
     let accessAllowed = (age > 18) ? true : false;
+```
 
 Note: In the example above it’s possible to evade the question mark operator, because the comparison by itself returns true/false:
  
@@ -664,22 +533,6 @@ Note: In the example above it’s possible to evade the question mark operator, 
     let accessAllowed = age > 18;
 ```
 
-### Multiple ‘?’
-A sequence of question mark "?" operators allows returning a value that depends on more than one condition.
-
-### Non-traditional use of ‘?’
-
-Sometimes the question mark '?' is used as a replacement for if:
-
-```js
-    let company = prompt('Which company created JavaScript?', '');
-
-    (company == 'Netscape') ? alert('Right!') : alert('Wrong.');
-```
-
-We don’t assign a result to a variable here. The idea is to execute different code depending on the condition.
-
-It is not recommended to use the question mark operator in this way.
 
 ## [Tasks - IfElse](https://javascript.info/ifelse#tasks)
 
@@ -884,184 +737,6 @@ This form of syntax is rarely used except when you want the body of the loop to 
     }
 ```
 
-### Inline variable declaration
-Here the “counter” variable `i` is declared right in the loop. That’s called an “inline” variable declaration. Such variables are visible only inside the loop.
-
-```js
-    for (let i = 0; i < 3; i++) {
-      alert(i); // 0, 1, 2
-    }
-    alert(i); // error, no such variable
-```
-
-### Skipping parts
-
-Any part of `for` can be skipped.
-
-For example, we can omit `begin` if we don’t need to do anything at the loop start.
-
-```js
-    let i = 0; // we have i already declared and assigned
-
-    for (; i < 3; i++) { // no need for "begin"
-      alert( i ); // 0, 1, 2
-    }
-```
-
-We can also remove the `step` part:
-
-```js
-    let i = 0;
-
-    for (; i < 3;) {
-      alert( i );    // got alert(0) infinite times.
-    }
-```
-
-The loop became identical to `while (i<3)`.
-
-We can actually remove everything, thus creating an infinite loop:
-
-```js
-    for (;;) {
-      // repeats without limits
-    }
-```
-
-Please note that the two `for` semicolons `;` must be present, otherwise it would be a syntax error.
-
-## Breaking the loop
-
-Normally the loop exits when the condition becomes falsy.
-
-But we can force the exit at any moment. There’s a special `break` directive for that.
-
-For example, the loop below asks the user for a series of numbers, but “breaks” when no number is entered:
-
-```js
-    let sum = 0;
-
-    while (true) {
-
-      let value = +prompt("Enter a number", '');
-
-      if (!value) break; // (*)
-
-      sum += value;
-
-    }
-    alert( 'Sum: ' + sum );
-```
-
-The `break` directive is activated in the line `(*)` if the user enters an empty line or cancels the input. It stops the loop immediately, passing the control to the first line after the loop. Namely, `alert`.
-
-_The combination “infinite loop + `break` as needed” is great for situations when the condition must be checked not in the beginning/end of the loop, but in the middle, or even in several places of the body._
-
-## Continue to the next iteration
-
-The `continue` directive is a “lighter version” of `break`. It doesn’t stop the whole loop. Instead it stops the current iteration and forces the loop to start a new one (if the condition allows).
-
-We can use it if we’re done on the current iteration and would like to move on to the next.
-
-The loop above uses `continue` to output only odd values:
-```js
-    for (let i = 0; i < 10; i++) {
-
-        // if true, skip the remaining part of the body
-        if (i % 2 == 0) continue;
-
-        alert(i); // 1, then 3, 5, 7, 9
-    }
-```
-
-### The directive continue helps to decrease nesting level
-
-A loop that shows odd values could look like this:
-
-```js
-    for (let i = 0; i < 10; i++) {
-
-      if (i % 2) {
-        alert( i );
-      }
-
-    }
-```
-
-From a technical point of view it’s identical to the example above. Surely, we can just wrap the code in the `if` block instead of `continue`.
-
-But as a side-effect we got one more figure brackets nesting level. If the code inside `if` is longer than a few lines, that may decrease the overall readability.
-
-### No break/continue to the right side of ‘?’
-
-Please note that syntax constructs that are not expressions cannot be used in `'?'`. In particular, directives `break/continue` are disallowed there.
-
-For example, if we take this code:
-
-```js
-    if (i > 5) {
-      alert(i);
-    } else {
-      continue;
-    }
-```
-
-…And rewrite it using a question mark:
-
-```js
-    (i > 5) ? alert(i) : continue; // continue not allowed here
-```
-
-…Then it stops working. The code like this will give a syntax error:
-
-That’s just another reason not to use a question mark operator `'?'` instead of `if`.
-
-## Labels for break/continue
-Sometimes we need to break out from multiple nested loops at once.
-
-For example, in the code below we loop over `i` and `j` prompting for coordinates `(i, j)` from `(0,0)` to `(3,3)`:
-
-```js
-    outer: for (let i = 0; i < 3; i++) {
-
-      for (let j = 0; j < 3; j++) {
-
-        let input = prompt(`Value at coords (${i},${j})`, '');
-
-        // if an empty string or canceled, then break out of both loops
-        if (!input) break outer; // (*)
-
-        // do something with the value...
-      }
-    }
-    alert('Done!');
-```
-
-In the code above break outer looks upwards for the label named outer and breaks out of that loop.
-
-So the control goes straight from `(*)` to `alert('Done!')`.
-
-We can also move the label onto a separate line:
-
-```js
-    outer:
-    for (let i = 0; i < 3; i++) { ... }
-```
-
-The `continue` directive can also be used with a label. In this case the execution jumps to the next iteration of the labeled loop.
-
-### Labels are not a “goto”
-Labels do not allow us to jump into an arbitrary place of code.
-
-For example, it is impossible to do this:
-
-```js
-    break label;  // jumps to label? No.
-
-    label: for(...)
-```
-
-The call to a `break/continue` is only possible from inside the loop, and the label must be somewhere upwards from the directive.
 
 # [THE "SWITCH" STATEMENT](https://javascript.info/switch)
 A `switch` statement can replace multiple `if` checks.
@@ -1090,73 +765,6 @@ The `switch` has one or more `case` blocks and an optional default.
     }
 ```
 
-**If there is no `break` then the execution continues with the next `case` without any checks.**
-
-### Any expression can be a `switch/case` argument
-Both `switch` and `case` allow arbitrary expressions.
-
-```js
-    let a = "1";
-    let b = 0;
-
-    switch (+a) {
-      case b + 1:
-        alert("this runs, because +a is 1, exactly equals b+1");
-        break;
-
-      default:
-        alert("this doesn't run");
-    }
-```
-
-### Grouping of “case”
-
-Several variants of `case` which share the same code can be grouped.
-
-```js
-    let a = 2 + 2;
-
-    switch (a) {
-      case 4:
-        alert('Right!');
-        break;
-
-      case 3:                    // (*) grouped two cases
-      case 5:
-        alert('Wrong!');
-        alert("Why don't you take a math class?");
-        break;
-
-      default:
-        alert('The result is strange. Really.');
-    }
-```
-
-### Type matters
-Let’s emphasize that the equality check is always strict. The values must be of the same type to match.
-
-```js
-   let arg = prompt("Enter a value?")
-   switch (arg) {
-     case '0':
-     case '1':
-       alert( 'One or zero' );
-       break;
-
-     case '2':
-       alert( 'Two' );
-       break;
-
-     case 3:
-       alert( 'Never executes!' );
-       break;
-     default:
-       alert( 'An unknown value' )
-    }
-```
-* For `0`, `1`, the first `alert` runs.
-* For `2` the second `alert` runs.
-* But for `3`, the result of the `prompt` is a string `"3"`, which is not strictly equal `===` to the number `3`. So we’ve got a dead code in `case 3`! The `default` variant will execute.
 
 # FUNCTIONS
 ## Summary
@@ -1179,258 +787,11 @@ It is always easier to understand a function which gets parameters, works with t
 
 Function naming:
 
-* A name should clearly describe what the function does. When we see a function call in the code, a good name instantly gives us an understanding what it does and returns.
+* A name should clearly describe what the function does. When we see a function call in the code, a good name instantly gives us an understanding of what it does and returns.
 * A function is an action, so function names are usually verbal.
 * There exist many well-known function prefixes like `create…`, `show…`, `get…`, `check…` and so on. Use them to hint what a function does.
 
-## Function Declaration
-The `function` keyword goes first, then goes the _name of the function_, then a list of _parameters_ in the brackets (empty in the example above) and finally the code of the function, also named “_the function body_”.
 
-```js
-    function showMessage() {
-      alert( 'Hello everyone!' );
-    }
-
-    showMessage();
-    showMessage();
-```
-
-## Local variables
-
-A variable declared inside a function is only visible inside that function.
-
-```js
-    function showMessage() {
-      let message = "Hello, I'm JavaScript!"; // local variable
-
-      alert( message );
-    }
-
-    showMessage(); // Hello, I'm JavaScript!
-
-    alert( message ); // <-- Error! The variable is local to the function
-```
-
-## Outer variables
-
-A function can access an outer variable as well, for example:
-
-```js
-    let userName = 'John';
-
-    function showMessage() {
-      let message = 'Hello, ' + userName;
-      alert(message);
-    }
-
-    showMessage(); // Hello, John
-```
-
-The function has full access to the outer variable. It can modify it as well.
-
-```js
-    let userName = 'John';
-
-    function showMessage() {
-      userName = "Bob"; // (1) changed the outer variable
-
-      let message = 'Hello, ' + userName;
-      alert(message);
-    }
-
-    alert( userName ); // John before the function call
-
-    showMessage();
-
-    alert( userName ); // Bob, the value was modified by the function
-```
-
-The outer variable is only used if there’s no local one. So an occasional modification may happen if we forget `let`.
-
-If a same-named variable is declared inside the function then it shadows the outer one. For instance, in the code below the function uses the local `userName`. The outer one is ignored:
-
-```js
-    let userName = 'John';
-
-    function showMessage() {
-      let userName = "Bob"; // declare a local variable
-
-      let message = 'Hello, ' + userName; // Bob
-      alert(message);
-    }
-
-    // the function will create and use it's own userName
-    showMessage();
-
-    alert( userName ); // John, unchanged, the function did not access the outer variable
-```
-
-### Global variables
-Variables declared outside of any function, such as the outer `userName` in the code above, are called global.
-
-Global variables are visible from any function (unless shadowed by locals).
-
-Usually, a function declares all variables specific to its task, and global variables only store project-level data, so important that it really must be seen from anywhere. **Modern code has few or no globals. Most variables reside in their functions.**
-
-## Parameters
-
-We can pass arbitrary data to functions using parameters (also called function arguments) .
-
-In the example below, the function has two parameters: from and text.
-
-```js
-    function showMessage(from, text) { // arguments: `from`, `text`
-      alert(from + ': ' + text);
-    }
-
-    showMessage('Ann', 'Hello!'); // Ann: Hello! (*)
-    showMessage('Ann', "What's up?"); // Ann: What's up? (**)
-```
-
-When the function is called in lines `(*)` and `(**)`, the given values are copied to local variables `from` and `text`. Then the function uses them.
-
-Here’s one more example: we have a variable `from` and pass it to the function. Please note: the function changes `from`, but the change is not seen outside, because a function always gets a copy of the value:
-
-```js
-    function showMessage(from, text) {
-
-      from = '*' + from + '*'; // make "from" look nicer
-
-      alert( from + ': ' + text );
-    }
-
-    let from = "Ann";
-
-    showMessage(from, "Hello"); // *Ann*: Hello
-
-    // the value of "from" is the same, the function modified a local copy
-    alert( from ); // Ann
-```
-
-## Default values
-
-If a parameter is not provided, then its value becomes `undefined`.
-
-For instance, the aforementioned function `showMessage(from, text)` can be called with a single argument:
-
-```js
-    showMessage("Ann");
-```
-
-That’s not an error. Such a call would output `"Ann: undefined"`. There’s no `text`, so it’s assumed that `text === undefined`.
-
-If we want to use a “default” `text` in this case, then we can specify it after `=`:
-
-```js
-    function showMessage(from, text = "no text given") {
-      alert( from + ": " + text );
-    }
-
-    showMessage("Ann"); // Ann: no text given
-```
-
-Now if the `text` parameter is not passed, it will get the value `"no text given"`
-
-Here `"no text given"` is a string, but it can be a more complex expression, which is only evaluated and assigned if the parameter is missing. So, this is also possible:
-
-```js
-    function showMessage(from, text = anotherFunction()) {
-      // anotherFunction() only executed if no text given
-      // its result becomes the value of text
-    }
-```
-
-## Returning a value
-A function can return a value back into the calling code as the result.
-
-The directive `return` can be in any place of the function. When the execution reaches it, the function stops, and the value is returned to the calling code.
-
-There may be many occurrences of `return` in a single function. For instance:
-
-```js
-    function checkAge(age) {
-      if (age > 18) {
-        return true;
-      } else {
-        return confirm('Got a permission from the parents?');
-      }
-    }
-
-    let age = prompt('How old are you?', 18);
-
-    if ( checkAge(age) ) {
-      alert( 'Access granted' );
-    } else {
-      alert( 'Access denied' );
-    }
-```
-
-It is possible to use `return` without a value. That causes the function to exit immediately.
-
-```js
-    function showMovie(age) {
-      if ( !checkAge(age) ) {
-        return;
-      }
-
-      alert( "Showing you the movie" ); // (*)
-      // ...
-    }
-```
-
-In the code above, if `checkAge(age)` returns `false`, then `showMovie` won’t proceed to the `alert`.
-
-### A function with an empty `return` or without it returns `undefined`
-
-If a function does not return a value, it is the same as if it returns `undefined`:
-
-```js
-    function doNothing() { /* empty */ }
-
-    alert( doNothing() === undefined ); // true
-```
-
-An empty `return` is also the same as `return undefined`:
-
-```js
-    function doNothing() {
-      return;
-    }
-
-    alert( doNothing() === undefined ); // true
-```
-
-### Never add a newline between return and the value
-For a long expression in `return`, it might be tempting to put it on a separate line, like this:
-
-```js
-    return
-     (some + long + expression + or + whatever * f(a) + f(b))
-```
-
-That doesn’t work, because JavaScript assumes a semicolon after `return`. That’ll work the same as:
-
-```js
-    return;
-     (some + long + expression + or + whatever * f(a) + f(b))
-```
-
-## Naming a function
-
-It is a widespread practice to start a function with a verbal prefix which vaguely describes the action.
-
-For instance, functions that start with "show" usually show something.
-
-Function starting with…
-
-* "get…" – return a value,
-* "calc…" – calculate something,
-* "create…" – create something,
-* "check…" – check something and return a boolean, etc.
-
-Functions are the main building blocks of scripts. Now we’ve covered the basics, so we actually can start creating and using them. But that’s only the beginning of the path. We are going to return to them many times, going more deeply into their advanced features.
-
-## [Tasks - Functions](https://javascript.info/function-basics#tasks)
 
 # FUNCTION EXPRESSIONS
 ## Summary
