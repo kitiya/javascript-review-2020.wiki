@@ -1,6 +1,11 @@
 ## Style Guide
 * [Airbnb JavaScript Style Guide](https://github.com/airbnb/javascript)
 
+## JS Runtime Environment
+* [JavaScript Internals: JavaScript engine, Run-time environment & setTimeout Web API
+](https://blog.bitsrc.io/javascript-internals-javascript-engine-run-time-environment-settimeout-web-api-eeed263b1617)
+* [The Journey of JavaScript: from Downloading Scripts to Execution](https://www.telerik.com/blogs/journey-of-javascript-downloading-scripts-to-execution-part-i)
+
 ## Scope
 * [Understanding JavaScript closures](https://javascriptweblog.wordpress.com/2010/10/25/understanding-javascript-closures/) | 2010
 * [JavaScript scoping and hoisting](http://www.adequatelygood.com/JavaScript-Scoping-and-Hoisting.html) | 2010
