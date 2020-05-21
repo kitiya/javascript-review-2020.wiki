@@ -2,8 +2,8 @@
 * [Airbnb JavaScript Style Guide](https://github.com/airbnb/javascript)
 
 ## JS Runtime Environment
-* [JavaScript Internals: JavaScript engine, Run-time environment & setTimeout Web API | 2019
-](https://blog.bitsrc.io/javascript-internals-javascript-engine-run-time-environment-settimeout-web-api-eeed263b1617)
+* [JavaScript Internals: JavaScript engine, Run-time environment & setTimeout Web API
+](https://blog.bitsrc.io/javascript-internals-javascript-engine-run-time-environment-settimeout-web-api-eeed263b1617) | 2019
 * [The Journey of JavaScript: from Downloading Scripts to Execution](https://www.telerik.com/blogs/journey-of-javascript-downloading-scripts-to-execution-part-i) | 2019
 
 ## Scope
