@@ -1,0 +1,2 @@
+* Medium: Simplify your JavaScript - using [`.some()` and `.find()`](https://medium.com/poka-techblog/simplify-your-javascript-use-some-and-find-f9fb9826ddfd)
+* Codeburst.io: [`push()` vs `concat()`](https://codeburst.io/jsnoob-push-vs-concat-basics-and-performance-comparison-7a4b55242fa9) — Basics and Performance Comparison
